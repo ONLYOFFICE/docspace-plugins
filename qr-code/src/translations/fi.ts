@@ -33,6 +33,8 @@ const fi: TStrings = {
   "modal.retry": "Yritä uudelleen",
   "modal.unsupportedRoom":
     "Tällä huonetyypillä ei ole huonetason julkista linkkiä. Sellainen on vain julkisissa huoneissa, mukautetuissa huoneissa ja lomakkeiden täyttötiloissa.",
+  "modal.linkBlocked":
+    "Tämä linkki on järjestelmänvalvojan estämä eikä toimi ulkoisille käyttäjille",
   "modal.copy": "Kopioi linkki",
   "modal.copied": "Linkki kopioitu leikepöydälle",
   "modal.copyFailed": "Linkin kopioiminen epäonnistui",

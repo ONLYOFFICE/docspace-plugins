@@ -33,6 +33,8 @@ const it: TStrings = {
   "modal.retry": "Riprova",
   "modal.unsupportedRoom":
     "Questo tipo di stanza non ha un link pubblico a livello di stanza. Ce l'hanno solo una stanza pubblica, una stanza personalizzata e uno spazio di compilazione moduli.",
+  "modal.linkBlocked":
+    "Questo collegamento è bloccato dall'amministratore e non funzionerà per gli utenti esterni",
   "modal.copy": "Copia il link",
   "modal.copied": "Link copiato negli appunti",
   "modal.copyFailed": "Impossibile copiare il link",

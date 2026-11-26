@@ -33,6 +33,8 @@ const de: TStrings = {
   "modal.retry": "Erneut versuchen",
   "modal.unsupportedRoom":
     "Dieser Raumtyp hat keinen öffentlichen Link auf Raumebene. Einen solchen haben nur ein öffentlicher Raum, ein benutzerdefinierter Raum und ein Space zum Formularausfüllen.",
+  "modal.linkBlocked":
+    "Dieser Link ist vom Administrator gesperrt und funktioniert nicht für externe Benutzer",
   "modal.copy": "Link kopieren",
   "modal.copied": "Link in die Zwischenablage kopiert",
   "modal.copyFailed": "Der Link konnte nicht kopiert werden",

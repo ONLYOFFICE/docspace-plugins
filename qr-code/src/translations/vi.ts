@@ -33,6 +33,8 @@ const vi: TStrings = {
   "modal.retry": "Thử lại",
   "modal.unsupportedRoom":
     "Loại phòng này không có liên kết công khai cấp phòng. Chỉ phòng công cộng, phòng tùy chỉnh và không gian điền biểu mẫu mới có.",
+  "modal.linkBlocked":
+    "Liên kết này bị chặn bởi quản trị viên và sẽ không hoạt động với người dùng bên ngoài",
   "modal.copy": "Sao chép liên kết",
   "modal.copied": "Đã sao chép liên kết vào bộ nhớ tạm",
   "modal.copyFailed": "Không thể sao chép liên kết",

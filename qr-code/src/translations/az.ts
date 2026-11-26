@@ -33,6 +33,8 @@ const az: TStrings = {
   "modal.retry": "Yenidən cəhd et",
   "modal.unsupportedRoom":
     "Bu otaq növünün otaq səviyyəsində ümumi linki yoxdur. Belə link yalnız ümumi otaqlarda, fərdi otaqlarda və forma doldurma sahələrində olur.",
+  "modal.linkBlocked":
+    "Bu keçid administrator tərəfindən bloklanıb və xarici istifadəçilər üçün işləməyəcək",
   "modal.copy": "Linki kopyalayın",
   "modal.copied": "Link buferə kopyalandı",
   "modal.copyFailed": "Linki kopyalamaq mümkün olmadı",

@@ -33,6 +33,8 @@ const ro: TStrings = {
   "modal.retry": "Încercaţi din nou",
   "modal.unsupportedRoom":
     "Acest tip de sală nu are un link public la nivel de sală. Doar sălile publice, sălile particularizate și spațiile de completare formulare au unul.",
+  "modal.linkBlocked":
+    "Acest link este blocat de administrator și nu va funcționa pentru utilizatorii externi",
   "modal.copy": "Copiere link",
   "modal.copied": "Link-ul a fost copiat în clipboard",
   "modal.copyFailed": "Link-ul nu a putut fi copiat",

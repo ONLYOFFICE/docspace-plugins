@@ -33,6 +33,8 @@ const srLatnRS: TStrings = {
   "modal.retry": "Pokušajte ponovo",
   "modal.unsupportedRoom":
     "Ovaj tip sobe nema javni link na nivou sobe. Imaju ga samo javne sobe, prilagođene sobe i prostori za popunjavanje obrazaca.",
+  "modal.linkBlocked":
+    "Ovaj link je blokiran od strane administratora i neće raditi za spoljne korisnike",
   "modal.copy": "Kopiraj link",
   "modal.copied": "Link je kopiran u clipboard",
   "modal.copyFailed": "Nije moguće kopirati link",

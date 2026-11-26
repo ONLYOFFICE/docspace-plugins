@@ -33,6 +33,7 @@ const cs: TStrings = {
   "modal.retry": "Zkus to znovu",
   "modal.unsupportedRoom":
     "Tento typ místnosti nemá veřejný odkaz na úrovni místnosti. Mají ho pouze veřejná místnost, vlastní místnost a prostor pro vyplňování formulářů.",
+  "modal.linkBlocked": "Tento odkaz je zablokován správcem a nebude fungovat pro externí uživatele",
   "modal.copy": "Kopírovat odkaz",
   "modal.copied": "Odkaz zkopírován do schránky",
   "modal.copyFailed": "Odkaz se nepodařilo zkopírovat",

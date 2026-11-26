@@ -156,6 +156,9 @@ export function QrCodeView({ state, isRoom, onCopy, onCreate, onRetry, onClose }
     case "unsupported":
       body = <Text>{t("modal.unsupportedRoom")}</Text>;
       break;
+    case "blocked":
+      body = <Text>{t("modal.linkBlocked")}</Text>;
+      break;
     case "empty":
       body = (
         <>

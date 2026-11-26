@@ -33,6 +33,8 @@ const pl: TStrings = {
   "modal.retry": "Spróbuj ponownie",
   "modal.unsupportedRoom":
     "Ten typ pokoju nie ma linku publicznego na poziomie pokoju. Mają go tylko pokój publiczny, niestandardowy pokój i obszar wypełniania formularzy.",
+  "modal.linkBlocked":
+    "Ten link jest zablokowany przez administratora i nie będzie działać dla użytkowników zewnętrznych",
   "modal.copy": "Kopiuj link",
   "modal.copied": "Link został skopiowany do schowka",
   "modal.copyFailed": "Nie udało się skopiować linku",

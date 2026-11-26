@@ -33,6 +33,8 @@ const sk: TStrings = {
   "modal.retry": "Skúste to znova",
   "modal.unsupportedRoom":
     "Tento typ miestnosti nemá verejný odkaz na úrovni miestnosti. Majú ho iba verejná miestnosť, vlastná miestnosť a priestor na vypĺňanie formulárov.",
+  "modal.linkBlocked":
+    "Tento odkaz je zablokovaný správcom a nebude fungovať pre externých používateľov",
   "modal.copy": "Kopírovať odkaz",
   "modal.copied": "Odkaz bol skopírovaný do schránky",
   "modal.copyFailed": "Odkaz sa nepodarilo skopírovať",

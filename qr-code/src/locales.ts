@@ -70,6 +70,7 @@ export type TStrings = {
   "error.body": string;
   "modal.retry": string;
   "modal.unsupportedRoom": string;
+  "modal.linkBlocked": string;
   "modal.copy": string;
   "modal.copied": string;
   "modal.copyFailed": string;
@@ -107,6 +108,7 @@ const en: TStrings = {
   "modal.retry": "Try again",
   "modal.unsupportedRoom":
     "This room type has no room-level public link. Only a Public room, a Custom room and a Form Filling Space have one.",
+  "modal.linkBlocked": "This link is blocked by admin and won't work for external users",
   "modal.copy": "Copy link",
   "modal.copied": "Link copied to clipboard",
   "modal.copyFailed": "Couldn't copy the link",

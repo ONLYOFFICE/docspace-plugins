@@ -33,6 +33,8 @@ const sl: TStrings = {
   "modal.retry": "Poskusite znova",
   "modal.unsupportedRoom":
     "Ta vrsta sobe nima javne povezave na ravni sobe. Imajo jo le javne sobe, sobe po meri in prostori za izpolnjevanje obrazcev.",
+  "modal.linkBlocked":
+    "Ta povezava je blokirana s strani skrbnika in ne bo delovala za zunanje uporabnike",
   "modal.copy": "Kopiraj povezavo",
   "modal.copied": "Povezava je bila kopirana v odložišče",
   "modal.copyFailed": "Povezave ni bilo mogoče kopirati",

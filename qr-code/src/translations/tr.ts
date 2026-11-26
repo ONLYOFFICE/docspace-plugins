@@ -33,6 +33,8 @@ const tr: TStrings = {
   "modal.retry": "Tekrar Dene",
   "modal.unsupportedRoom":
     "Bu oda türünün oda düzeyinde herkese açık bağlantısı yoktur. Bu bağlantı yalnızca herkese açık odalarda, özel odalarda ve form doldurma alanlarında bulunur.",
+  "modal.linkBlocked":
+    "Bu bağlantı yönetici tarafından engellendi ve harici kullanıcılar için çalışmayacak",
   "modal.copy": "Bağlantıyı kopyala",
   "modal.copied": "Bağlantı panoya kopyalandı",
   "modal.copyFailed": "Bağlantı kopyalanamadı",
