@@ -33,6 +33,7 @@ const jaJP: TStrings = {
   "modal.retry": "もう一度試す",
   "modal.unsupportedRoom":
     "この種類のルームには、ルーム単位の公開リンクがありません。公開リンクがあるのは、パブリックルーム、カスタムルーム、フォーム記入スペースのみです。",
+  "modal.linkBlocked": "このリンクは管理者によりブロックされており、外部ユーザーには機能しません",
   "modal.copy": "リンクをコピーする",
   "modal.copied": "リンクがクリップボードにコピーされました",
   "modal.copyFailed": "リンクをコピーできませんでした",

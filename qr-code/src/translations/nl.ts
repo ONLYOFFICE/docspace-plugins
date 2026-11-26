@@ -33,6 +33,8 @@ const nl: TStrings = {
   "modal.retry": "Probeer het opnieuw",
   "modal.unsupportedRoom":
     "Dit type kamer heeft geen openbare link op kamerniveau. Alleen een openbare kamer, een aangepaste kamer en een ruimte voor het invullen van formulieren hebben die.",
+  "modal.linkBlocked":
+    "Deze link is geblokkeerd door de beheerder en werkt niet voor externe gebruikers",
   "modal.copy": "Kopieer link",
   "modal.copied": "Link gekopieerd naar klembord",
   "modal.copyFailed": "Kan de link niet kopiëren",

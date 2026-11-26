@@ -33,6 +33,8 @@ const sqAL: TStrings = {
   "modal.retry": "Provo përsëri",
   "modal.unsupportedRoom":
     "Ky lloj dhome nuk ka lidhje publike në nivel dhome. Të tillë kanë vetëm dhomat publike, dhomat e personalizuara dhe hapësirat e plotësimit të formularëve.",
+  "modal.linkBlocked":
+    "Kjo lidhje është bllokuar nga administratori dhe nuk do të funksionojë për përdoruesit e jashtëm",
   "modal.copy": "Kopjoni lidhjen",
   "modal.copied": "Lidhja u kopjua në kujtesën e fragmenteve",
   "modal.copyFailed": "Lidhja nuk u kopjua",

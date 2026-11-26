@@ -33,6 +33,8 @@ const pt: TStrings = {
   "modal.retry": "Tente novamente",
   "modal.unsupportedRoom":
     "Este tipo de sala não tem um link público ao nível da sala. Só uma sala pública, uma sala personalizada e um espaço de preenchimento de formulários o têm.",
+  "modal.linkBlocked":
+    "Este link está bloqueado pelo administrador e não funcionará para utilizadores externos",
   "modal.copy": "Copiar link",
   "modal.copied": "Link copiado para a área de transferência",
   "modal.copyFailed": "Não foi possível copiar o link",

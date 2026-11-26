@@ -33,6 +33,7 @@ const zhCN: TStrings = {
   "modal.retry": "重试",
   "modal.unsupportedRoom":
     "此类房间没有房间级公共链接。只有公共房间、自定义房间和表单填写空间才有。",
+  "modal.linkBlocked": "此链接已被管理员封锁，对外部用户无效",
   "modal.copy": "复制链接",
   "modal.copied": "链接已复制到剪贴板",
   "modal.copyFailed": "无法复制链接",

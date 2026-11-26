@@ -33,6 +33,7 @@ const koKR: TStrings = {
   "modal.retry": "다시 시도해 보세요",
   "modal.unsupportedRoom":
     "이 유형의 방에는 방 단위 공개 링크가 없습니다. 공개 링크는 퍼블릭 룸, 사용자 지정 방, 양식 작성 공간에만 있습니다.",
+  "modal.linkBlocked": "이 링크는 관리자에 의해 차단되어 외부 사용자에게 작동하지 않습니다",
   "modal.copy": "링크 복사",
   "modal.copied": "링크가 클립보드에 복사되었습니다",
   "modal.copyFailed": "링크를 복사할 수 없습니다",

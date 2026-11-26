@@ -20,6 +20,8 @@ import {
   isPluginApiError,
   usePluginActions,
   usePluginAPI,
+  type PluginAPIClient,
+  type PluginApiOptions,
 } from "@onlyoffice/docspace-plugin-sdk/react";
 
 import { t } from "./locales";
@@ -48,6 +50,7 @@ export type TShareLinkState =
   | { status: "ready"; link: TShareLink }
   | { status: "empty"; creating: boolean }
   | { status: "unsupported" }
+  | { status: "blocked" }
   | { status: "error" };
 
 type TLinkDto = {
@@ -102,6 +105,29 @@ const toShareLink = (dto: TShareDto): TShareLink | null => {
 const basePath = (target: TShareTarget): string =>
   target.kind === "file" ? `/files/file/${target.id}` : `/files/folder/${target.id}`;
 
+type TFilesSettings = {
+  externalShare?: boolean;
+  externalShareApplyToDocuments?: boolean;
+  externalShareApplyToRooms?: boolean;
+  blockExistingLinksOnRestrict?: boolean;
+};
+
+const FOLDER_TYPE_MY_DOCUMENTS = 5;
+const FOLDER_TYPE_ROOMS = 14;
+
+const isBlockedByAdmin = async (
+  api: PluginAPIClient,
+  base: string,
+  options: PluginApiOptions,
+): Promise<boolean> => {
+  const settings = await api.get<TFilesSettings>("/files/settings", undefined, options);
+  if (settings.externalShare !== false || !settings.blockExistingLinksOnRestrict) return false;
+  const { rootFolderType } = await api.get<{ rootFolderType?: number }>(base, undefined, options);
+  if (rootFolderType === FOLDER_TYPE_ROOMS) return !!settings.externalShareApplyToRooms;
+  if (rootFolderType === FOLDER_TYPE_MY_DOCUMENTS) return !!settings.externalShareApplyToDocuments;
+  return false;
+};
+
 export function useShareLink(target: TShareTarget | null) {
   const api = usePluginAPI();
   const { showToast } = usePluginActions();
@@ -138,7 +164,11 @@ export function useShareLink(target: TShareTarget | null) {
         const primary = links.find((dto) => linkOf(dto)?.primary);
         const link = primary ? toShareLink(primary) : null;
         if (link) {
-          setState({ status: "ready", link });
+          setState(
+            !link.internal && (await isBlockedByAdmin(api, base, options))
+              ? { status: "blocked" }
+              : { status: "ready", link },
+          );
           return;
         }
         if (target.kind === "folder") {

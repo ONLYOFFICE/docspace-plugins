@@ -33,6 +33,7 @@ const lv: TStrings = {
   "modal.retry": "Mēģiniet vēlreiz",
   "modal.unsupportedRoom":
     "Šim telpas veidam nav publiskas saites telpas līmenī. Tāda ir tikai publiskajām telpām, pielāgotajām telpām un veidlapu aizpildīšanas telpām.",
+  "modal.linkBlocked": "Šī saite ir bloķēta no administratora un nedarbosies ārējiem lietotājiem",
   "modal.copy": "Kopēt saiti",
   "modal.copied": "Saite ir kopēta starpliktuvē",
   "modal.copyFailed": "Neizdevās kopēt saiti",
