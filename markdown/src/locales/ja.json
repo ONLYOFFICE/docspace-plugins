@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "ファイル形式が正しくありません",
     "toast_no_permissions": "このファイルを表示する権限がありません",
     "toast_cant_read_file": "このファイルを読み取れません",
+    "toast_watermark_room": "透かしが設定されたルームのファイルはここでは開けません",
     "button_close": "閉じる",
     "button_preview": "プレビュー",
     "button_write": "書き込み"

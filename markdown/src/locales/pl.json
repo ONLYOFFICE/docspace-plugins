@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Nieprawidłowy format pliku",
     "toast_no_permissions": "Nie masz uprawnień do wyświetlenia tego pliku",
     "toast_cant_read_file": "Nie można odczytać tego pliku",
+    "toast_watermark_room": "Plików w pokojach ze znakiem wodnym nie można tutaj otworzyć",
     "button_close": "Zamknij",
     "button_preview": "Podgląd",
     "button_write": "Pisz"

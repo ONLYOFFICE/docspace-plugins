@@ -226,6 +226,15 @@ class Markdownit {
       };
     }
 
+    if (data.headers.get("content-type")?.includes("pdf")) {
+      return {
+        actions: [Actions.showToast],
+        toastProps: [
+          { type: ToastType.error, title: i18n.t("toast_watermark_room") } as IToast,
+        ],
+      };
+    }
+
     fetch(`${this.apiURL}/files/file/${file.id}/recent`, {
       method: "POST",
       body: JSON.stringify({

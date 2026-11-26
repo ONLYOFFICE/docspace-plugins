@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "වැරදි ගොනු ආකෘතියකි",
     "toast_no_permissions": "මෙම ගොනුව බැලීමට ඔබට අවසර නැත",
     "toast_cant_read_file": "මෙම ගොනුව කියවිය නොහැක",
+    "toast_watermark_room": "ජල සලකුණක් සහිත කාමරවල ගොනු මෙහි විවෘත කළ නොහැක",
     "button_close": "වසන්න",
     "button_preview": "පෙරදසුන",
     "button_write": "ලියන්න"
