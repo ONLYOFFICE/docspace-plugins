@@ -42,7 +42,6 @@ class EmailViewer implements IPlugin, IFilePlugin {
       actions: [Actions.showMediaViewer],
       mediaViewerProps: {
         fileId: file.id,
-        title: file.title,
         component: EmailPreview,
         // Page only through other messages in the folder, not the images beside them.
         playlistFilter: {
