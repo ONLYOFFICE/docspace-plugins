@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "잘못된 파일 형식",
     "toast_no_permissions": "이 파일을 볼 권한이 없습니다",
     "toast_cant_read_file": "이 파일을 읽을 수 없습니다",
+    "toast_watermark_room": "워터마크가 있는 방의 파일은 여기에서 열 수 없습니다",
     "button_close": "닫기",
     "button_preview": "미리 보기",
     "button_write": "작성"

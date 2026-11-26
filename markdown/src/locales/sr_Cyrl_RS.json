@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Погрешан формат датотеке",
     "toast_no_permissions": "Немате дозволу да прикажете ову датотеку",
     "toast_cant_read_file": "Ова датотека не може да се прочита",
+    "toast_watermark_room": "Датотеке у собама са воденим жигом не могу се отворити овде",
     "button_close": "Затвори",
     "button_preview": "Преглед",
     "button_write": "Пиши"

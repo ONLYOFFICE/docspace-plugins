@@ -3,6 +3,7 @@
 ## #.#.#
 ### Fixed
 - the preview no longer cuts off the end of a long document when its styles or images load after it opens
+- a file in a room with a watermark shows a message instead of unreadable characters
 
 ## 1.4.0
 ### Added

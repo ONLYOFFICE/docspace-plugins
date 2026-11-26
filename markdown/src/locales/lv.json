@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Nepareizs faila formāts",
     "toast_no_permissions": "Jums nav atļaujas skatīt šo failu",
     "toast_cant_read_file": "Nevar nolasīt šo failu",
+    "toast_watermark_room": "Failus telpās ar ūdenszīmi šeit nevar atvērt",
     "button_close": "Aizvērt",
     "button_preview": "Priekšskatījums",
     "button_write": "Rakstīt"
