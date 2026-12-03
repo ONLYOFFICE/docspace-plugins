@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Format de fișier incorect",
     "toast_no_permissions": "Nu aveți permisiunea de a vizualiza acest fișier",
     "toast_cant_read_file": "Acest fișier nu poate fi citit",
+    "toast_watermark_room": "Fișierele din camerele cu filigran nu pot fi deschise aici",
     "button_close": "Închide",
     "button_preview": "Previzualizare",
     "button_write": "Scrie"

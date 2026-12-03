@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "文件格式错误",
     "toast_no_permissions": "您没有查看此文件的权限",
     "toast_cant_read_file": "无法读取此文件",
+    "toast_watermark_room": "无法在此处打开带水印房间中的文件",
     "button_close": "关闭",
     "button_preview": "预览",
     "button_write": "编写"

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Verkeerde bestandsindeling",
     "toast_no_permissions": "U hebt geen rechten om dit bestand te bekijken",
     "toast_cant_read_file": "Kan dit bestand niet lezen",
+    "toast_watermark_room": "Bestanden in ruimtes met een watermerk kunnen hier niet worden geopend",
     "button_close": "Sluiten",
     "button_preview": "Voorbeeld",
     "button_write": "Schrijven"
