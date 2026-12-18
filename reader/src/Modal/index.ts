@@ -13,6 +13,9 @@ import { makeIframeBody, writeToIframe } from "./utils/iframe";
 
 const ERROR_FRAME = "reader-error-frame";
 
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 function showErrorBody(message: string) {
   const body = makeIframeBody(ERROR_FRAME);
 
@@ -36,7 +39,7 @@ function showErrorBody(message: string) {
 </head>
 <body>
   <div class="icon">&#9888;&#65039;</div>
-  <div class="msg">${message}</div>
+  <div class="msg">${escapeHtml(message)}</div>
 </body>
 </html>`,
     );

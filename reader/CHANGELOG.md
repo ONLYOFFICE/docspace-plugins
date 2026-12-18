@@ -1,5 +1,11 @@
 # Change Log
 
+## #.#.#
+
+### Fixed
+
+- scripts, frames and event handlers inside a book file are no longer run by the reader
+
 ## 1.1.0
 
 ### Added
