@@ -23,6 +23,17 @@ import type {
 } from "@onlyoffice/docspace-plugin-sdk";
 import { i18n } from "./locales";
 
+export const toWebUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 class UrlPlugin {
   apiURL: string = "";
   currentFolderId: number | null = null;
@@ -194,14 +205,18 @@ class UrlPlugin {
     }
 
     try {
-      const url = file.data
-        .split("\n")
-        .filter((line) => line.startsWith("URL="))[0]
-        .split("=")
-        .slice(1)
-        .join("=");
+      const url = toWebUrl(
+        file.data
+          .split("\n")
+          .filter((line) => line.startsWith("URL="))[0]
+          .split("=")
+          .slice(1)
+          .join("="),
+      );
 
-      window.open(url, "_blank");
+      if (!url) throw new Error("Not a web URL");
+
+      window.open(url, "_blank", "noopener,noreferrer");
 
       return {};
     } catch {
