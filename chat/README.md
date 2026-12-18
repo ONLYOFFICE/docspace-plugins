@@ -1,0 +1,30 @@
+# chat
+
+A "Chat" page in the portal's sidebar (`/p/chat`) with the portal's own team chat in a frame. One chat
+service serves many portals: each portal sees only its own chat.
+
+## What the portal needs
+
+The plugin draws a frame and nothing else; the chat service is ONLYOFFICE Chat (`onlyoffice-chat-rust-web`,
+`rust/server/README.md`).
+
+- The portal's router sends `/chat/` on every portal host to the chat service, WebSocket upgrades included, with
+  `X-Forwarded-Host` and `X-Forwarded-Proto`. The service runs with `CHAT_WEB_BASE_PATH=/chat/` and
+  `CHAT_DOCSPACE_API_BASE_URL`: it takes the person's portal session, and a portal of the deployment gets a chat of
+  its own on its first use (`CHAT_DOCSPACE_AUTO_PROVISION_PORTALS`).
+- The chat is on the portal's own origin: the Content Security Policy needs nothing.
+- Without the service the page shows the router's 404.
+
+## Build
+
+```sh
+yarn install
+yarn build
+```
+
+The archive is `dist/plugin.zip`. A DocSpace image builds every folder of this repository into a system plugin; to
+try it on one portal, upload the archive under Settings → Integration → Plugins and reload the page.
+
+`@onlyoffice/docspace-plugin-sdk` 3.x is not on npm yet: it is installed from
+`onlyoffice-docspace-plugin-sdk-3.0.0.tgz`. Its packer has Windows line endings, which `yarn` leaves as they are and
+the shell then cannot run; `postinstall` converts them.
