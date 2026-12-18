@@ -1,0 +1,82 @@
+/*
+ * (c) Copyright Ascensio System SIA 2026
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * The meetings of the portal's rooms and files, from the portal's gate (a route the portal's router sends to the
+ * meeting service): the same address every time for the same room or file, under this portal's meetings. The gate
+ * checks the person's own access to the room or file; only an address on the meeting service it names is taken.
+ */
+
+export type TRoomMeetingStatus = { startedAt: number | null; count: number; names: string[] };
+
+type TAnswer = { url?: string; meetingOrigin?: string; title?: string; status?: TRoomMeetingStatus | null; error?: string };
+
+/**
+ * `url` when it is a meeting on the meeting service the gate named, else undefined: an https service, or the portal's
+ * own host, where its meetings live under `/meet/` (the portal's own scheme, http on a development stack).
+ */
+export const meetingUrl = (url: unknown, origin: unknown, own: string = window.location.origin): string | undefined =>
+  typeof url === "string" &&
+  typeof origin === "string" &&
+  (/^https:\/\/[^/]+$/.test(origin) || origin === own) &&
+  url.startsWith(`${origin}/`)
+    ? url
+    : undefined;
+
+const ask = async (query: Record<string, string>, signal?: AbortSignal): Promise<{ status: number; body: TAnswer }> => {
+  const response = await fetch(`/gate/v1/meeting?${new URLSearchParams(query)}`, { credentials: "same-origin", signal });
+  return { status: response.status, body: (await response.json().catch(() => ({}))) as TAnswer };
+};
+
+/** A room's meeting and who is in it now; null where the person may not see the room (no card then). */
+export async function roomMeeting(roomId: string | number, signal?: AbortSignal) {
+  const { status, body } = await ask({ folder: String(roomId), status: "1" }, signal);
+  if (status === 401 || status === 403 || status === 404) return null;
+  if (status !== 200) throw new Error(body.error || `HTTP ${status}`);
+  const url = meetingUrl(body.url, body.meetingOrigin);
+  if (!url) throw new Error("Invalid meeting address");
+  return { url, status: body.status ?? null };
+}
+
+/** A folder's meeting (the "+" menu): its room's. */
+export async function folderMeeting(folderId: string | number): Promise<string> {
+  const { status, body } = await ask({ folder: String(folderId) });
+  const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
+  if (!url) throw new Error(body.error || `HTTP ${status}`);
+  return url;
+}
+
+/** A file's meeting: its room's, or, outside any room, its own. */
+export async function fileMeeting(fileId: string | number): Promise<{ url: string; title: string }> {
+  const { status, body } = await ask({ file: String(fileId) });
+  const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
+  if (!url) throw new Error(body.error || `HTTP ${status}`);
+  return { url, title: body.title || "" };
+}
+
+/** Invites the room's other people to its meeting by the chat's bot; false where some could not be told. */
+export async function inviteRoomContacts(roomId: string | number): Promise<boolean> {
+  const response = await fetch("/gate/v1/meeting/invite", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ room: roomId }),
+    keepalive: true,
+  });
+  if (!response.ok) return false;
+  const { invitations } = (await response.json().catch(() => ({}))) as { invitations?: string };
+  return invitations === "sent" || invitations === "already started" || invitations === "empty";
+}

@@ -1,8 +1,8 @@
 {
   "name": "chat",
   "pluginName": "Chat",
-  "version": "1.0.0",
-  "description": "Team chat of the portal: a sidebar page with the portal's own chat service",
+  "version": "1.1.2",
+  "description": "Team chat of the portal: its sidebar page with the unread count, a bell, \"Send to chat\" on files, and a room's own chat in its info panel",
   "author": "ONLYOFFICE",
   "license": "Apache-2.0",
   "homepage": "",
@@ -12,16 +12,23 @@
   "nameLocale": {},
   "descriptionLocale": {},
   "scopes": [
-    "ArticleNavigation"
+    "ArticleNavigation",
+    "ArticleButton",
+    "EventListener",
+    "ContextMenu",
+    "InfoPanel",
+    "InfoPanelWidget"
   ],
   "scripts": {
     "build": "vite build && npx build-docspace-plugin",
     "typecheck": "tsc --noEmit",
     "format": "npx prettier --write .",
-    "postinstall": "node -e \"const f='node_modules/@onlyoffice/docspace-plugin-sdk/npx/buildPlugin.js',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\r\\n/g,'\\n'))\""
+    "postinstall": "node -e \"const f='node_modules/@onlyoffice/docspace-plugin-sdk/npx/buildPlugin.js',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\r\\n/g,'\\n'))\"",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.0.0.tgz",
+    "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.0.2.tgz",
+    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -31,6 +38,7 @@
     "@vitejs/plugin-react": "^6.0.0",
     "prettier": "^3.0.0",
     "typescript": "^5.6.0",
-    "vite": "^8.0.0"
+    "vite": "^8.0.0",
+    "vitest": "^4.1.12"
   }
 }

@@ -16,31 +16,35 @@
 
 import { PluginLocale } from "@onlyoffice/docspace-plugin-sdk";
 
-/** One key per visible string; a missing translation is a compile error, not a blank label. */
-export type TStrings = {
-  label: string;
-};
+import tables from "./i18n.json";
 
-const en: TStrings = {
-  label: "Chat",
-};
+/**
+ * The texts are Digital Workspace's own (its integrations/i18n tables, sections "docspace-plugin" and
+ * "docspace-actions"), copied with every language it has by scripts/dw-i18n.py, so the chat reads the same in both.
+ * English is the source and the fallback; t() accepts only its keys.
+ */
+export type TStrings = (typeof tables)["en"];
+export type TKey = keyof TStrings;
 
-const ru: TStrings = {
-  label: "Чат",
-};
-
-/** Keyed by PluginLocale: the portal passes the enum's own value to setLanguage. */
-const translations: Partial<Record<PluginLocale, TStrings>> = {
-  [PluginLocale.EN_US]: en,
-  [PluginLocale.RU]: ru,
-};
+const all = tables as Record<string, Partial<TStrings>>;
+const EN = tables.en;
 
 let locale: PluginLocale = PluginLocale.EN_US;
+let table: Partial<TStrings> = EN;
 
+/** The portal's language: the exact culture, then its base language, then English. */
 export const setLocale = (next: PluginLocale): void => {
-  locale = translations[next] ? next : PluginLocale.EN_US;
+  locale = next || PluginLocale.EN_US;
+  table = all[locale] ?? all[locale.split("-")[0]] ?? EN;
 };
 
 export const currentLocale = (): PluginLocale => locale;
 
-export const t = (key: keyof TStrings): string => (translations[locale] ?? en)[key];
+/** The portal's language as given, for numbers and lists. */
+export const currentLanguage = (): string => locale;
+
+export const t = (key: TKey): string => table[key] ?? EN[key];
+
+/** t() with placeholders: every {name} filled from `values`, a missing one left as it is. */
+export const tf = (key: TKey, values: Record<string, string | number>): string =>
+  t(key).replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));

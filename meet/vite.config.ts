@@ -42,9 +42,13 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         "@onlyoffice/docspace-plugin-sdk/react",
-        /^@docspace\/ui-kit(\/.*)?$/,
+        /^@onlyoffice\/apps-ui-kit(\/.*)?$/,
+        /^@docspace\/ui-kit(\/.*)?$/, // the old name, which the Plugin SDK validator looks for
       ],
       output: {
+        // The Plugin SDK skill's validator still knows the kit by its old name:
+        // DOCSPACE_UI_KIT=@docspace/ui-kit builds that spelling for validate-plugin.mjs.
+        paths: { "@onlyoffice/apps-ui-kit": process.env.DOCSPACE_UI_KIT || "@onlyoffice/apps-ui-kit" },
         assetFileNames: (assetInfo: { name?: string }) =>
           assetInfo.name?.endsWith(".css") ? "plugin.css" : (assetInfo.name ?? "asset"),
       },
