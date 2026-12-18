@@ -27,27 +27,15 @@ import {
   IText,
   ToastType,
 } from "@onlyoffice/docspace-plugin-sdk";
-import urlPlugin from "./Url";
+import urlPlugin, { toWebUrl } from "./Url";
 import { i18n } from "./locales";
 
 let primaryLock = false;
 
 function getValidURL(input: string) {
-  let output = input.trim();
+  const value = input.trim();
 
-  try {
-    const url = new URL(output);
-    return url.href;
-  } catch {
-    output = "https://" + output;
-
-    try {
-      const url = new URL(output);
-      return url.href;
-    } catch {
-      return null;
-    }
-  }
+  return toWebUrl(value) ?? toWebUrl("https://" + value);
 }
 
 function generateLinkTitle(input: string) {
