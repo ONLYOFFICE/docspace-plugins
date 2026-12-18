@@ -54,7 +54,7 @@
     "File"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin",
+    "build": "vite build && build-docspace-plugin",
     "typecheck": "tsc --noEmit",
     "format": "npx prettier --write .",
     "test": "vitest run"
