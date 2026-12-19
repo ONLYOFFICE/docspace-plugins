@@ -1,7 +1,7 @@
 {
   "name": "chat",
   "pluginName": "Chat",
-  "version": "1.1.2",
+  "version": "1.1.4",
   "description": "Team chat of the portal: its sidebar page with the unread count, a bell, \"Send to chat\" on files, and a room's own chat in its info panel",
   "author": "ONLYOFFICE",
   "license": "Apache-2.0",

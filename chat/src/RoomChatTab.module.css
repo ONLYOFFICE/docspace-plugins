@@ -1,0 +1,9 @@
+.frame {
+  display: block;
+  width: 100%;
+  /* the tab has no height of its own: the conversation takes what the panel shows below the room's title */
+  height: calc(100vh - 190px);
+  min-height: 360px;
+  border: 0;
+  background: var(--background-color, transparent);
+}
