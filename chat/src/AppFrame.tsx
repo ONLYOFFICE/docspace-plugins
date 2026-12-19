@@ -19,6 +19,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import styles from "./AppFrame.module.css";
 import { borrowFrame, chatAddress, chatFrame, openRoom } from "./frame";
+import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
 
@@ -90,6 +91,8 @@ const AppFrame = () => {
 
   // the portal's own file selector for the chat's attachments ("From Documents", "Save to Documents")
   useSelectorBridge(chatFrame, SELECTOR_LABELS());
+  // a picture opened in the chat is shown over the whole portal
+  useFullScreenViewer(chatFrame);
 
   // the frame lives outside React (frame.ts): a page mounted again, as the portal does when the entry redraws with a
   // new count, gets the same frame back. Layout effect: its cleanup runs while the page is still in the document.

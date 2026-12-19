@@ -18,6 +18,7 @@ import { useCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { CHAT } from "./chatApi";
+import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
 import styles from "./RoomChatTab.module.css";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
@@ -69,6 +70,8 @@ export function RoomChatTab() {
   const { box, edge } = useEdgeToEdge();
   // the portal's own file selector for the conversation's attachments
   useSelectorBridge(current, SELECTOR_LABELS());
+  // a picture opened in the conversation is shown over the whole portal
+  useFullScreenViewer(current);
   if (!item?.id || !item.isRoom) return <div ref={box} />;
   return (
     <div ref={box} style={{ marginLeft: -edge.left, marginRight: -edge.right }}>
