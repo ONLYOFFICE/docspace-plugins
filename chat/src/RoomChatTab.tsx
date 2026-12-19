@@ -34,17 +34,21 @@ const useEdgeToEdge = () => {
     if (!parent) return;
     const measure = () => {
       const own = parent.getBoundingClientRect();
-      for (let wider = parent.parentElement; wider; wider = wider.parentElement) {
-        const rect = wider.getBoundingClientRect();
-        // the edges inside the borders and without a scroll bar
-        const left = rect.left + wider.clientLeft;
-        const right = left + wider.clientWidth;
-        if (right - left > own.width + 1) {
-          const next = { left: Math.max(0, Math.round(own.left - left)), right: Math.max(0, Math.round(right - own.right)) };
-          setEdge((e) => (e.left === next.left && e.right === next.right ? e : next));
-          return;
-        }
+      // the first box wider than the tab is the panel's body; the panel itself is the outermost box that starts where
+      // it does: the body keeps room for the panel's scroll bar, which the conversation does not need
+      let body: HTMLElement | null = null;
+      for (let wider = parent.parentElement; wider && !body; wider = wider.parentElement)
+        if (wider.clientWidth > own.width + 1) body = wider;
+      if (!body) return;
+      const start = body.getBoundingClientRect().left + body.clientLeft;
+      let panel = body;
+      for (let up = body.parentElement; up; up = up.parentElement) {
+        if (Math.abs(up.getBoundingClientRect().left - start) > 1) break;
+        panel = up;
       }
+      const end = Math.min(panel.getBoundingClientRect().right, document.documentElement.clientWidth);
+      const next = { left: Math.max(0, Math.round(own.left - start)), right: Math.max(0, Math.round(end - own.right)) };
+      setEdge((e) => (e.left === next.left && e.right === next.right ? e : next));
     };
     measure();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
