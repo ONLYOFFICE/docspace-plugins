@@ -22,7 +22,25 @@
 
 export type TRoomMeetingStatus = { startedAt: number | null; count: number; names: string[] };
 
-type TAnswer = { url?: string; meetingOrigin?: string; title?: string; status?: TRoomMeetingStatus | null; error?: string };
+/** The settings of a room's meeting, as the gate keeps them (OpenSpec change room-meeting-settings in the meetings'
+ *  repository). */
+export type TRoomMeetingSettings = {
+  lobby: boolean;
+  startAudioMuted: boolean;
+  startVideoMuted: boolean;
+  joinBeforeHost: boolean;
+};
+
+type TAnswer = {
+  url?: string;
+  meetingOrigin?: string;
+  title?: string;
+  status?: TRoomMeetingStatus | null;
+  settings?: TRoomMeetingSettings;
+  mayEdit?: boolean;
+  joinBeforeHostAvailable?: boolean;
+  error?: string;
+};
 
 /**
  * `url` when it is a meeting on the meeting service the gate named, else undefined: an https service, or the portal's
@@ -48,7 +66,30 @@ export async function roomMeeting(roomId: string | number, signal?: AbortSignal)
   if (status !== 200) throw new Error(body.error || `HTTP ${status}`);
   const url = meetingUrl(body.url, body.meetingOrigin);
   if (!url) throw new Error("Invalid meeting address");
-  return { url, status: body.status ?? null };
+  return {
+    url,
+    status: body.status ?? null,
+    // An older gate answers without settings: the card then offers none.
+    settings: body.settings ?? null,
+    mayEdit: Boolean(body.settings && body.mayEdit),
+    joinBeforeHostAvailable: Boolean(body.joinBeforeHostAvailable),
+  };
+}
+
+/** Saves a room's meeting settings; the settings as the gate stored them. Only those who may edit the room may. */
+export async function saveRoomMeetingSettings(
+  roomId: string | number,
+  settings: TRoomMeetingSettings,
+): Promise<TRoomMeetingSettings> {
+  const response = await fetch(`/gate/v1/meeting/settings?${new URLSearchParams({ folder: String(roomId) })}`, {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(settings),
+  });
+  const body = (await response.json().catch(() => ({}))) as { settings?: TRoomMeetingSettings; error?: string };
+  if (!response.ok || !body.settings) throw new Error(body.error || `HTTP ${response.status}`);
+  return body.settings;
 }
 
 /** A folder's meeting (the "+" menu): its room's. */

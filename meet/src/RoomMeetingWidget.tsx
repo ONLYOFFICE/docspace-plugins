@@ -20,6 +20,7 @@ import { useCurrentFile, usePluginActions } from "@onlyoffice/docspace-plugin-sd
 import { useEffect, useRef, useState } from "react";
 
 import { currentLanguage, t } from "./locales";
+import { MeetingSettingsDialog, settingsRequest } from "./MeetingSettingsDialog";
 import { inviteRoomContacts, roomMeeting } from "./meeting";
 import styles from "./RoomMeetingWidget.module.css";
 
@@ -46,7 +47,7 @@ export function RoomMeetingWidget() {
 
 function MeetingCard({ id }: { id: string | number }) {
   const [meeting, setMeeting] = useState<Awaited<ReturnType<typeof roomMeeting>>>(null);
-  const { showToast } = usePluginActions();
+  const { showModal, showToast } = usePluginActions();
   const sending = useRef(false);
   useEffect(() => {
     const controller = new AbortController();
@@ -75,6 +76,20 @@ function MeetingCard({ id }: { id: string | number }) {
   const elapsed = status?.startedAt ? Math.max(0, Math.floor((Date.now() - status.startedAt) / 60_000)) : null;
   const names = status?.names ?? [];
   const extra = (status?.count ?? 0) - names.length;
+
+  const openSettings = () => {
+    if (!meeting.settings) return;
+    settingsRequest.roomId = id;
+    settingsRequest.settings = meeting.settings;
+    settingsRequest.joinBeforeHostAvailable = meeting.joinBeforeHostAvailable;
+    settingsRequest.saved = (settings) => setMeeting((previous) => previous && { ...previous, settings });
+    showModal({
+      dialogHeader: t("settings.title"),
+      dialogBodyComponent: MeetingSettingsDialog,
+      autoMaxWidth: true,
+      autoMaxHeight: true,
+    });
+  };
 
   const startMeeting = async () => {
     if (sending.current) return;
@@ -128,6 +143,15 @@ function MeetingCard({ id }: { id: string | number }) {
         label={t(active ? "meeting.join" : "meeting.start")}
         onClick={active ? () => window.open(url, "_blank", "noopener") : startMeeting}
       />
+      {meeting.mayEdit ? (
+        <Button
+          scale
+          size={ButtonSize.normal}
+          label={t("settings.title")}
+          testId="meet-room-meeting-settings"
+          onClick={openSettings}
+        />
+      ) : null}
     </section>
   );
 }
