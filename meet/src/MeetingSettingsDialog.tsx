@@ -59,9 +59,13 @@ function Setting(props: {
         />
       </div>
       {props.hint ? (
-        <Text fontSize="12px" color="var(--text-secondary-color, var(--text-color))">
-          {props.hint}
-        </Text>
+        // Under the label, which starts after the kit's 28-pixel switch and its 8-pixel gap: the hint reads as the
+        // label's, not as a line of its own under the switch.
+        <div style={{ paddingInlineStart: 36 }}>
+          <Text fontSize="12px" color="var(--text-secondary-color, var(--text-color))">
+            {props.hint}
+          </Text>
+        </div>
       ) : null}
     </div>
   );

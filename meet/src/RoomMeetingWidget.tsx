@@ -111,10 +111,11 @@ function MeetingCard({ id }: { id: string | number }) {
   };
 
   return (
-    <section aria-label={t("dialog.meeting")} className={styles.card} data-testid="meet-room-meeting">
+    <section aria-label={t("meeting.room")} className={styles.card} data-testid="meet-room-meeting">
       <div className={styles.heading}>
         <MeetIcon />
-        <strong>{t(active ? "meeting.live" : "dialog.meeting")}</strong>
+        {/* The card is a room's: "Room meeting", not the folder dialog's "Meeting of this folder". */}
+        <strong>{t(active ? "meeting.live" : "meeting.room")}</strong>
         {active && elapsed !== null ? (
           <span className={styles.elapsed}>
             {new Intl.NumberFormat(language, { style: "unit", unit: "minute" }).format(elapsed)}
