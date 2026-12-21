@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import {
   spreadStyles,
   clickBlockerScript,
@@ -47,7 +48,7 @@ ${clickBlockerScript}
 <body>
 <div id="spread-scroll">
   <div id="spread-container">
-    <div class="page-panel">${content}</div>
+    <div class="page-panel">${DOMPurify.sanitize(content, { FORCE_BODY: true })}</div>
   </div>
 </div>
 <footer id="reader-footer">
