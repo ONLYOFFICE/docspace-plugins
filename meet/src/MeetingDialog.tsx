@@ -19,6 +19,7 @@ import { ToastType } from "@onlyoffice/docspace-plugin-sdk";
 import { usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useState } from "react";
 
+import { withLanguage } from "./frame";
 import { t, tf } from "./locales";
 import { folderMeeting } from "./meeting";
 
@@ -68,7 +69,7 @@ export function MeetingDialog() {
           label={t("meeting.join")}
           isDisabled={!url}
           onClick={() => {
-            window.open(url, "_blank", "noopener");
+            window.open(withLanguage(url), "_blank", "noopener");
             closeModal();
           }}
         />

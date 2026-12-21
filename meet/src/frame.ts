@@ -48,14 +48,21 @@ export const meetLanguage = (culture: string): string => {
 
 const portalLanguage = (): string => /(?:^|;\s*)asc_language=([A-Za-z0-9-]+)/.exec(document.cookie)?.[1] ?? "";
 
+/** The address of a meeting the person opens, in their portal language (?lang=; not for a link they share). */
+export const withLanguage = (url: string): string => {
+  const lang = portalLanguage();
+  if (!lang) return url;
+  const [address, fragment] = url.split(/(?=#)/);
+  return `${address}${address.includes("?") ? "&" : "?"}lang=${meetLanguage(lang)}${fragment ?? ""}`;
+};
+
 /**
  * The address with the person's name and e-mail from their portal profile: the meeting app reads userInfo.displayName
  * and userInfo.email (JSON values) from the fragment, so the welcome page, the pre-join screen and the call show who it
- * is. ?lang= opens it in the person's portal language. The gate keeps both on its way to the meeting.
+ * is. ?lang= opens it in the person's portal language. The gate keeps it, and the fragment, on its way to the meeting.
  */
 export const withUserInfo = async (url: string): Promise<string> => {
-  const lang = portalLanguage();
-  const base = lang ? `${url}${url.includes("?") ? "&" : "?"}lang=${meetLanguage(lang)}` : url;
+  const base = withLanguage(url);
   try {
     const r = await fetch("/api/2.0/people/@self", { credentials: "same-origin" });
     const me = r.ok ? ((await r.json()) as { response?: Record<string, string> }).response : undefined;
