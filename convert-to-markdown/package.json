@@ -70,7 +70,7 @@
     "@onlyoffice/docspace-plugin-sdk": "^3.0.0",
     "@truto/turndown-plugin-gfm": "^1.0.2",
     "i18n-js": "^4.5.1",
-    "mammoth": "^1.11.0",
+    "mammoth": "^1.12.3",
     "turndown": "^7.2.2",
     "turndown-plugin-gfm": "^1.0.2"
   }
