@@ -35,6 +35,7 @@ type TAnswer = {
   url?: string;
   meetingOrigin?: string;
   title?: string;
+  name?: string;
   status?: TRoomMeetingStatus | null;
   settings?: TRoomMeetingSettings;
   mayEdit?: boolean;
@@ -54,6 +55,13 @@ export const meetingUrl = (url: unknown, origin: unknown, own: string = window.l
     ? url
     : undefined;
 
+/**
+ * The address with the meeting's name (the room's, or the document's outside any room), which the address does not
+ * carry: the meeting app shows it before joining and its moderator names the meeting with it (config.subject).
+ */
+export const named = (url: string, name: unknown): string =>
+  typeof name === "string" && name.trim() ? `${url}#config.subject=${encodeURIComponent(JSON.stringify(name.trim()))}` : url;
+
 const ask = async (query: Record<string, string>, signal?: AbortSignal): Promise<{ status: number; body: TAnswer }> => {
   const response = await fetch(`/gate/v1/meeting?${new URLSearchParams(query)}`, { credentials: "same-origin", signal });
   return { status: response.status, body: (await response.json().catch(() => ({}))) as TAnswer };
@@ -67,7 +75,7 @@ export async function roomMeeting(roomId: string | number, signal?: AbortSignal)
   const url = meetingUrl(body.url, body.meetingOrigin);
   if (!url) throw new Error("Invalid meeting address");
   return {
-    url,
+    url: named(url, body.name),
     status: body.status ?? null,
     // An older gate answers without settings: the card then offers none.
     settings: body.settings ?? null,
@@ -97,7 +105,7 @@ export async function folderMeeting(folderId: string | number): Promise<string> 
   const { status, body } = await ask({ folder: String(folderId) });
   const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
   if (!url) throw new Error(body.error || `HTTP ${status}`);
-  return url;
+  return named(url, body.name);
 }
 
 /** A file's meeting: its room's, or, outside any room, its own. */
@@ -105,7 +113,7 @@ export async function fileMeeting(fileId: string | number): Promise<{ url: strin
   const { status, body } = await ask({ file: String(fileId) });
   const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
   if (!url) throw new Error(body.error || `HTTP ${status}`);
-  return { url, title: body.title || "" };
+  return { url: named(url, body.name), title: body.title || "" };
 }
 
 /** Invites the room's other people to its meeting by the chat's bot; false where some could not be told. */

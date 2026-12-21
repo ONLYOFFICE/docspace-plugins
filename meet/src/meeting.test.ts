@@ -16,7 +16,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { meetingUrl } from "./meeting";
+import { meetingUrl, named } from "./meeting";
 
 describe("meetingUrl", () => {
   it("takes a meeting on the service the gate named", () => {
@@ -37,5 +37,16 @@ describe("meetingUrl", () => {
     expect(meetingUrl("https://meet.example.evil/x", "https://meet.example", own)).toBeUndefined();
     expect(meetingUrl("http://meet.example/x", "http://meet.example", own)).toBeUndefined();
     expect(meetingUrl("https://meet.example/x", undefined, own)).toBeUndefined();
+  });
+});
+
+describe("named", () => {
+  it("gives the meeting's name with its address", () => {
+    expect(named("https://meet.example/t/file-1", "Отчёт.docx")).toBe(`https://meet.example/t/file-1#config.subject=${encodeURIComponent('"Отчёт.docx"')}`);
+  });
+
+  it("leaves the address alone without a name", () => {
+    expect(named("https://meet.example/t/room-1", undefined)).toBe("https://meet.example/t/room-1");
+    expect(named("https://meet.example/t/room-1", " ")).toBe("https://meet.example/t/room-1");
   });
 });
