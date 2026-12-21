@@ -70,6 +70,34 @@ export const watchMeetingInfo = (fn: () => void): (() => void) => {
 export const leaveMeeting = (): void => leaveShown?.();
 
 /** The message cws-meet:info as the meeting sends it (useEmbeddedMeeting in onlyoffice-meet), or null if malformed. */
+/** The meeting the person is in, kept for the tab (sessionStorage), so a reload of the portal opens it again. */
+const KEPT = "meet-current-meeting";
+
+const keep = (link: string | undefined) => {
+  try {
+    if (link) window.sessionStorage.setItem(KEPT, link);
+    else window.sessionStorage.removeItem(KEPT);
+  } catch {
+    /* no storage: a reload opens the meetings' start page */
+  }
+};
+
+/** The meeting a reload of the portal interrupted, if any: its link, without the person's language and scheme. */
+export const keptMeeting = (): string | undefined => {
+  try {
+    const link = window.sessionStorage.getItem(KEPT) ?? "";
+    return /^https?:\/\//.test(link) ? link : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/** While the person is in a meeting, leaving or reloading the portal asks first (the browser's own question). */
+const askBeforeLeaving = (event: BeforeUnloadEvent) => {
+  event.preventDefault();
+  event.returnValue = "";
+};
+
 export const readMeetingInfo = (data: unknown): TMeetingInfo | null => {
   const d = data as Record<string, unknown> | null;
   if (!d || typeof d.name !== "string") return null;
@@ -129,6 +157,7 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
     switch (event.data?.type) {
       case "cws-meet:joined":
         joined = true;
+        window.addEventListener("beforeunload", askBeforeLeaving);
         showHome(false);
         sync();
         break;
@@ -143,10 +172,16 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
         if (home) sync();
         break;
       case "cws-meet:info":
-        if (joined) show(readMeetingInfo(event.data));
+        if (joined) {
+          const info = readMeetingInfo(event.data);
+          show(info);
+          keep(info?.link);
+        }
         break;
       case "cws-meet:left":
         joined = false;
+        window.removeEventListener("beforeunload", askBeforeLeaving);
+        keep(undefined);
         show(null);
         sync();
         if (!slot) onIdle();
@@ -200,6 +235,7 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
       unplace();
       window.removeEventListener("message", message);
       window.removeEventListener(THEME_EVENT, tellTheme);
+      window.removeEventListener("beforeunload", askBeforeLeaving);
       frame.removeEventListener("load", sync);
       host.remove();
       leaveShown = undefined;

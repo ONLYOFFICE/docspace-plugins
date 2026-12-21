@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { hostMeetingFrame } from "./meetingFrame";
+import { hostMeetingFrame, keptMeeting } from "./meetingFrame";
 import { portalScheme } from "./theme";
 
 /**
@@ -90,7 +90,9 @@ const create = (): HTMLIFrameElement => {
   f.id = "meet-frame";
   f.allow = ALLOW;
   f.referrerPolicy = "strict-origin-when-cross-origin";
-  void withUserInfo(HOME).then((url) => {
+  // a reload of the portal in a meeting opens that meeting again, through the screen before joining
+  const kept = keptMeeting();
+  void (kept ? Promise.resolve(withPortalLook(kept)) : withUserInfo(HOME)).then((url) => {
     if (frame !== f) return;
     // listened to only once the real address is set: a frame without one fires "load" for about:blank
     f.addEventListener("load", () => {
