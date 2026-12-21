@@ -40,7 +40,7 @@ import {
 import AppFrame from "./AppFrame";
 import { withPortalLook } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
-import { fileMeeting } from "./meeting";
+import { fileMeeting, inviteRoomContacts, roomMeeting } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
 import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
@@ -60,6 +60,38 @@ const pageItem = (): IArticleNavigationItem => ({
   appears: [Section.Files],
   // the meetings' card on the Home page
   dashboardCard: { description: t("desc") },
+});
+
+/** "Room meeting" in a room's menu, which the room's header shows too (the SDK has no button of the header): joins the
+ *  room's meeting, or starts it and invites the room's people as the room's card does. */
+const roomMeetingItem = (): IContextMenuItem => ({
+  key: "meet-room",
+  label: t("meeting.room"),
+  icon: menuIcon(),
+  fileType: [FilesType.room],
+  usersTypes: MEMBERS,
+  placement: "top",
+  onItemClick: async (id: string | number): Promise<IMessage> => {
+    const tab = window.open("about:blank", "_blank");
+    try {
+      const meeting = await roomMeeting(id);
+      if (!meeting) throw new Error("no access");
+      if (tab) {
+        tab.opener = null;
+        tab.location.replace(withPortalLook(meeting.url));
+      } else window.location.assign(withPortalLook(meeting.url));
+      if (!meeting.status?.count && !(await inviteRoomContacts(id).catch(() => false))) {
+        return { actions: [Actions.showToast], toastProps: [{ type: ToastType.error, title: t("meeting.inviteIncomplete") }] };
+      }
+      return { actions: [] };
+    } catch (e) {
+      tab?.close();
+      return {
+        actions: [Actions.showToast],
+        toastProps: [{ type: ToastType.error, title: `${t("meeting.failed")}${String((e as Error)?.message || e)}` }],
+      };
+    }
+  },
 });
 
 /** Documents, spreadsheets, presentations and PDFs: what the editor opens, so what a meeting can present. */
@@ -142,6 +174,7 @@ class Meet
     eventType: THEME_EVENT as Events,
     eventHandler: (): IMessage => {
       this.updateContextMenuItem(meetingItem());
+      this.updateContextMenuItem(roomMeetingItem());
       this.updateMainButtonItem(createItem());
       return { actions: [Actions.updateContextMenuItems, Actions.updateMainButtonItems] };
     },
@@ -151,6 +184,7 @@ class Meet
   onLoadCallback = async (): Promise<void> => {
     this.addArticleNavigationItem(pageItem());
     this.addContextMenuItem(meetingItem());
+    this.addContextMenuItem(roomMeetingItem());
     this.addMainButtonItem(createItem());
     this.addEventListenerItem(this.themeListener());
     watchTheme();
@@ -176,7 +210,10 @@ class Meet
   setLanguage = (language: PluginLocale): void => {
     setLocale(language);
     if (this.articleNavigationItems.has(KEY)) this.updateArticleNavigationItem(pageItem());
-    if (this.contextMenuItems.size) this.updateContextMenuItem(meetingItem());
+    if (this.contextMenuItems.size) {
+      this.updateContextMenuItem(meetingItem());
+      this.updateContextMenuItem(roomMeetingItem());
+    }
     if (this.mainButtonItems.size) this.updateMainButtonItem(createItem());
   };
 
