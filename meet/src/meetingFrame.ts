@@ -73,7 +73,24 @@ export const leaveMeeting = (): void => leaveShown?.();
 /** The meeting the person is in, kept for the tab (sessionStorage), so a reload of the portal opens it again. */
 const KEPT = "meet-current-meeting";
 
+// The portal's page is going away (a reload): the meeting leaves on its own beforeunload, after the portal's, and says
+// so before the portal's pagehide; that must not forget it, or the reload would not open it again. A person who stays
+// on the page (the browser's question answered "stay") gets the usual forgetting back two seconds later.
+let unloading = false;
+let watched: Window | undefined;
+const watchUnload = () => {
+  if (watched === window) return;
+  watched = window;
+  window.addEventListener("beforeunload", () => {
+    unloading = true;
+    setTimeout(() => {
+      unloading = false;
+    }, 2000);
+  });
+};
+
 const keep = (link: string | undefined) => {
+  if (!link && unloading) return;
   try {
     if (link) window.sessionStorage.setItem(KEPT, link);
     else window.sessionStorage.removeItem(KEPT);
@@ -111,6 +128,7 @@ export const readMeetingInfo = (data: unknown): TMeetingInfo | null => {
  *  of the deployment. It is the origin of the first meeting message from the frame's own window, and only that origin
  *  is answered and listened to afterwards. */
 export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
+  watchUnload();
   let origin = "";
   const host = document.createElement("div");
   host.className = styles.meetingHost;
