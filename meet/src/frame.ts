@@ -15,6 +15,7 @@
  */
 
 import { hostMeetingFrame } from "./meetingFrame";
+import { portalScheme } from "./theme";
 
 /**
  * The meetings' iframe, kept outside React, as Digital Workspace keeps it (integrations/docspace-plugin frame.ts). The
@@ -48,21 +49,22 @@ export const meetLanguage = (culture: string): string => {
 
 const portalLanguage = (): string => /(?:^|;\s*)asc_language=([A-Za-z0-9-]+)/.exec(document.cookie)?.[1] ?? "";
 
-/** The address of a meeting the person opens, in their portal language (?lang=; not for a link they share). */
-export const withLanguage = (url: string): string => {
+/** The address of a meeting the person opens, in their portal language and colour scheme (?lang=, ?theme=; not for a
+ *  link they share). */
+export const withPortalLook = (url: string): string => {
   const lang = portalLanguage();
-  if (!lang) return url;
+  const query = [lang && `lang=${meetLanguage(lang)}`, `theme=${portalScheme()}`].filter(Boolean).join("&");
   const [address, fragment] = url.split(/(?=#)/);
-  return `${address}${address.includes("?") ? "&" : "?"}lang=${meetLanguage(lang)}${fragment ?? ""}`;
+  return `${address}${address.includes("?") ? "&" : "?"}${query}${fragment ?? ""}`;
 };
 
 /**
  * The address with the person's name and e-mail from their portal profile: the meeting app reads userInfo.displayName
  * and userInfo.email (JSON values) from the fragment, so the welcome page, the pre-join screen and the call show who it
- * is. ?lang= opens it in the person's portal language. The gate keeps it, and the fragment, on its way to the meeting.
+ * is. ?lang= and ?theme= open it in the person's portal language and colour scheme. The gate keeps them, and the fragment, on its way to the meeting.
  */
 export const withUserInfo = async (url: string): Promise<string> => {
-  const base = withLanguage(url);
+  const base = withPortalLook(url);
   try {
     const r = await fetch("/api/2.0/people/@self", { credentials: "same-origin" });
     const me = r.ok ? ((await r.json()) as { response?: Record<string, string> }).response : undefined;

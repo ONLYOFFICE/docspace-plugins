@@ -23,6 +23,9 @@ export const THEME_EVENT = "meet-theme";
 
 const dark = (): boolean => typeof document !== "undefined" && document.documentElement?.dataset?.theme === "dark";
 
+/** The portal's colour scheme, which the meeting app is told to take (?theme=, cws-meet:theme). */
+export const portalScheme = (): "dark" | "light" => (dark() ? "dark" : "light");
+
 export const menuIcon = (): string => (dark() ? "menu-16-dark.svg" : "menu-16.svg");
 
 /** Announces a change of the portal's theme as THEME_EVENT, for the items to be drawn again with the other icon. */

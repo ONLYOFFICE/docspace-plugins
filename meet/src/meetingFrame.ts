@@ -15,6 +15,7 @@
  */
 
 import styles from "./AppFrame.module.css";
+import { THEME_EVENT, portalScheme } from "./theme";
 
 /** What the meeting's own header shows, for the bar over it (the meeting leaves its header out: hideMeetingHeader). */
 export type TMeetingInfo = {
@@ -112,9 +113,14 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
     host.classList.toggle(styles.meetingCompact, compact);
     if (compact) host.removeAttribute("style");
     else if (slot) fit();
+    tellTheme();
     // bar: the page's bar shows the meeting's name, timer and "Copy link", so the meeting leaves its own header out
     if (origin) frame.contentWindow?.postMessage({ type: "cws-meet:display", compact, bar: true }, origin);
   };
+
+  // the meeting takes the portal's colour scheme, also when the person changes it
+  const tellTheme = () =>
+    origin && frame.contentWindow?.postMessage({ type: "cws-meet:theme", theme: portalScheme() }, origin);
 
   const message = (event: MessageEvent) => {
     if (event.source !== frame.contentWindow) return;
@@ -154,6 +160,7 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
     }
   };
   window.addEventListener("message", message);
+  window.addEventListener(THEME_EVENT, tellTheme);
   frame.addEventListener("load", sync);
   leaveShown = () => origin && frame.contentWindow?.postMessage({ type: "cws-meet:leave" }, origin);
   settingsShown = () => origin && frame.contentWindow?.postMessage({ type: "cws-meet:settings" }, origin);
@@ -192,6 +199,7 @@ export function hostMeetingFrame(frame: HTMLIFrameElement, onIdle: () => void) {
     dispose() {
       unplace();
       window.removeEventListener("message", message);
+      window.removeEventListener(THEME_EVENT, tellTheme);
       frame.removeEventListener("load", sync);
       host.remove();
       leaveShown = undefined;

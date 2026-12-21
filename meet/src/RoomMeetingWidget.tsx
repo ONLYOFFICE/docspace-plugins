@@ -19,7 +19,7 @@ import { ToastType } from "@onlyoffice/docspace-plugin-sdk";
 import { useCurrentFile, usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useRef, useState } from "react";
 
-import { withLanguage } from "./frame";
+import { withPortalLook } from "./frame";
 import { currentLanguage, t } from "./locales";
 import { MeetingSettingsDialog, settingsRequest } from "./MeetingSettingsDialog";
 import { inviteRoomContacts, roomMeeting } from "./meeting";
@@ -101,7 +101,7 @@ function MeetingCard({ id }: { id: string | number }) {
       return;
     }
     tab.opener = null;
-    tab.location.replace(withLanguage(url));
+    tab.location.replace(withPortalLook(url));
     sending.current = true;
     try {
       const sent = await inviteRoomContacts(id).catch(() => false);
@@ -143,7 +143,7 @@ function MeetingCard({ id }: { id: string | number }) {
         scale
         size={ButtonSize.normal}
         label={t(active ? "meeting.join" : "meeting.start")}
-        onClick={active ? () => window.open(withLanguage(url), "_blank", "noopener") : startMeeting}
+        onClick={active ? () => window.open(withPortalLook(url), "_blank", "noopener") : startMeeting}
       />
       {meeting.mayEdit ? (
         <Button

@@ -38,7 +38,7 @@ import {
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import AppFrame from "./AppFrame";
-import { withLanguage } from "./frame";
+import { withPortalLook } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
 import { fileMeeting } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
@@ -81,8 +81,8 @@ const meetingItem = (): IContextMenuItem => ({
       const { url } = await fileMeeting(id);
       if (tab) {
         tab.opener = null;
-        tab.location.replace(withLanguage(url));
-      } else window.location.assign(withLanguage(url));
+        tab.location.replace(withPortalLook(url));
+      } else window.location.assign(withPortalLook(url));
       return { actions: [] };
     } catch (e) {
       tab?.close();
