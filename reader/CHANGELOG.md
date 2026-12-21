@@ -6,6 +6,7 @@
 
 - book file icon size in the file list: the 48x48 icon is used instead of the 16x16 one
 - scripts, frames and event handlers inside a book file are no longer run by the reader
+- the reader window fits on the screen without its own scroll bars
 
 ## 1.1.0
 
