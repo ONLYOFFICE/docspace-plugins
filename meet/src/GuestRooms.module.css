@@ -1,40 +1,93 @@
-.page {
+/* under the bar, which is the one of the meetings' page (AppFrame.module.css) */
+.body {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 640px;
   min-width: 0;
+  padding: 4px 20px 20px;
 }
 
-.title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-  color: var(--text-color, inherit);
+/* nothing to list: the text stands in the middle, as in the portal's own empty sections */
+.alone {
+  align-items: center;
+  padding-top: 96px;
+  text-align: center;
 }
 
+/* as many columns as fit, a single room as wide as any other */
 .rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.room {
+.card {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  border-bottom: 1px solid var(--border-color, #d0d5da);
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--text-color, #333) 20%, var(--background-color, #fff));
+  border-radius: 6px;
 }
 
-.name {
+/* a running meeting: the tint of the room's own meeting card (RoomMeetingWidget.module.css) */
+.live {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent-main) 12%, var(--background-color, transparent));
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
+  min-height: 36px;
+}
+
+/* the kit's icon gives way to a long name otherwise */
+.icon {
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name,
+.status {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.name {
   font-size: 14px;
   font-weight: 600;
+  line-height: 20px;
   color: var(--text-color, inherit);
+}
+
+.status {
+  font-size: 12px;
+  line-height: 16px;
+  color: color-mix(in srgb, var(--text-color, #333) 76%, var(--background-color, #fff));
+}
+
+.status strong {
+  font-weight: 600;
+  color: var(--accent-main, #4781d1);
+}
+
+@media (max-width: 600px) {
+  .body {
+    padding: 4px 16px 16px;
+  }
 }

@@ -19,7 +19,17 @@
  * asks DocSpace for each), so the meetings' own home page is not theirs. The SDK's current user does not say it.
  */
 
-export type TRoom = { id: number | string; title: string };
+/** The room's picture as the portal gives it; `medium` is empty where the room has none and shows its initials. */
+export type TRoomLogo = {
+  original: string;
+  large: string;
+  medium: string;
+  small: string;
+  color?: string;
+  cover?: { id: string; data: string };
+};
+
+export type TRoom = { id: number | string; title: string; logo?: TRoomLogo };
 
 let known: boolean | undefined;
 let asking: Promise<boolean> | undefined;
@@ -50,5 +60,5 @@ export const isGuest = (): Promise<boolean> => {
 /** The rooms the person is in, as the portal lists them. */
 export const myRooms = async (): Promise<TRoom[]> => {
   const list = (await get("/api/2.0/files/rooms?count=100")) as { folders?: TRoom[] } | undefined;
-  return (list?.folders ?? []).map(({ id, title }) => ({ id, title }));
+  return (list?.folders ?? []).map(({ id, title, logo }) => ({ id, title, logo }));
 };

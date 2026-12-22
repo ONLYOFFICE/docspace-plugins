@@ -52,8 +52,9 @@ describe("myRooms", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("gives the rooms' ids and names", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => answer({ folders: [{ id: 7, title: "Room 1", access: 2 }] })));
+    const logo = { original: "", large: "", medium: "", small: "", color: "6191F2" };
+    vi.stubGlobal("fetch", vi.fn(async () => answer({ folders: [{ id: 7, title: "Room 1", logo, access: 2 }] })));
     const { myRooms } = await import("./guest");
-    expect(await myRooms()).toEqual([{ id: 7, title: "Room 1" }]);
+    expect(await myRooms()).toEqual([{ id: 7, title: "Room 1", logo }]);
   });
 });
