@@ -47,6 +47,14 @@ export const chatAddress = (search = window.location.search): string => {
   return room && /^[0-9a-f-]{36}$/i.test(room) ? `${CHAT}rooms/${room}` : CHAT;
 };
 
+/** The visit to the page whose conversation the frame has been given: the portal's router gives every navigation a key
+ *  of its own, also to the same address, and keeps it while the page is mounted again. */
+let given = "";
+const visit = (): string => {
+  const state = window.history.state as { key?: unknown } | null;
+  return `${typeof state?.key === "string" ? state.key : ""} ${window.location.search}`;
+};
+
 const create = (): HTMLIFrameElement => {
   const f = document.createElement("iframe");
   f.id = "chat-frame";
@@ -58,6 +66,7 @@ const create = (): HTMLIFrameElement => {
     for (const fn of onLoaded) fn();
   });
   f.src = chatAddress();
+  given = visit();
   return f;
 };
 
@@ -66,10 +75,15 @@ const move = (parent: Element, f: HTMLIFrameElement) => {
   else parent.appendChild(f);
 };
 
-/** Opens a conversation in the kept frame (the page was opened again with `?room=`). */
-export const openRoom = (search: string): void => {
-  const address = chatAddress(search);
-  if (frame && address !== CHAT) frame.src = address;
+/** Opens the conversation of the page's address in the kept frame, once for each visit. The page is mounted again on
+ *  every new count with the address it had: loading the conversation then would start the chat over, which tells its
+ *  count anew, and so on without end. */
+export const openRoom = (): void => {
+  const now = visit();
+  if (!frame || now === given) return;
+  given = now;
+  const address = chatAddress();
+  if (address !== CHAT) frame.src = address;
 };
 
 /** Puts the chat's frame into `slot` (the same frame when the page was mounted again right away); → whether it has

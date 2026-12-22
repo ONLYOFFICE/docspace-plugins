@@ -15,7 +15,7 @@
  */
 
 import { Button, ButtonSize, Text } from "@onlyoffice/apps-ui-kit";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import styles from "./AppFrame.module.css";
 import { borrowFrame, chatAddress, chatFrame, openRoom } from "./frame";
@@ -101,9 +101,16 @@ const AppFrame = () => {
     const lent = borrowFrame(slot.current, styles.frame, label, () => setLoaded(true));
     if (lent.loaded) setLoaded(true);
     // opened again with ?room= (a sent file's toast, the room card): that conversation in the kept frame
-    openRoom(window.location.search);
+    openRoom();
     return lent.give;
   }, [label]);
+
+  // a link to another conversation followed on this page (a line behind the badge of Rooms) changes the address alone:
+  // the portal does not tell the page
+  useEffect(() => {
+    const follow = window.setInterval(openRoom, 300);
+    return () => window.clearInterval(follow);
+  }, []);
 
   // a layout effect: the first measurement lands before the first paint, so the page shows in its place at once
   useLayoutEffect(() => {
