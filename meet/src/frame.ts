@@ -33,7 +33,7 @@ const ALLOW = "camera; microphone; display-capture; fullscreen; autoplay; clipbo
 
 /** Languages the meeting app translates (its lang/languages.json; re-check when it is upgraded). */
 const MEET_LANGUAGES =
-  "af ar be bg ca cs da de dsb el en eo es es-US et eu fa fi fr fr-CA gl he hi hr hsb hu hy id is it ja kab kk ko lt lv ml mn mr nb nl no oc pl pt pt-BR ro ru sc sk sl sq sr sv te tr uk vi zh-CN zh-TW".split(
+  "af ar az be bg ca cs da de dsb el en eo es es-US et eu fa fi fr fr-CA gl he hi hr hsb hu hy id is it ja kab kk ko lo lt lv ml mn mr nb nl no oc pl pt pt-BR ro ru sc si sk sl sq sr sr-Latn sv te tr uk vi zh-CN zh-TW".split(
     " ",
   );
 
@@ -41,19 +41,24 @@ const MEET_LANGUAGES =
  *  missing. */
 export const meetLanguage = (culture: string): string => {
   const find = (code: string) => MEET_LANGUAGES.find((x) => x.toLowerCase() === code.toLowerCase());
-  const [base, ...rest] = culture.split("-");
-  const region = rest.find((p) => p.length === 2) ?? "";
+  const [base, second = "", ...rest] = culture.split("-");
+  const region = [second, ...rest].find((p) => p.length === 2) ?? "";
   if (base === "zh") return ["TW", "HK", "MO"].includes(region.toUpperCase()) ? "zh-TW" : "zh-CN";
-  return find(culture) ?? find(`${base}-${region}`) ?? find(base) ?? "en";
+  return (
+    find(culture) ?? find(`${base}-${second}`) ?? find(`${base}-${region}`) ?? find(base) ?? "en"
+  );
 };
 
-const portalLanguage = (): string => /(?:^|;\s*)asc_language=([A-Za-z0-9-]+)/.exec(document.cookie)?.[1] ?? "";
+const portalLanguage = (): string =>
+  /(?:^|;\s*)asc_language=([A-Za-z0-9-]+)/.exec(document.cookie)?.[1] ?? "";
 
 /** The address of a meeting the person opens, in their portal language and colour scheme (?lang=, ?theme=; not for a
  *  link they share). */
 export const withPortalLook = (url: string): string => {
   const lang = portalLanguage();
-  const query = [lang && `lang=${meetLanguage(lang)}`, `theme=${portalScheme()}`].filter(Boolean).join("&");
+  const query = [lang && `lang=${meetLanguage(lang)}`, `theme=${portalScheme()}`]
+    .filter(Boolean)
+    .join("&");
   const [address, fragment] = url.split(/(?=#)/);
   return `${address}${address.includes("?") ? "&" : "?"}${query}${fragment ?? ""}`;
 };
@@ -67,7 +72,9 @@ export const withUserInfo = async (url: string): Promise<string> => {
   const base = withPortalLook(url);
   try {
     const r = await fetch("/api/2.0/people/@self", { credentials: "same-origin" });
-    const me = r.ok ? ((await r.json()) as { response?: Record<string, string> }).response : undefined;
+    const me = r.ok
+      ? ((await r.json()) as { response?: Record<string, string> }).response
+      : undefined;
     const name = me?.displayName || [me?.firstName, me?.lastName].filter(Boolean).join(" ");
     const params = [
       name && `userInfo.displayName=${encodeURIComponent(JSON.stringify(name))}`,
