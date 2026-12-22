@@ -15,7 +15,7 @@
  */
 
 import { useCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { CHAT } from "./chatApi";
 import { useFullScreenViewer } from "./fullScreen";
@@ -63,18 +63,75 @@ const useEdgeToEdge = () => {
   return { box, edge };
 };
 
+/** Less than this the conversation is of no use: the panel scrolls instead. */
+const MIN_HEIGHT = 360;
+
+/** What the panel scrolls its content in; null where the page itself does. The portal's scroll bar is known by its class:
+ *  while everything fits, its style says that it does not scroll. */
+const scrollerOf = (from: HTMLElement): HTMLElement | null => {
+  const portals = from.closest<HTMLElement>(".ScrollbarsCustom-Scroller, .scroller");
+  if (portals) return portals;
+  for (let up = from.parentElement; up && up !== document.body; up = up.parentElement)
+    if (/auto|scroll/.test(getComputedStyle(up).overflowY)) return up;
+  return null;
+};
+
+/**
+ * The height from the tab's own top to where the panel ends on the screen, so that the conversation's input is always
+ * seen. Measured: what is above depends on the portal (its bar over the page, as the one that asks to activate the
+ * e-mail) and on the room's title. `under` takes up the panel's own space below the tab, which would make it scroll.
+ */
+const useRestOfPanel = (box: RefObject<HTMLDivElement | null>, shown: boolean) => {
+  const [rest, setRest] = useState<{ height: number; under: number } | null>(null);
+  useLayoutEffect(() => {
+    const own = box.current;
+    if (!own || !shown) return;
+    const scroller = scrollerOf(own);
+    const measure = () => {
+      const scrolled = scroller ? scroller.scrollTop : window.scrollY;
+      const top = own.getBoundingClientRect().top + scrolled;
+      const end = Math.min(scroller?.getBoundingClientRect().bottom ?? window.innerHeight, window.innerHeight);
+      const free = Math.floor(end - top);
+      const height = Math.max(MIN_HEIGHT, free);
+      const over = scroller && free >= MIN_HEIGHT ? scroller.scrollHeight - scroller.clientHeight : 0;
+      setRest((was) => {
+        // the overflow counts only once the height is the right one
+        if (was?.height !== height) return { height, under: was?.under ?? 0 };
+        return over > 0 ? { height, under: was.under - over } : was;
+      });
+    };
+    measure();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(scroller ?? document.body);
+    window.addEventListener("resize", measure);
+    // the portal's bar may come and go, and the panel slide in, without a change of any size here
+    const late = window.setInterval(measure, 500);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      window.clearInterval(late);
+    };
+  }, [box, shown]);
+  return rest;
+};
+
 export function RoomChatTab() {
   const item = useCurrentFile();
   const frame = useRef<HTMLIFrameElement>(null);
   const current = useCallback(() => frame.current, []);
   const { box, edge } = useEdgeToEdge();
+  const rest = useRestOfPanel(box, Boolean(item?.id && item.isRoom));
   // the portal's own file selector for the conversation's attachments
   useSelectorBridge(current, SELECTOR_LABELS());
   // a picture opened in the conversation is shown over the whole portal
   useFullScreenViewer(current);
   if (!item?.id || !item.isRoom) return <div ref={box} />;
   return (
-    <div ref={box} style={{ marginLeft: -edge.left, marginRight: -edge.right }}>
+    <div
+      ref={box}
+      className={styles.box}
+      style={{ marginLeft: -edge.left, marginRight: -edge.right, height: rest?.height, marginBottom: rest?.under }}
+    >
       <iframe
         ref={frame}
         key={item.id}
