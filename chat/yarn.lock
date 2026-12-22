@@ -53,12 +53,13 @@
   resolved "https://registry.yarnpkg.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz#f4c663e862f06dc98ca4d453862c46902789a18d"
   integrity sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==
 
-"@onlyoffice/apps-ui-kit@file:./onlyoffice-apps-ui-kit-4.0.2.tgz":
-  version "4.0.2"
-  resolved "file:./onlyoffice-apps-ui-kit-4.0.2.tgz#298fa9bd1499be4cb69d59e51127bdb038a975ea"
+"@onlyoffice/apps-ui-kit@file:./onlyoffice-apps-ui-kit-4.1.0.tgz":
+  version "4.1.0"
+  resolved "file:./onlyoffice-apps-ui-kit-4.1.0.tgz#4a50c23922b9e1e760a23de68d40c9af19bcc7b5"
   dependencies:
     "@floating-ui/dom" "1.6.13"
     "@onlyoffice/docspace-api-sdk" "^3.7.0"
+    "@tanstack/react-virtual" "3.14.16"
     classnames "2.5.1"
     cnbuilder "3.1.0"
     copy-to-clipboard "3.3.3"
@@ -77,7 +78,6 @@
     react-device-detect "2.2.3"
     react-draggable "4.4.6"
     react-dropzone "11.7.1"
-    react-hotkeys-hook "3.4.7"
     react-svg "16.4.2"
     react-text-mask "5.5.0"
     react-toastify "10.0.6"
@@ -210,6 +210,18 @@
     "@babel/runtime" "^7.23.2"
     content-type "^1.0.5"
     tslib "^2.6.2"
+
+"@tanstack/react-virtual@3.14.16":
+  version "3.14.16"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-virtual/-/react-virtual-3.14.16.tgz#73783d81478b06003701f5399c4619f240fd9d38"
+  integrity sha512-l7muFr3BozVei4DUizxqzqznyWO2bspAn5urGsllfSiw4SL86HreMniFTSXIfDX+Zpc7jHcO02NKYTg4hJtvlg==
+  dependencies:
+    "@tanstack/virtual-core" "3.19.1"
+
+"@tanstack/virtual-core@3.19.1":
+  version "3.19.1"
+  resolved "https://registry.yarnpkg.com/@tanstack/virtual-core/-/virtual-core-3.19.1.tgz#e854bce0b515b15f085bd245cd5bdaff625bcd36"
+  integrity sha512-l2WWYlRblIesvv/iEs/5OIVQvr8EML3Wh4pxmdROlDrd5L9/J8Vk26MfTCOp2kA6CM5Ve0SDkPX5uupyrfA2AA==
 
 "@types/chai@^5.2.2":
   version "5.2.3"
@@ -717,11 +729,6 @@ hex-rgb@5.0.0:
   resolved "https://registry.yarnpkg.com/hex-rgb/-/hex-rgb-5.0.0.tgz#e2c9eb6a37498d66c5a350a221ed4c2c7d1a92d6"
   integrity sha512-NQO+lgVUCtHxZ792FodgW0zflK+ozS9X9dwGp9XvvmPlH7pyxd588cn24TD3rmPm/N0AIRXF10Otah8yKqGw4w==
 
-hotkeys-js@3.9.4:
-  version "3.9.4"
-  resolved "https://registry.yarnpkg.com/hotkeys-js/-/hotkeys-js-3.9.4.tgz#ce1aa4c3a132b6a63a9dd5644fc92b8a9b9cbfb9"
-  integrity sha512-2zuLt85Ta+gIyvs4N88pCYskNrxf1TFv3LR9t5mdAZIX8BcgQQ48F2opUptvHa6m8zsy5v/a0i9mWzTrlNWU0Q==
-
 iconv-lite@^0.7.0:
   version "0.7.3"
   resolved "https://registry.yarnpkg.com/iconv-lite/-/iconv-lite-0.7.3.tgz#84ee12f963e7de50bc01a13e160a078b3b0f415f"
@@ -1122,13 +1129,6 @@ react-dropzone@11.7.1:
     attr-accept "^2.2.2"
     file-selector "^0.4.0"
     prop-types "^15.8.1"
-
-react-hotkeys-hook@3.4.7:
-  version "3.4.7"
-  resolved "https://registry.yarnpkg.com/react-hotkeys-hook/-/react-hotkeys-hook-3.4.7.tgz#e16a0a85f59feed9f48d12cfaf166d7df4c96b7a"
-  integrity sha512-+bbPmhPAl6ns9VkXkNNyxlmCAIyDAcWbB76O4I0ntr3uWCRuIQf/aRLartUahe9chVMPj+OEzzfk3CQSjclUEQ==
-  dependencies:
-    hotkeys-js "3.9.4"
 
 react-is@^16.13.1:
   version "16.13.1"

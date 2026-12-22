@@ -26,7 +26,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.0.2.tgz",
+    "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.1.0.tgz",
     "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
