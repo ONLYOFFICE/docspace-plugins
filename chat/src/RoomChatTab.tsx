@@ -23,6 +23,7 @@ import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
 import styles from "./RoomChatTab.module.css";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
+import { showsChatOf } from "./shownRoom";
 import { roomChatKey } from "./targets";
 
 export const ROOM_CHAT_TAB = "chat-room-chat";
@@ -140,7 +141,10 @@ export function RoomChatTab() {
   const current = useCallback(() => frame.current, []);
   const { box, edge } = useEdgeToEdge();
   const rest = useRestOfPanel(box, Boolean(item?.id && item.isRoom));
-  useFreshCounts(item?.isRoom && item.id ? item.id : undefined);
+  const shownId = item?.isRoom && item.id ? item.id : undefined;
+  useFreshCounts(shownId);
+  // for roomBridge.ts: this room's chat is on the screen
+  useEffect(() => (shownId === undefined ? undefined : showsChatOf(shownId)), [shownId]);
   // the portal's own file selector for the conversation's attachments
   useSelectorBridge(current, SELECTOR_LABELS());
   // a picture opened in the conversation is shown over the whole portal

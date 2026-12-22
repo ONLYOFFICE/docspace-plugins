@@ -8,6 +8,9 @@ the message that names the person (`@name`, `@all`, `@here`), else the newest. A
 the chat's `GET /v1/unread`: the chat service has to be of the same release as the plugin, or later. A portal before 4.1
 leaves the badge of Rooms as it is.
 
+"Open room" in the menu of a room's chat opens the room with its Chat tab, without loading the portal anew (on a phone
+the room alone, which the info panel would cover).
+
 ## What the portal needs
 
 The plugin draws a frame and nothing else; the chat service is ONLYOFFICE Chat (`onlyoffice-chat`,

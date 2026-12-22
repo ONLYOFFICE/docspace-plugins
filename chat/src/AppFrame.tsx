@@ -21,6 +21,7 @@ import styles from "./AppFrame.module.css";
 import { borrowFrame, chatAddress, chatFrame, openRoom } from "./frame";
 import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
+import { useRoomBridge } from "./roomBridge";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
 
 /**
@@ -91,6 +92,8 @@ const AppFrame = () => {
 
   // the portal's own file selector for the chat's attachments ("From Documents", "Save to Documents")
   useSelectorBridge(chatFrame, SELECTOR_LABELS());
+  // "Open room" in the menu of a room's chat
+  useRoomBridge(chatFrame);
   // a picture opened in the chat is shown over the whole portal
   useFullScreenViewer(chatFrame);
 
