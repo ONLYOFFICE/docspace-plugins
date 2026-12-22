@@ -97,9 +97,9 @@
   dependencies:
     axios "1.13.5"
 
-"@onlyoffice/docspace-plugin-sdk@file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz":
-  version "3.1.0-20261215.5"
-  resolved "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz#286c252654bb7e4e0ed6fb65d7916aab8d8edc0f"
+"@onlyoffice/docspace-plugin-sdk@file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz":
+  version "3.1.0-20261222.8"
+  resolved "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz#991e3f093be75068eadadd447f0eba2fed6d3d1a"
   dependencies:
     "@types/react" "^19.0.0"
     inquirer "^9.1.0"

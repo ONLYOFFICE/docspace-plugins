@@ -39,7 +39,16 @@ export type TRoom = {
   mentions?: number;
 };
 
-export type TPerson = { user_id: string; display_name: string; username: string; bot?: boolean };
+export type TPerson = { user_id: string; display_name: string; username: string; bot?: boolean; avatar?: string };
+
+/** A room with unread messages and the one that stands for them: the newest that names the person, else the newest. */
+export type TUnreadRoom = {
+  room_id: string;
+  room_name: string;
+  room_key?: string;
+  author?: TPerson;
+  message: { body: string; created_at: string; files?: { name: string }[] };
+};
 
 type TSession = { token: string; expires_at: number };
 
@@ -110,11 +119,14 @@ export const members = (roomId: string): Promise<{ user_id: string }[]> =>
 
 export const presence = async (): Promise<string[]> => (await call<{ online: string[] }>("GET", "/v1/presence")).online;
 
+/** The conversations with unread messages, each with the message to show for it. */
+export const unreadRooms = (): Promise<TUnreadRoom[]> => call("GET", "/v1/unread");
+
 export const sendMessage = (roomId: string, body: string): Promise<unknown> =>
   call("POST", `/v1/rooms/${roomId}/messages`, { body });
 
 /** Unread messages over every conversation of the person: the sidebar's count. */
-export const unread = async (): Promise<number> => (await rooms()).reduce((sum, room) => sum + room.unread, 0);
+export const unreadOf = (list: TRoom[]): number => list.reduce((sum, room) => sum + room.unread, 0);
 
 /** Where a conversation opens in the portal: the chat's own page with the room in it. */
 export const roomPage = (roomId: string): string => `/p/chat?room=${encodeURIComponent(roomId)}`;

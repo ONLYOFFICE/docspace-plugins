@@ -15,9 +15,10 @@
  */
 
 import { useCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
-import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { CHAT } from "./chatApi";
+import { REREAD_EVENT, getRoomCounts } from "./counts";
 import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
 import styles from "./RoomChatTab.module.css";
@@ -115,12 +116,31 @@ const useRestOfPanel = (box: RefObject<HTMLDivElement | null>, shown: boolean) =
   return rest;
 };
 
+const REREAD_MS = 3000;
+
+/** The conversation here tells no count. While the room has unread messages, the counts are read again every few
+ *  seconds, so that the badge goes soon after the person has read it; and once more when they leave the tab. */
+const useFreshCounts = (roomId: string | number | undefined) => {
+  useEffect(() => {
+    if (roomId === undefined) return;
+    const reread = () => window.dispatchEvent(new Event(REREAD_EVENT));
+    const timer = window.setInterval(() => {
+      if (!document.hidden && getRoomCounts()[roomId]) reread();
+    }, REREAD_MS);
+    return () => {
+      window.clearInterval(timer);
+      reread();
+    };
+  }, [roomId]);
+};
+
 export function RoomChatTab() {
   const item = useCurrentFile();
   const frame = useRef<HTMLIFrameElement>(null);
   const current = useCallback(() => frame.current, []);
   const { box, edge } = useEdgeToEdge();
   const rest = useRestOfPanel(box, Boolean(item?.id && item.isRoom));
+  useFreshCounts(item?.isRoom && item.id ? item.id : undefined);
   // the portal's own file selector for the conversation's attachments
   useSelectorBridge(current, SELECTOR_LABELS());
   // a picture opened in the conversation is shown over the whole portal

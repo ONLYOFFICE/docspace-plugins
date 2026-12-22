@@ -18,6 +18,8 @@ import {
   Actions,
   type Events,
   FilesType,
+  type IArticleBadgeItem,
+  type IArticleBadgePlugin,
   type IArticleButtonItem,
   type IArticleButtonPlugin,
   type IArticleNavigationItem,
@@ -39,12 +41,13 @@ import {
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import AppFrame from "./AppFrame";
-import { BADGES_EVENT, badgeText, getCount } from "./counts";
+import { BADGES_EVENT, ROOMS_EVENT, badgeText, getCount, getRoomCounts } from "./counts";
 import { keepsFrame } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
 import { Notifier } from "./Notifier";
 import { ROOM_CHAT_TAB, RoomChatTab } from "./RoomChatTab";
 import { RoomChatWidget } from "./RoomChatWidget";
+import { loadUnreadRooms } from "./roomsBadge";
 import { SendDialog, request } from "./SendDialog";
 import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
 
@@ -74,6 +77,18 @@ const pageItem = (): TBadgedItem => ({
   // the chat's card on the Home page
   dashboardCard: { description: t("desc") },
   ...(badges ? { badge: badgeText(getCount()) } : {}),
+});
+
+/** The rooms with unread messages in their chats, behind the badge of Rooms, and
+ *  the number of those messages on each room in the list. No `onMarkAsRead`: the panel's button is shared with
+ *  the new files, and marking those read must not clear messages the person never saw. */
+const roomsBadge = (): IArticleBadgeItem => ({
+  key: "chat-rooms-badge",
+  section: "rooms",
+  label: t("roomChat.title"),
+  count: Object.keys(getRoomCounts()).length,
+  rooms: getRoomCounts(),
+  notifications: { onLoad: loadUnreadRooms },
 });
 
 /** "Send to chat" on a file: a view-only link to it in a conversation or a room of the person's chat. */
@@ -112,6 +127,7 @@ class Chat
     IPlugin,
     IArticleNavigationPlugin,
     IArticleButtonPlugin,
+    IArticleBadgePlugin,
     IEventListenerPlugin,
     IContextMenuPlugin,
     IInfoPanelPlugin,
@@ -122,6 +138,8 @@ class Chat
   articleNavigationItems: Map<string, IArticleNavigationItem> = new Map();
 
   articleButtonItems: Map<string, IArticleButtonItem> = new Map();
+
+  articleBadgeItems: Map<string, IArticleBadgeItem> = new Map();
 
   eventListenerItems: Map<string, IEventListenerItem> = new Map();
 
@@ -149,6 +167,17 @@ class Chat
     },
   });
 
+  /** ROOMS_EVENT: the rooms with unread messages changed. Apart from badgeListener, which holds back while the chat's
+   *  page is open: the badge of Rooms draws nothing of that page. */
+  private roomsListener = (): IEventListenerItem => ({
+    key: "chat-rooms",
+    eventType: ROOMS_EVENT as Events,
+    eventHandler: (): IMessage => {
+      this.updateArticleBadgeItem(roomsBadge());
+      return { actions: [Actions.updateArticleBadgeItems] };
+    },
+  });
+
   /** The portal's theme changed: the menu item is drawn again with that theme's icon. */
   private themeListener = (): IEventListenerItem => ({
     key: "chat-theme",
@@ -168,7 +197,9 @@ class Chat
   onLoadCallback = async (): Promise<void> => {
     this.addArticleNavigationItem(pageItem());
     this.addArticleButtonItem({ key: "chat-notifier", component: Notifier });
+    this.addArticleBadgeItem(roomsBadge());
     this.addEventListenerItem(this.badgeListener());
+    this.addEventListenerItem(this.roomsListener());
     this.addEventListenerItem(this.themeListener());
     watchTheme();
     this.addContextMenuItem(sendItem());
@@ -195,6 +226,7 @@ class Chat
   setLanguage = (language: PluginLocale): void => {
     setLocale(language);
     if (this.articleNavigationItems.has(KEY)) this.updateArticleNavigationItem(pageItem());
+    if (this.articleBadgeItems.size) this.updateArticleBadgeItem(roomsBadge());
     if (this.contextMenuItems.size) this.updateContextMenuItem(sendItem());
     if (this.infoPanelItems.size) this.updateInfoPanelItem(roomChatTab());
   };
@@ -219,6 +251,16 @@ class Chat
 
   updateArticleButtonItem = (item: IArticleButtonItem): void => {
     this.articleButtonItems.set(item.key, item);
+  };
+
+  addArticleBadgeItem = (item: IArticleBadgeItem): void => {
+    this.articleBadgeItems.set(item.key, item);
+  };
+
+  getArticleBadgeItems = (): Map<string, IArticleBadgeItem> => this.articleBadgeItems;
+
+  updateArticleBadgeItem = (item: IArticleBadgeItem): void => {
+    this.articleBadgeItems.set(item.key, item);
   };
 
   addEventListenerItem = (item: IEventListenerItem): void => {

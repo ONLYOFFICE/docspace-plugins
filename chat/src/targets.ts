@@ -76,6 +76,10 @@ export const roomStateOf = (
 /** The chat of a DocSpace room alone, as the chat keeps it for the room's members (key room:<id>). */
 export const roomChatKey = (roomId: number | string): string => `room:${roomId}`;
 
+/** The portal's room a chat belongs to; undefined for a conversation of no room. */
+export const portalRoomId = (key: string | null | undefined): string | undefined =>
+  key?.startsWith(roomChatKey("")) ? key.slice(roomChatKey("").length) : undefined;
+
 /** At most this many names are spelled out; the rest is a count. */
 const NAMES_SHOWN = 3;
 

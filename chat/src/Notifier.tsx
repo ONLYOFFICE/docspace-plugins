@@ -18,15 +18,25 @@ import { Tooltip } from "@onlyoffice/apps-ui-kit";
 import { usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useState } from "react";
 
-import { unread } from "./chatApi";
-import { BADGES_EVENT, REREAD_EVENT, badgeText, getCount, listenOpenChat, setCount } from "./counts";
+import { rooms, unreadOf } from "./chatApi";
+import {
+  BADGES_EVENT,
+  REREAD_EVENT,
+  badgeText,
+  getCount,
+  listenOpenChat,
+  setCount,
+  setRoomCounts,
+} from "./counts";
 import { t, tf } from "./locales";
+import { roomCountsOf } from "./roomsBadge";
 
 /**
  * The chat's unread messages, as Digital Workspace's bell shows the apps' counts (integrations/docspace-actions
  * Notifier). It sits in the sidebar's button slot, so it stays mounted on every page: it reads the count and hands it
  * to the sidebar entry through counts.ts. The chat open on the page tells its own count; otherwise it is read every
- * 15 seconds, and at once when the person leaves the chat's page.
+ * 15 seconds, and at once when the person leaves the chat's page. The same list of rooms gives the numbers on Rooms and
+ * on the rooms in the list.
  */
 
 const EVERY = 15_000;
@@ -54,13 +64,27 @@ function Bell() {
     let alive = true;
     const read = () => {
       if (chatOpen()) return;
-      unread().then(
-        (n) => alive && setCount(n),
+      rooms().then(
+        (list) => {
+          if (!alive) return;
+          setCount(unreadOf(list));
+          setRoomCounts(roomCountsOf(list));
+        },
         // not signed in to the chat yet, or the chat does not answer: the count stays as it was
         () => undefined,
       );
     };
-    const stopOpenChat = listenOpenChat();
+    // the open chat tells its total and not the rooms: the rooms are read once it has been quiet for a second
+    let quiet = 0;
+    const stopOpenChat = listenOpenChat(() => {
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(() => {
+        rooms().then(
+          (list) => alive && setRoomCounts(roomCountsOf(list)),
+          () => undefined,
+        );
+      }, 1000);
+    });
     const reread = () => read();
     window.addEventListener(REREAD_EVENT, reread);
     // after the page itself: the count is not worth slowing the portal down
@@ -83,6 +107,7 @@ function Bell() {
       stopOpenChat();
       window.removeEventListener(REREAD_EVENT, reread);
       window.clearTimeout(begin);
+      window.clearTimeout(quiet);
       window.clearInterval(poll);
       window.clearInterval(watch);
     };

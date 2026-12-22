@@ -1,8 +1,8 @@
 {
   "name": "chat",
   "pluginName": "Chat",
-  "version": "1.1.8",
-  "description": "Team chat of the portal: its sidebar page with the unread count, a bell, \"Send to chat\" on files, and a room's own chat in its info panel",
+  "version": "1.3.0",
+  "description": "Team chat of the portal: its sidebar page with the unread count, a bell, the unread messages of the rooms' chats on Rooms and on each room in the list, \"Send to chat\" on files, and a room's own chat in its info panel",
   "author": "ONLYOFFICE",
   "license": "Apache-2.0",
   "homepage": "",
@@ -14,6 +14,7 @@
   "scopes": [
     "ArticleNavigation",
     "ArticleButton",
+    "ArticleBadge",
     "EventListener",
     "ContextMenu",
     "InfoPanel",
@@ -28,7 +29,7 @@
   },
   "dependencies": {
     "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.1.0.tgz",
-    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz",
+    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261222.8.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
