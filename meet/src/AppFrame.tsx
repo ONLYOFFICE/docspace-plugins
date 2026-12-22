@@ -21,6 +21,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 
 import styles from "./AppFrame.module.css";
 import { HOME, borrowFrame } from "./frame";
+import { GuestRooms } from "./GuestRooms";
+import { guestKnown, isGuest } from "./guest";
 import { t } from "./locales";
 import { leaveMeeting, meetingHome, meetingInfo, openMeetingSettings, watchMeetingInfo } from "./meetingFrame";
 
@@ -127,7 +129,7 @@ const useElapsed = (startedAt?: number): string => {
   return h ? `${two(h)}:${ms}` : ms;
 };
 
-const AppFrame = () => {
+const MeetingsFrame = () => {
   const { navigate, showToast } = usePluginActions();
   // the meeting the person is in (the meetings app only): the bar takes the place of the meeting's own header
   const meeting = useSyncExternalStore(watchMeetingInfo, meetingInfo, meetingInfo);
@@ -326,6 +328,21 @@ const AppFrame = () => {
       </div>
     </div>
   );
+};
+
+/** The meetings' home page is the portal's own people's; a guest gets the meetings of their rooms. */
+const AppFrame = () => {
+  const [guest, setGuest] = useState(guestKnown);
+  useEffect(() => {
+    if (guest !== undefined) return;
+    let gone = false;
+    void isGuest().then((answer) => !gone && setGuest(answer));
+    return () => {
+      gone = true;
+    };
+  }, [guest]);
+  if (guest === undefined) return null;
+  return guest ? <GuestRooms /> : <MeetingsFrame />;
 };
 
 export default AppFrame;

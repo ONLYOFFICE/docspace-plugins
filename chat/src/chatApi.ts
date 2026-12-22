@@ -23,7 +23,7 @@
 
 export const CHAT = "/chat/";
 
-/** The chat refused the person: they are not one of its people (a guest), or the portal has no chat. */
+/** The chat refused the person: they are not one of its people, or the portal has no chat. */
 export const NOT_SIGNED_IN = "not-signed-in";
 
 export type TRoom = {

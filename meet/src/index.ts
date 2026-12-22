@@ -34,13 +34,14 @@ import {
   PluginStatus,
   Section,
   ToastType,
-  UsersType,
+  UserRole,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import AppFrame from "./AppFrame";
 import { withPortalLook } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
-import { fileMeeting, inviteRoomContacts, roomMeeting } from "./meeting";
+import { joinRoom } from "./joinRoom";
+import { fileMeeting } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
 import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
@@ -49,8 +50,9 @@ import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
 const KEY = "meet";
 const ROOM_MEETING_WIDGET = "meet-room-meeting";
 
-/** A guest of the portal has no meetings of its rooms (the gate refuses guests). */
-const MEMBERS = [UsersType.owner, UsersType.docSpaceAdmin, UsersType.roomAdmin, UsersType.user];
+/** The portal's own people. A guest has only the meetings of their rooms: "Room meeting" and the room's card. (In the
+ *  SDK's older UsersType `user` is the guest, and an ordinary user is `collaborator`.) */
+const MEMBERS = [UserRole.owner, UserRole.fullAdmin, UserRole.roomAdmin, UserRole.user];
 
 const pageItem = (): IArticleNavigationItem => ({
   key: KEY,
@@ -69,28 +71,12 @@ const roomMeetingItem = (): IContextMenuItem => ({
   label: t("meeting.room"),
   icon: menuIcon(),
   fileType: [FilesType.room],
-  usersTypes: MEMBERS,
   placement: "top",
   onItemClick: async (id: string | number): Promise<IMessage> => {
-    const tab = window.open("about:blank", "_blank");
-    try {
-      const meeting = await roomMeeting(id);
-      if (!meeting) throw new Error("no access");
-      if (tab) {
-        tab.opener = null;
-        tab.location.replace(withPortalLook(meeting.url));
-      } else window.location.assign(withPortalLook(meeting.url));
-      if (!meeting.status?.count && !(await inviteRoomContacts(id).catch(() => false))) {
-        return { actions: [Actions.showToast], toastProps: [{ type: ToastType.error, title: t("meeting.inviteIncomplete") }] };
-      }
-      return { actions: [] };
-    } catch (e) {
-      tab?.close();
-      return {
-        actions: [Actions.showToast],
-        toastProps: [{ type: ToastType.error, title: `${t("meeting.failed")}${String((e as Error)?.message || e)}` }],
-      };
-    }
+    const problem = await joinRoom(id);
+    return problem
+      ? { actions: [Actions.showToast], toastProps: [{ type: ToastType.error, title: problem }] }
+      : { actions: [] };
   },
 });
 

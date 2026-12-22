@@ -35,7 +35,7 @@ import {
   PluginLocale,
   PluginStatus,
   Section,
-  UsersType,
+  UserRole,
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import AppFrame from "./AppFrame";
@@ -82,8 +82,8 @@ const sendItem = (): IContextMenuItem => ({
   label: t("menu.chat"),
   icon: menuIcon(),
   fileType: [FilesType.file],
-  // a guest of the portal has no chat
-  usersTypes: [UsersType.owner, UsersType.docSpaceAdmin, UsersType.roomAdmin, UsersType.user],
+  // a guest of the portal may not share its files (in the SDK's older UsersType `user` is the guest)
+  usersTypes: [UserRole.owner, UserRole.fullAdmin, UserRole.roomAdmin, UserRole.user],
   onItemClick: (id: string | number): IMessage => {
     request.fileId = id;
     return {
