@@ -44,7 +44,17 @@ import { joinRoom } from "./joinRoom";
 import { fileMeeting } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
-import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
+import { THEME_EVENT, menuIcon, transcriptIcon, watchTheme } from "./theme";
+import {
+  TRANSCRIPTS_EVENT,
+  VIDEOS,
+  askTranscript,
+  openTranscripts,
+  refusalText,
+  takeNews,
+  transcriptText,
+  underWay,
+} from "./transcripts";
 
 /** The page's address is /p/meet: unique among every plugin a portal has. */
 const KEY = "meet";
@@ -112,6 +122,44 @@ const meetingItem = (): IContextMenuItem => ({
   },
 });
 
+const TRANSCRIPT = "meet-transcript";
+
+const toast = (type: ToastType, title: string): IMessage => ({
+  actions: [Actions.showToast],
+  toastProps: [{ type, title }],
+});
+
+/** "Make a transcript" in a video's menu: the gate puts the video in its queue, and the document comes beside it. */
+const transcriptItem = (): IContextMenuItem => ({
+  key: TRANSCRIPT,
+  label: t("transcript.make"),
+  icon: transcriptIcon(),
+  fileType: [FilesType.file, FilesType.video],
+  fileExt: VIDEOS,
+  usersTypes: MEMBERS,
+  onItemClick: async (id: string | number): Promise<IMessage> => {
+    const before = underWay().some((item) => String(item.file) === String(id));
+    try {
+      const item = await askTranscript(id);
+      if (before && item) return toast(ToastType.info, transcriptText(item));
+      return toast(ToastType.success, t("transcript.where"));
+    } catch (e) {
+      return toast(ToastType.error, refusalText(e));
+    }
+  },
+});
+
+/** How far a video's transcript is, in that video's own menu while it is under way. */
+const progressItems = (): IContextMenuItem[] =>
+  underWay().map((item) => ({
+    key: `${TRANSCRIPT}-${item.id}`,
+    label: transcriptText(item),
+    icon: transcriptIcon(),
+    fileType: [FilesType.file, FilesType.video],
+    itemId: [item.file],
+    onItemClick: (): IMessage => toast(ToastType.info, t("transcript.where")),
+  }));
+
 /** "+" → Meeting: the meeting of the room the person is in. */
 const createItem = (): IMainButtonItem => ({
   key: "meet-create",
@@ -161,8 +209,34 @@ class Meet
     eventHandler: (): IMessage => {
       this.updateContextMenuItem(meetingItem());
       this.updateContextMenuItem(roomMeetingItem());
+      this.drawTranscripts();
       this.updateMainButtonItem(createItem());
       return { actions: [Actions.updateContextMenuItems, Actions.updateMainButtonItems] };
+    },
+  });
+
+  private transcripts = false;
+
+  /** The transcripts' menu items anew: "Make a transcript", and one for every video whose transcript is under way. */
+  private drawTranscripts = (): void => {
+    if (!this.transcripts) return;
+    for (const key of this.getContextMenuItemsKeys()) if (key.startsWith(TRANSCRIPT)) this.contextMenuItems.delete(key);
+    [transcriptItem(), ...progressItems()].forEach(this.addContextMenuItem);
+  };
+
+  private transcriptsListener = (): IEventListenerItem => ({
+    key: TRANSCRIPTS_EVENT,
+    eventType: TRANSCRIPTS_EVENT as Events,
+    eventHandler: (): IMessage => {
+      this.drawTranscripts();
+      const ended = takeNews();
+      return {
+        actions: [Actions.updateContextMenuItems, ...(ended.length ? [Actions.showToast] : [])],
+        toastProps: ended.map((item) => ({
+          type: item.state === "saved" ? ToastType.success : ToastType.warning,
+          title: `${item.title}. ${transcriptText(item)}`,
+        })),
+      };
     },
   });
 
@@ -173,7 +247,13 @@ class Meet
     this.addContextMenuItem(roomMeetingItem());
     this.addMainButtonItem(createItem());
     this.addEventListenerItem(this.themeListener());
+    this.addEventListenerItem(this.transcriptsListener());
     watchTheme();
+    // the menu item comes when the gate has said that this installation makes transcripts
+    void openTranscripts().then((on) => {
+      this.transcripts = on;
+      if (on) window.dispatchEvent(new Event(TRANSCRIPTS_EVENT));
+    });
     this.addInfoPanelWidgetItem({
       key: ROOM_MEETING_WIDGET,
       component: RoomMeetingWidget,
@@ -199,6 +279,7 @@ class Meet
     if (this.contextMenuItems.size) {
       this.updateContextMenuItem(meetingItem());
       this.updateContextMenuItem(roomMeetingItem());
+      this.drawTranscripts();
     }
     if (this.mainButtonItems.size) this.updateMainButtonItem(createItem());
   };

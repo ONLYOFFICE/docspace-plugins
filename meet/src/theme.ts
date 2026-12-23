@@ -28,6 +28,9 @@ export const portalScheme = (): "dark" | "light" => (dark() ? "dark" : "light");
 
 export const menuIcon = (): string => (dark() ? "menu-16-dark.svg" : "menu-16.svg");
 
+/** The same for "Make a transcript". */
+export const transcriptIcon = (): string => (dark() ? "transcript-16-dark.svg" : "transcript-16.svg");
+
 /** Announces a change of the portal's theme as THEME_EVENT, for the items to be drawn again with the other icon. */
 export const watchTheme = (): void => {
   if (typeof MutationObserver === "undefined" || typeof document === "undefined") return;

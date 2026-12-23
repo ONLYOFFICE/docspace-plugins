@@ -35,7 +35,18 @@
     "settings.save": "حفظ",
     "settings.saved": "تم حفظ إعدادات الاجتماع",
     "settings.title": "إعدادات الاجتماع",
-    "settings.video": "الانضمام مع إيقاف الكاميرا"
+    "settings.video": "الانضمام مع إيقاف الكاميرا",
+    "transcript.busy": "هناك عدد كبير جدًا من مقاطع الفيديو في انتظار النص المكتوب. حاول مرة أخرى لاحقًا.",
+    "transcript.empty": "النص المكتوب: لم يُنشأ، لم يُعثر على كلام",
+    "transcript.failed": "النص المكتوب: فشل، الفيديو محفوظ",
+    "transcript.failedToStart": "تعذّر بدء النص المكتوب: ",
+    "transcript.make": "إنشاء نص مكتوب",
+    "transcript.progress": "النص المكتوب: قيد الإنشاء، {percent}%",
+    "transcript.queued": "النص المكتوب: في قائمة الانتظار",
+    "transcript.ready": "النص المكتوب: جاهز",
+    "transcript.rights": "لإنشاء نص مكتوب، يلزمك حق إضافة ملفات إلى هذا المجلد.",
+    "transcript.tooLong": "النص المكتوب: لم يُنشأ، الفيديو كبير جدًا أو طويل جدًا",
+    "transcript.where": "سيُحفظ النص المكتوب بجوار الفيديو عندما يصبح جاهزًا."
   },
   "az": {
     "create.meeting": "Görüş",
@@ -73,7 +84,18 @@
     "settings.save": "Yadda saxla",
     "settings.saved": "Görüş parametrləri yadda saxlanıldı",
     "settings.title": "Görüş parametrləri",
-    "settings.video": "Kamera söndürülmüş qoşul"
+    "settings.video": "Kamera söndürülmüş qoşul",
+    "transcript.busy": "Çox sayda video transkript gözləyir. Daha sonra yenidən cəhd edin.",
+    "transcript.empty": "Transkript: yaradılmadı, nitq tapılmadı",
+    "transcript.failed": "Transkript: alınmadı, video saxlanılıb",
+    "transcript.failedToStart": "Transkripti başlatmaq mümkün olmadı: ",
+    "transcript.make": "Transkript yarat",
+    "transcript.progress": "Transkript: davam edir, {percent}%",
+    "transcript.queued": "Transkript: növbədə",
+    "transcript.ready": "Transkript: hazırdır",
+    "transcript.rights": "Transkript yaratmaq üçün bu qovluğa fayl əlavə etmək hüququ lazımdır.",
+    "transcript.tooLong": "Transkript: yaradılmadı, video çox böyük və ya çox uzundur",
+    "transcript.where": "Transkript hazır olduqda videonun yanında saxlanılacaq."
   },
   "bg": {
     "create.meeting": "Среща",
@@ -111,7 +133,18 @@
     "settings.save": "Запазване",
     "settings.saved": "Настройките на срещата са запазени",
     "settings.title": "Настройки на срещата",
-    "settings.video": "Влизане с изключена камера"
+    "settings.video": "Влизане с изключена камера",
+    "transcript.busy": "Твърде много видеоклипове чакат транскрипция. Опитайте отново по-късно.",
+    "transcript.empty": "Транскрипция: не е създадена, не е открита реч",
+    "transcript.failed": "Транскрипция: неуспешна, видеото е запазено",
+    "transcript.failedToStart": "Транскрипцията не можа да бъде стартирана: ",
+    "transcript.make": "Създай транскрипция",
+    "transcript.progress": "Транскрипция: в процес, {percent}%",
+    "transcript.queued": "Транскрипция: на опашка",
+    "transcript.ready": "Транскрипция: готова",
+    "transcript.rights": "За да създадете транскрипция, ви е нужно право да добавяте файлове в тази папка.",
+    "transcript.tooLong": "Транскрипция: не е създадена, видеото е твърде голямо или твърде дълго",
+    "transcript.where": "Транскрипцията ще бъде запазена до видеото, когато е готова."
   },
   "cs": {
     "create.meeting": "Schůzka",
@@ -149,7 +182,18 @@
     "settings.save": "Uložit",
     "settings.saved": "Nastavení schůzky uloženo",
     "settings.title": "Nastavení schůzky",
-    "settings.video": "Připojit se s vypnutou kamerou"
+    "settings.video": "Připojit se s vypnutou kamerou",
+    "transcript.busy": "Na přepis čeká příliš mnoho videí. Zkuste to znovu později.",
+    "transcript.empty": "Přepis: nevytvořen, nebyla zjištěna řeč",
+    "transcript.failed": "Přepis: selhal, video je zachováno",
+    "transcript.failedToStart": "Přepis se nepodařilo spustit: ",
+    "transcript.make": "Vytvořit přepis",
+    "transcript.progress": "Přepis: probíhá, {percent} %",
+    "transcript.queued": "Přepis: ve frontě",
+    "transcript.ready": "Přepis: připraven",
+    "transcript.rights": "K vytvoření přepisu potřebujete právo přidávat soubory do této složky.",
+    "transcript.tooLong": "Přepis: nevytvořen, video je příliš velké nebo příliš dlouhé",
+    "transcript.where": "Až bude přepis připraven, uloží se vedle videa."
   },
   "de": {
     "create.meeting": "Meeting",
@@ -187,7 +231,18 @@
     "settings.save": "Speichern",
     "settings.saved": "Besprechungseinstellungen gespeichert",
     "settings.title": "Besprechungseinstellungen",
-    "settings.video": "Mit ausgeschalteter Kamera beitreten"
+    "settings.video": "Mit ausgeschalteter Kamera beitreten",
+    "transcript.busy": "Zu viele Videos warten auf ihr Transkript. Versuchen Sie es später erneut.",
+    "transcript.empty": "Transkript: nicht erstellt, keine Sprache erkannt",
+    "transcript.failed": "Transkript: fehlgeschlagen, das Video bleibt erhalten",
+    "transcript.failedToStart": "Das Transkript konnte nicht gestartet werden: ",
+    "transcript.make": "Transkript erstellen",
+    "transcript.progress": "Transkript: in Bearbeitung, {percent} %",
+    "transcript.queued": "Transkript: in der Warteschlange",
+    "transcript.ready": "Transkript: bereit",
+    "transcript.rights": "Um ein Transkript zu erstellen, benötigen Sie das Recht, diesem Ordner Dateien hinzuzufügen.",
+    "transcript.tooLong": "Transkript: nicht erstellt, das Video ist zu groß oder zu lang",
+    "transcript.where": "Das Transkript wird neben dem Video gespeichert, sobald es fertig ist."
   },
   "el-GR": {
     "create.meeting": "Σύσκεψη",
@@ -225,7 +280,18 @@
     "settings.save": "Αποθήκευση",
     "settings.saved": "Οι ρυθμίσεις της σύσκεψης αποθηκεύτηκαν",
     "settings.title": "Ρυθμίσεις σύσκεψης",
-    "settings.video": "Συμμετοχή με την κάμερα κλειστή"
+    "settings.video": "Συμμετοχή με την κάμερα κλειστή",
+    "transcript.busy": "Πάρα πολλά βίντεο περιμένουν απομαγνητοφώνηση. Δοκιμάστε ξανά αργότερα.",
+    "transcript.empty": "Απομαγνητοφώνηση: δεν δημιουργήθηκε, δεν εντοπίστηκε ομιλία",
+    "transcript.failed": "Απομαγνητοφώνηση: απέτυχε, το βίντεο διατηρείται",
+    "transcript.failedToStart": "Δεν ήταν δυνατή η έναρξη της απομαγνητοφώνησης: ",
+    "transcript.make": "Δημιουργία απομαγνητοφώνησης",
+    "transcript.progress": "Απομαγνητοφώνηση: σε εξέλιξη, {percent}%",
+    "transcript.queued": "Απομαγνητοφώνηση: σε αναμονή",
+    "transcript.ready": "Απομαγνητοφώνηση: έτοιμη",
+    "transcript.rights": "Για να δημιουργήσετε απομαγνητοφώνηση, χρειάζεστε το δικαίωμα προσθήκης αρχείων σε αυτόν τον φάκελο.",
+    "transcript.tooLong": "Απομαγνητοφώνηση: δεν δημιουργήθηκε, το βίντεο είναι πολύ μεγάλο ή διαρκεί πολύ",
+    "transcript.where": "Η απομαγνητοφώνηση θα αποθηκευτεί δίπλα στο βίντεο μόλις είναι έτοιμη."
   },
   "en": {
     "create.meeting": "Meeting",
@@ -263,7 +329,18 @@
     "settings.save": "Save",
     "settings.saved": "Meeting settings saved",
     "settings.title": "Meeting settings",
-    "settings.video": "Join with the camera off"
+    "settings.video": "Join with the camera off",
+    "transcript.busy": "Too many videos are waiting for their transcripts. Try again later.",
+    "transcript.empty": "Transcript: not made, no speech found",
+    "transcript.failed": "Transcript: failed, the video is kept",
+    "transcript.failedToStart": "The transcript could not be started: ",
+    "transcript.make": "Make a transcript",
+    "transcript.progress": "Transcript: in progress, {percent}%",
+    "transcript.queued": "Transcript: in line",
+    "transcript.ready": "Transcript: ready",
+    "transcript.rights": "To make a transcript, you need the right to add files to this folder.",
+    "transcript.tooLong": "Transcript: not made, the video is too large or too long",
+    "transcript.where": "The transcript will be saved next to the video when it is ready."
   },
   "es": {
     "create.meeting": "Reunión",
@@ -301,7 +378,18 @@
     "settings.save": "Guardar",
     "settings.saved": "Ajustes de la reunión guardados",
     "settings.title": "Ajustes de la reunión",
-    "settings.video": "Unirse con la cámara apagada"
+    "settings.video": "Unirse con la cámara apagada",
+    "transcript.busy": "Hay demasiados vídeos esperando su transcripción. Inténtelo de nuevo más tarde.",
+    "transcript.empty": "Transcripción: no creada, no se detectó voz",
+    "transcript.failed": "Transcripción: falló, el vídeo se conserva",
+    "transcript.failedToStart": "No se pudo iniciar la transcripción: ",
+    "transcript.make": "Crear una transcripción",
+    "transcript.progress": "Transcripción: en curso, {percent} %",
+    "transcript.queued": "Transcripción: en cola",
+    "transcript.ready": "Transcripción: lista",
+    "transcript.rights": "Para crear una transcripción, necesita permiso para añadir archivos a esta carpeta.",
+    "transcript.tooLong": "Transcripción: no creada, el vídeo es demasiado grande o demasiado largo",
+    "transcript.where": "La transcripción se guardará junto al vídeo cuando esté lista."
   },
   "fi": {
     "create.meeting": "Tapaaminen",
@@ -339,7 +427,18 @@
     "settings.save": "Tallenna",
     "settings.saved": "Kokouksen asetukset tallennettu",
     "settings.title": "Kokouksen asetukset",
-    "settings.video": "Liity kamera pois päältä"
+    "settings.video": "Liity kamera pois päältä",
+    "transcript.busy": "Liian moni video odottaa litterointia. Yritä myöhemmin uudelleen.",
+    "transcript.empty": "Litterointi: ei tehty, puhetta ei havaittu",
+    "transcript.failed": "Litterointi: epäonnistui, video säilytetään",
+    "transcript.failedToStart": "Litterointia ei voitu aloittaa: ",
+    "transcript.make": "Tee litterointi",
+    "transcript.progress": "Litterointi: käynnissä, {percent} %",
+    "transcript.queued": "Litterointi: jonossa",
+    "transcript.ready": "Litterointi: valmis",
+    "transcript.rights": "Litteroinnin tekemiseen tarvitset oikeuden lisätä tiedostoja tähän kansioon.",
+    "transcript.tooLong": "Litterointi: ei tehty, video on liian suuri tai liian pitkä",
+    "transcript.where": "Litterointi tallennetaan videon viereen, kun se on valmis."
   },
   "fr": {
     "create.meeting": "Réunion",
@@ -377,7 +476,18 @@
     "settings.save": "Enregistrer",
     "settings.saved": "Paramètres de la réunion enregistrés",
     "settings.title": "Paramètres de la réunion",
-    "settings.video": "Rejoindre avec la caméra coupée"
+    "settings.video": "Rejoindre avec la caméra coupée",
+    "transcript.busy": "Trop de vidéos attendent leur transcription. Réessayez plus tard.",
+    "transcript.empty": "Transcription : non créée, aucune parole détectée",
+    "transcript.failed": "Transcription : échec, la vidéo est conservée",
+    "transcript.failedToStart": "Impossible de lancer la transcription : ",
+    "transcript.make": "Créer une transcription",
+    "transcript.progress": "Transcription : en cours, {percent} %",
+    "transcript.queued": "Transcription : en file d'attente",
+    "transcript.ready": "Transcription : prête",
+    "transcript.rights": "Pour créer une transcription, vous devez avoir le droit d'ajouter des fichiers à ce dossier.",
+    "transcript.tooLong": "Transcription : non créée, la vidéo est trop volumineuse ou trop longue",
+    "transcript.where": "La transcription sera enregistrée à côté de la vidéo dès qu'elle sera prête."
   },
   "hy-AM": {
     "create.meeting": "Հանդիպում",
@@ -415,7 +525,18 @@
     "settings.save": "Պահպանել",
     "settings.saved": "Հանդիպման կարգավորումները պահպանված են",
     "settings.title": "Հանդիպման կարգավորումներ",
-    "settings.video": "Միանալ անջատված տեսախցիկով"
+    "settings.video": "Միանալ անջատված տեսախցիկով",
+    "transcript.busy": "Չափազանց շատ տեսանյութեր են սպասում սղագրության։ Փորձեք ավելի ուշ։",
+    "transcript.empty": "Սղագրություն՝ չի ստեղծվել, խոսք չի հայտնաբերվել",
+    "transcript.failed": "Սղագրություն՝ ձախողվեց, տեսանյութը պահպանված է",
+    "transcript.failedToStart": "Չհաջողվեց սկսել սղագրությունը. ",
+    "transcript.make": "Ստեղծել սղագրություն",
+    "transcript.progress": "Սղագրություն՝ ընթացքում է, {percent}%",
+    "transcript.queued": "Սղագրություն՝ հերթում",
+    "transcript.ready": "Սղագրություն՝ պատրաստ է",
+    "transcript.rights": "Սղագրություն ստեղծելու համար անհրաժեշտ է այս պանակում ֆայլեր ավելացնելու իրավունք։",
+    "transcript.tooLong": "Սղագրություն՝ չի ստեղծվել, տեսանյութը չափազանց մեծ է կամ երկար",
+    "transcript.where": "Սղագրությունը կպահվի տեսանյութի կողքին, երբ պատրաստ լինի։"
   },
   "it": {
     "create.meeting": "Riunione",
@@ -453,7 +574,18 @@
     "settings.save": "Salva",
     "settings.saved": "Impostazioni della riunione salvate",
     "settings.title": "Impostazioni della riunione",
-    "settings.video": "Partecipa con la fotocamera spenta"
+    "settings.video": "Partecipa con la fotocamera spenta",
+    "transcript.busy": "Troppi video sono in attesa della trascrizione. Riprova più tardi.",
+    "transcript.empty": "Trascrizione: non creata, nessun parlato rilevato",
+    "transcript.failed": "Trascrizione: non riuscita, il video è conservato",
+    "transcript.failedToStart": "Impossibile avviare la trascrizione: ",
+    "transcript.make": "Crea una trascrizione",
+    "transcript.progress": "Trascrizione: in corso, {percent}%",
+    "transcript.queued": "Trascrizione: in coda",
+    "transcript.ready": "Trascrizione: pronta",
+    "transcript.rights": "Per creare una trascrizione è necessario il diritto di aggiungere file a questa cartella.",
+    "transcript.tooLong": "Trascrizione: non creata, il video è troppo grande o troppo lungo",
+    "transcript.where": "La trascrizione verrà salvata accanto al video quando sarà pronta."
   },
   "ja-JP": {
     "create.meeting": "ミーティング",
@@ -491,7 +623,18 @@
     "settings.save": "保存",
     "settings.saved": "会議の設定を保存しました",
     "settings.title": "会議の設定",
-    "settings.video": "カメラをオフにして参加"
+    "settings.video": "カメラをオフにして参加",
+    "transcript.busy": "文字起こしを待っている動画が多すぎます。後でもう一度お試しください。",
+    "transcript.empty": "文字起こし: 作成されませんでした。音声が検出されませんでした",
+    "transcript.failed": "文字起こし: 失敗しました。動画は保存されています",
+    "transcript.failedToStart": "文字起こしを開始できませんでした: ",
+    "transcript.make": "文字起こしを作成",
+    "transcript.progress": "文字起こし: 処理中、{percent}%",
+    "transcript.queued": "文字起こし: 待機中",
+    "transcript.ready": "文字起こし: 準備完了",
+    "transcript.rights": "文字起こしを作成するには、このフォルダーにファイルを追加する権限が必要です。",
+    "transcript.tooLong": "文字起こし: 作成されませんでした。動画が大きすぎるか長すぎます",
+    "transcript.where": "文字起こしは、準備ができると動画と同じ場所に保存されます。"
   },
   "ko-KR": {
     "create.meeting": "미팅",
@@ -529,7 +672,18 @@
     "settings.save": "저장",
     "settings.saved": "회의 설정이 저장되었습니다",
     "settings.title": "회의 설정",
-    "settings.video": "카메라를 끄고 참가"
+    "settings.video": "카메라를 끄고 참가",
+    "transcript.busy": "녹취록을 기다리는 동영상이 너무 많습니다. 나중에 다시 시도하세요.",
+    "transcript.empty": "녹취록: 생성되지 않음, 음성이 감지되지 않음",
+    "transcript.failed": "녹취록: 실패, 동영상은 보관됨",
+    "transcript.failedToStart": "녹취록을 시작할 수 없습니다: ",
+    "transcript.make": "녹취록 만들기",
+    "transcript.progress": "녹취록: 진행 중, {percent}%",
+    "transcript.queued": "녹취록: 대기 중",
+    "transcript.ready": "녹취록: 준비됨",
+    "transcript.rights": "녹취록을 만들려면 이 폴더에 파일을 추가할 권한이 필요합니다.",
+    "transcript.tooLong": "녹취록: 만들지 못함, 동영상이 너무 크거나 깁니다",
+    "transcript.where": "녹취록이 준비되면 동영상 옆에 저장됩니다."
   },
   "lo-LA": {
     "create.meeting": "ການປະຊຸມ",
@@ -567,7 +721,18 @@
     "settings.save": "ບັນທຶກ",
     "settings.saved": "ບັນທຶກການຕັ້ງຄ່າກອງປະຊຸມແລ້ວ",
     "settings.title": "ການຕັ້ງຄ່າກອງປະຊຸມ",
-    "settings.video": "ເຂົ້າຮ່ວມໂດຍປິດກ້ອງ"
+    "settings.video": "ເຂົ້າຮ່ວມໂດຍປິດກ້ອງ",
+    "transcript.busy": "ມີວິດີໂອລໍຖ້າບົດຖອດຄວາມຫຼາຍເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.",
+    "transcript.empty": "ບົດຖອດຄວາມ: ບໍ່ໄດ້ສ້າງ, ບໍ່ພົບສຽງເວົ້າ",
+    "transcript.failed": "ບົດຖອດຄວາມ: ລົ້ມເຫຼວ, ວິດີໂອຍັງຖືກເກັບໄວ້",
+    "transcript.failedToStart": "ບໍ່ສາມາດເລີ່ມບົດຖອດຄວາມໄດ້: ",
+    "transcript.make": "ສ້າງບົດຖອດຄວາມ",
+    "transcript.progress": "ບົດຖອດຄວາມ: ກຳລັງດຳເນີນການ, {percent}%",
+    "transcript.queued": "ບົດຖອດຄວາມ: ຢູ່ໃນຄິວ",
+    "transcript.ready": "ບົດຖອດຄວາມ: ພ້ອມແລ້ວ",
+    "transcript.rights": "ເພື່ອສ້າງບົດຖອດຄວາມ, ທ່ານຕ້ອງມີສິດເພີ່ມໄຟລ໌ໃສ່ໂຟນເດີນີ້.",
+    "transcript.tooLong": "ບົດຖອດຄວາມ: ບໍ່ໄດ້ສ້າງ, ວິດີໂອໃຫຍ່ ຫຼື ຍາວເກີນໄປ",
+    "transcript.where": "ບົດຖອດຄວາມຈະຖືກບັນທຶກໄວ້ຂ້າງວິດີໂອເມື່ອພ້ອມແລ້ວ."
   },
   "lv": {
     "create.meeting": "Tikšanās",
@@ -605,7 +770,18 @@
     "settings.save": "Saglabāt",
     "settings.saved": "Sapulces iestatījumi saglabāti",
     "settings.title": "Sapulces iestatījumi",
-    "settings.video": "Pievienoties ar izslēgtu kameru"
+    "settings.video": "Pievienoties ar izslēgtu kameru",
+    "transcript.busy": "Pārāk daudz video gaida atšifrējumu. Mēģiniet vēlreiz vēlāk.",
+    "transcript.empty": "Atšifrējums: nav izveidots, runa netika atrasta",
+    "transcript.failed": "Atšifrējums: neizdevās, video ir saglabāts",
+    "transcript.failedToStart": "Atšifrējumu neizdevās sākt: ",
+    "transcript.make": "Izveidot atšifrējumu",
+    "transcript.progress": "Atšifrējums: notiek, {percent}%",
+    "transcript.queued": "Atšifrējums: rindā",
+    "transcript.ready": "Atšifrējums: gatavs",
+    "transcript.rights": "Lai izveidotu atšifrējumu, jums vajadzīgas tiesības pievienot failus šai mapei.",
+    "transcript.tooLong": "Atšifrējums: nav izveidots, video ir pārāk liels vai pārāk garš",
+    "transcript.where": "Kad atšifrējums būs gatavs, tas tiks saglabāts blakus video."
   },
   "nl": {
     "create.meeting": "Vergadering",
@@ -643,7 +819,18 @@
     "settings.save": "Opslaan",
     "settings.saved": "Vergaderinstellingen opgeslagen",
     "settings.title": "Vergaderinstellingen",
-    "settings.video": "Deelnemen met de camera uit"
+    "settings.video": "Deelnemen met de camera uit",
+    "transcript.busy": "Er wachten te veel video's op hun transcript. Probeer het later opnieuw.",
+    "transcript.empty": "Transcript: niet gemaakt, geen spraak gevonden",
+    "transcript.failed": "Transcript: mislukt, de video blijft bewaard",
+    "transcript.failedToStart": "Het transcript kon niet worden gestart: ",
+    "transcript.make": "Transcript maken",
+    "transcript.progress": "Transcript: bezig, {percent}%",
+    "transcript.queued": "Transcript: in de wachtrij",
+    "transcript.ready": "Transcript: klaar",
+    "transcript.rights": "Om een transcript te maken, hebt u het recht nodig om bestanden aan deze map toe te voegen.",
+    "transcript.tooLong": "Transcript: niet gemaakt, de video is te groot of te lang",
+    "transcript.where": "Het transcript wordt naast de video opgeslagen zodra het klaar is."
   },
   "pl": {
     "create.meeting": "Spotkanie",
@@ -681,7 +868,18 @@
     "settings.save": "Zapisz",
     "settings.saved": "Zapisano ustawienia spotkania",
     "settings.title": "Ustawienia spotkania",
-    "settings.video": "Dołączaj z wyłączoną kamerą"
+    "settings.video": "Dołączaj z wyłączoną kamerą",
+    "transcript.busy": "Zbyt wiele filmów czeka na transkrypcję. Spróbuj ponownie później.",
+    "transcript.empty": "Transkrypcja: nie utworzono, nie wykryto mowy",
+    "transcript.failed": "Transkrypcja: nie powiodła się, wideo zachowano",
+    "transcript.failedToStart": "Nie udało się uruchomić transkrypcji: ",
+    "transcript.make": "Utwórz transkrypcję",
+    "transcript.progress": "Transkrypcja: w toku, {percent}%",
+    "transcript.queued": "Transkrypcja: w kolejce",
+    "transcript.ready": "Transkrypcja: gotowa",
+    "transcript.rights": "Aby utworzyć transkrypcję, potrzebujesz prawa do dodawania plików do tego folderu.",
+    "transcript.tooLong": "Transkrypcja: nie utworzono, film jest zbyt duży lub zbyt długi",
+    "transcript.where": "Gotowa transkrypcja zostanie zapisana obok filmu."
   },
   "pt": {
     "create.meeting": "Reunião",
@@ -719,7 +917,18 @@
     "settings.save": "Guardar",
     "settings.saved": "Definições da reunião guardadas",
     "settings.title": "Definições da reunião",
-    "settings.video": "Entrar com a câmara desligada"
+    "settings.video": "Entrar com a câmara desligada",
+    "transcript.busy": "Há demasiados vídeos à espera da transcrição. Tente novamente mais tarde.",
+    "transcript.empty": "Transcrição: não criada, nenhuma fala detetada",
+    "transcript.failed": "Transcrição: falhou, o vídeo foi mantido",
+    "transcript.failedToStart": "Não foi possível iniciar a transcrição: ",
+    "transcript.make": "Criar uma transcrição",
+    "transcript.progress": "Transcrição: em curso, {percent}%",
+    "transcript.queued": "Transcrição: em fila",
+    "transcript.ready": "Transcrição: pronta",
+    "transcript.rights": "Para criar uma transcrição, precisa do direito de adicionar ficheiros a esta pasta.",
+    "transcript.tooLong": "Transcrição: não criada, o vídeo é demasiado grande ou longo",
+    "transcript.where": "A transcrição será guardada ao lado do vídeo quando estiver pronta."
   },
   "pt-BR": {
     "create.meeting": "Reunião",
@@ -757,7 +966,18 @@
     "settings.save": "Salvar",
     "settings.saved": "Configurações da reunião salvas",
     "settings.title": "Configurações da reunião",
-    "settings.video": "Entrar com a câmera desligada"
+    "settings.video": "Entrar com a câmera desligada",
+    "transcript.busy": "Há vídeos demais aguardando a transcrição. Tente novamente mais tarde.",
+    "transcript.empty": "Transcrição: não criada, nenhuma fala detectada",
+    "transcript.failed": "Transcrição: falhou, o vídeo foi mantido",
+    "transcript.failedToStart": "Não foi possível iniciar a transcrição: ",
+    "transcript.make": "Criar uma transcrição",
+    "transcript.progress": "Transcrição: em andamento, {percent}%",
+    "transcript.queued": "Transcrição: na fila",
+    "transcript.ready": "Transcrição: pronta",
+    "transcript.rights": "Para criar uma transcrição, você precisa do direito de adicionar arquivos a esta pasta.",
+    "transcript.tooLong": "Transcrição: não criada, o vídeo é grande ou longo demais",
+    "transcript.where": "A transcrição será salva ao lado do vídeo quando estiver pronta."
   },
   "ro": {
     "create.meeting": "Întâlnire",
@@ -795,7 +1015,18 @@
     "settings.save": "Salvare",
     "settings.saved": "Setările întâlnirii au fost salvate",
     "settings.title": "Setările întâlnirii",
-    "settings.video": "Intrare cu camera oprită"
+    "settings.video": "Intrare cu camera oprită",
+    "transcript.busy": "Prea multe videoclipuri își așteaptă transcrierea. Încercați din nou mai târziu.",
+    "transcript.empty": "Transcriere: necreată, nu s-a detectat vorbire",
+    "transcript.failed": "Transcriere: eșuată, videoclipul este păstrat",
+    "transcript.failedToStart": "Transcrierea nu a putut fi pornită: ",
+    "transcript.make": "Creează o transcriere",
+    "transcript.progress": "Transcriere: în curs, {percent}%",
+    "transcript.queued": "Transcriere: în așteptare",
+    "transcript.ready": "Transcriere: gata",
+    "transcript.rights": "Pentru a crea o transcriere, aveți nevoie de dreptul de a adăuga fișiere în acest dosar.",
+    "transcript.tooLong": "Transcriere: nu a fost creată, videoclipul este prea mare sau prea lung",
+    "transcript.where": "Transcrierea va fi salvată lângă videoclip când este gata."
   },
   "ru": {
     "create.meeting": "Встреча",
@@ -833,7 +1064,18 @@
     "settings.save": "Сохранить",
     "settings.saved": "Настройки встречи сохранены",
     "settings.title": "Настройки встречи",
-    "settings.video": "Входить с выключенной камерой"
+    "settings.video": "Входить с выключенной камерой",
+    "transcript.busy": "Слишком много видео ждут расшифровки. Повторите попытку позже.",
+    "transcript.empty": "Расшифровка: не создана, речь не обнаружена",
+    "transcript.failed": "Расшифровка: не удалась, видео сохранено",
+    "transcript.failedToStart": "Не удалось запустить расшифровку: ",
+    "transcript.make": "Сделать расшифровку",
+    "transcript.progress": "Расшифровка: обрабатывается, {percent}%",
+    "transcript.queued": "Расшифровка: в очереди",
+    "transcript.ready": "Расшифровка: готова",
+    "transcript.rights": "Чтобы сделать расшифровку, нужно право добавлять файлы в эту папку.",
+    "transcript.tooLong": "Расшифровка: не сделана, видео слишком большое или длинное",
+    "transcript.where": "Готовая расшифровка сохранится рядом с видео."
   },
   "si": {
     "create.meeting": "රැස්වීම",
@@ -871,7 +1113,18 @@
     "settings.save": "සුරකින්න",
     "settings.saved": "රැස්වීම් සැකසුම් සුරැකිණි",
     "settings.title": "රැස්වීම් සැකසුම්",
-    "settings.video": "කැමරාව නිවා එක්වන්න"
+    "settings.video": "කැමරාව නිවා එක්වන්න",
+    "transcript.busy": "පිටපත් සඳහා වීඩියෝ වැඩි ගණනක් බලා සිටී. පසුව නැවත උත්සාහ කරන්න.",
+    "transcript.empty": "පිටපත: සාදා නැත, කථනයක් හමු නොවීය",
+    "transcript.failed": "පිටපත: අසාර්ථකයි, වීඩියෝව තබා ඇත",
+    "transcript.failedToStart": "පිටපත ආරම්භ කළ නොහැකි විය: ",
+    "transcript.make": "පිටපතක් සාදන්න",
+    "transcript.progress": "පිටපත: සිදු වෙමින්, {percent}%",
+    "transcript.queued": "පිටපත: පෝලිමේ",
+    "transcript.ready": "පිටපත: සූදානම්",
+    "transcript.rights": "පිටපතක් සෑදීමට, මෙම ෆෝල්ඩරයට ගොනු එක් කිරීමේ අයිතිය ඔබට අවශ්‍යයි.",
+    "transcript.tooLong": "පිටපත: සෑදුවේ නැත, වීඩියෝව ඉතා විශාල හෝ ඉතා දිගයි",
+    "transcript.where": "පිටපත සූදානම් වූ විට එය වීඩියෝව අසල සුරැකෙනු ඇත."
   },
   "sk": {
     "create.meeting": "Stretnutie",
@@ -909,7 +1162,18 @@
     "settings.save": "Uložiť",
     "settings.saved": "Nastavenia stretnutia uložené",
     "settings.title": "Nastavenia stretnutia",
-    "settings.video": "Pripojiť sa s vypnutou kamerou"
+    "settings.video": "Pripojiť sa s vypnutou kamerou",
+    "transcript.busy": "Na prepis čaká príliš veľa videí. Skúste to znova neskôr.",
+    "transcript.empty": "Prepis: nevytvorený, nezistila sa reč",
+    "transcript.failed": "Prepis: zlyhal, video je zachované",
+    "transcript.failedToStart": "Prepis sa nepodarilo spustiť: ",
+    "transcript.make": "Vytvoriť prepis",
+    "transcript.progress": "Prepis: prebieha, {percent} %",
+    "transcript.queued": "Prepis: v poradí",
+    "transcript.ready": "Prepis: pripravený",
+    "transcript.rights": "Na vytvorenie prepisu potrebujete právo pridávať súbory do tohto priečinka.",
+    "transcript.tooLong": "Prepis: nevytvorený, video je príliš veľké alebo príliš dlhé",
+    "transcript.where": "Keď bude prepis pripravený, uloží sa vedľa videa."
   },
   "sl": {
     "create.meeting": "Srečanje",
@@ -947,7 +1211,18 @@
     "settings.save": "Shrani",
     "settings.saved": "Nastavitve sestanka shranjene",
     "settings.title": "Nastavitve sestanka",
-    "settings.video": "Pridruži se z izklopljeno kamero"
+    "settings.video": "Pridruži se z izklopljeno kamero",
+    "transcript.busy": "Na prepis čaka preveč videoposnetkov. Poskusite znova pozneje.",
+    "transcript.empty": "Prepis: ni ustvarjen, govor ni zaznan",
+    "transcript.failed": "Prepis: ni uspel, video je ohranjen",
+    "transcript.failedToStart": "Prepisa ni bilo mogoče zagnati: ",
+    "transcript.make": "Ustvari prepis",
+    "transcript.progress": "Prepis: v teku, {percent} %",
+    "transcript.queued": "Prepis: v čakalni vrsti",
+    "transcript.ready": "Prepis: pripravljen",
+    "transcript.rights": "Za ustvarjanje prepisa potrebujete pravico do dodajanja datotek v to mapo.",
+    "transcript.tooLong": "Prepis: ni ustvarjen, videoposnetek je prevelik ali predolg",
+    "transcript.where": "Ko bo prepis pripravljen, bo shranjen poleg videoposnetka."
   },
   "sq-AL": {
     "create.meeting": "Takim",
@@ -985,7 +1260,18 @@
     "settings.save": "Ruaj",
     "settings.saved": "Cilësimet e takimit u ruajtën",
     "settings.title": "Cilësimet e takimit",
-    "settings.video": "Hyr me kamerën të fikur"
+    "settings.video": "Hyr me kamerën të fikur",
+    "transcript.busy": "Shumë video janë në pritje të transkriptit. Provoni përsëri më vonë.",
+    "transcript.empty": "Transkripti: nuk u krijua, nuk u gjet të folur",
+    "transcript.failed": "Transkripti: dështoi, videoja ruhet",
+    "transcript.failedToStart": "Transkripti nuk mund të nisej: ",
+    "transcript.make": "Krijo transkriptin",
+    "transcript.progress": "Transkripti: në punim, {percent}%",
+    "transcript.queued": "Transkripti: në radhë",
+    "transcript.ready": "Transkripti: gati",
+    "transcript.rights": "Për të krijuar një transkript, ju nevojitet e drejta për të shtuar skedarë në këtë dosje.",
+    "transcript.tooLong": "Transkripti: nuk u krijua, videoja është shumë e madhe ose shumë e gjatë",
+    "transcript.where": "Transkripti do të ruhet pranë videos kur të jetë gati."
   },
   "sr-Cyrl-RS": {
     "create.meeting": "Састанак",
@@ -1023,7 +1309,18 @@
     "settings.save": "Сачувај",
     "settings.saved": "Подешавања састанка су сачувана",
     "settings.title": "Подешавања састанка",
-    "settings.video": "Придружи се са искљученом камером"
+    "settings.video": "Придружи се са искљученом камером",
+    "transcript.busy": "Превише видео снимака чека транскрипт. Покушајте поново касније.",
+    "transcript.empty": "Транскрипт: није направљен, говор није откривен",
+    "transcript.failed": "Транскрипт: није успео, видео је сачуван",
+    "transcript.failedToStart": "Транскрипт није могао да се покрене: ",
+    "transcript.make": "Направи транскрипт",
+    "transcript.progress": "Транскрипт: у току, {percent}%",
+    "transcript.queued": "Транскрипт: на чекању",
+    "transcript.ready": "Транскрипт: спреман",
+    "transcript.rights": "Да бисте направили транскрипт, потребно вам је право додавања датотека у ову фасциклу.",
+    "transcript.tooLong": "Транскрипт: није направљен, видео је превелик или предуг",
+    "transcript.where": "Транскрипт ће бити сачуван поред видеа када буде спреман."
   },
   "sr-Latn-RS": {
     "create.meeting": "Sastanak",
@@ -1061,7 +1358,18 @@
     "settings.save": "Sačuvaj",
     "settings.saved": "Podešavanja sastanka su sačuvana",
     "settings.title": "Podešavanja sastanka",
-    "settings.video": "Pridruži se sa isključenom kamerom"
+    "settings.video": "Pridruži se sa isključenom kamerom",
+    "transcript.busy": "Previše video snimaka čeka transkript. Pokušajte ponovo kasnije.",
+    "transcript.empty": "Transkript: nije napravljen, govor nije otkriven",
+    "transcript.failed": "Transkript: nije uspeo, video je sačuvan",
+    "transcript.failedToStart": "Transkript nije mogao da se pokrene: ",
+    "transcript.make": "Napravi transkript",
+    "transcript.progress": "Transkript: u toku, {percent}%",
+    "transcript.queued": "Transkript: na čekanju",
+    "transcript.ready": "Transkript: spreman",
+    "transcript.rights": "Da biste napravili transkript, potrebno vam je pravo dodavanja datoteka u ovu fasciklu.",
+    "transcript.tooLong": "Transkript: nije napravljen, video je prevelik ili predug",
+    "transcript.where": "Transkript će biti sačuvan pored videa kada bude spreman."
   },
   "tr": {
     "create.meeting": "Toplantı",
@@ -1099,7 +1407,18 @@
     "settings.save": "Kaydet",
     "settings.saved": "Toplantı ayarları kaydedildi",
     "settings.title": "Toplantı ayarları",
-    "settings.video": "Kamera kapalı katıl"
+    "settings.video": "Kamera kapalı katıl",
+    "transcript.busy": "Çok fazla video dökümünü bekliyor. Daha sonra yeniden deneyin.",
+    "transcript.empty": "Döküm: oluşturulmadı, konuşma bulunamadı",
+    "transcript.failed": "Döküm: başarısız, video saklandı",
+    "transcript.failedToStart": "Döküm başlatılamadı: ",
+    "transcript.make": "Döküm oluştur",
+    "transcript.progress": "Döküm: sürüyor, %{percent}",
+    "transcript.queued": "Döküm: sırada",
+    "transcript.ready": "Döküm: hazır",
+    "transcript.rights": "Döküm oluşturmak için bu klasöre dosya ekleme hakkına ihtiyacınız var.",
+    "transcript.tooLong": "Döküm: oluşturulmadı, video çok büyük veya çok uzun",
+    "transcript.where": "Döküm hazır olduğunda videonun yanına kaydedilecek."
   },
   "uk-UA": {
     "create.meeting": "Зустріч",
@@ -1137,7 +1456,18 @@
     "settings.save": "Зберегти",
     "settings.saved": "Налаштування зустрічі збережено",
     "settings.title": "Налаштування зустрічі",
-    "settings.video": "Входити з вимкненою камерою"
+    "settings.video": "Входити з вимкненою камерою",
+    "transcript.busy": "Забагато відео чекають на розшифровку. Спробуйте пізніше.",
+    "transcript.empty": "Розшифровка: не створена, мовлення не виявлено",
+    "transcript.failed": "Розшифровка: не вдалася, відео збережено",
+    "transcript.failedToStart": "Не вдалося запустити розшифровку: ",
+    "transcript.make": "Створити розшифровку",
+    "transcript.progress": "Розшифровка: обробляється, {percent}%",
+    "transcript.queued": "Розшифровка: у черзі",
+    "transcript.ready": "Розшифровка: готова",
+    "transcript.rights": "Щоб створити розшифровку, потрібне право додавати файли до цієї папки.",
+    "transcript.tooLong": "Розшифровка: не створена, відео завелике або задовге",
+    "transcript.where": "Готова розшифровка збережеться поруч із відео."
   },
   "vi": {
     "create.meeting": "Cuộc họp",
@@ -1175,7 +1505,18 @@
     "settings.save": "Lưu",
     "settings.saved": "Đã lưu cài đặt cuộc họp",
     "settings.title": "Cài đặt cuộc họp",
-    "settings.video": "Tham gia với camera tắt"
+    "settings.video": "Tham gia với camera tắt",
+    "transcript.busy": "Có quá nhiều video đang chờ bản ghi lời. Hãy thử lại sau.",
+    "transcript.empty": "Bản ghi lời: chưa tạo, không phát hiện giọng nói",
+    "transcript.failed": "Bản ghi lời: thất bại, video vẫn được giữ",
+    "transcript.failedToStart": "Không thể bắt đầu tạo bản ghi lời: ",
+    "transcript.make": "Tạo bản ghi lời",
+    "transcript.progress": "Bản ghi lời: đang xử lý, {percent}%",
+    "transcript.queued": "Bản ghi lời: đang chờ",
+    "transcript.ready": "Bản ghi lời: sẵn sàng",
+    "transcript.rights": "Để tạo bản ghi lời, bạn cần quyền thêm tệp vào thư mục này.",
+    "transcript.tooLong": "Bản ghi lời: chưa được tạo, video quá lớn hoặc quá dài",
+    "transcript.where": "Bản ghi lời sẽ được lưu cạnh video khi sẵn sàng."
   },
   "zh-CN": {
     "create.meeting": "会议",
@@ -1213,6 +1554,17 @@
     "settings.save": "保存",
     "settings.saved": "会议设置已保存",
     "settings.title": "会议设置",
-    "settings.video": "加入时关闭摄像头"
+    "settings.video": "加入时关闭摄像头",
+    "transcript.busy": "等待生成文字记录的视频过多，请稍后重试。",
+    "transcript.empty": "文字记录：未生成，未检测到语音",
+    "transcript.failed": "文字记录：失败，视频已保留",
+    "transcript.failedToStart": "无法开始生成文字记录：",
+    "transcript.make": "生成文字记录",
+    "transcript.progress": "文字记录：处理中，{percent}%",
+    "transcript.queued": "文字记录：排队中",
+    "transcript.ready": "文字记录：已就绪",
+    "transcript.rights": "要生成文字记录，您需要有向此文件夹添加文件的权限。",
+    "transcript.tooLong": "文字记录：未生成，视频过大或过长",
+    "transcript.where": "文字记录就绪后将保存在视频旁边。"
   }
 }
