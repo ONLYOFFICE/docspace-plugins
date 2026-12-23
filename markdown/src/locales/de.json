@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Falsches Dateiformat",
     "toast_no_permissions": "Sie haben keine Berechtigung, diese Datei anzuzeigen",
     "toast_cant_read_file": "Diese Datei kann nicht gelesen werden",
+    "toast_watermark_room": "Dateien in Räumen mit Wasserzeichen können hier nicht geöffnet werden",
     "button_close": "Schließen",
     "button_preview": "Vorschau",
     "button_write": "Schreiben"

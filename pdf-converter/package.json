@@ -59,7 +59,7 @@
     "ContextMenu"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin"
+    "build": "vite build && build-docspace-plugin"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.0",

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Yanlış dosya biçimi",
     "toast_no_permissions": "Bu dosyayı görüntüleme izniniz yok",
     "toast_cant_read_file": "Bu dosya okunamıyor",
+    "toast_watermark_room": "Filigranlı odalardaki dosyalar burada açılamaz",
     "button_close": "Kapat",
     "button_preview": "Önizleme",
     "button_write": "Yaz"

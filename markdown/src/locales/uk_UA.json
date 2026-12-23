@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Невірний формат файлу",
     "toast_no_permissions": "У вас немає прав на перегляд цього файлу",
     "toast_cant_read_file": "Не вдається прочитати файл",
+    "toast_watermark_room": "Файли в кімнатах із водяним знаком не можна відкрити тут",
     "button_close": "Закрити",
     "button_preview": "Попередній перегляд",
     "button_write": "Писати"

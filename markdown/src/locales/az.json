@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Yanlış fayl formatı",
     "toast_no_permissions": "Bu faylı görüntüləmək üçün icazəniz yoxdur",
     "toast_cant_read_file": "Bu faylı oxumaq mümkün deyil",
+    "toast_watermark_room": "Su nişanı olan otaqlardakı faylları burada açmaq mümkün deyil",
     "button_close": "Bağla",
     "button_preview": "Önbaxış",
     "button_write": "Yaz"

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "ຮູບແບບໄຟລ໌ບໍ່ຖືກຕ້ອງ",
     "toast_no_permissions": "ທ່ານບໍ່ມີສິດເບິ່ງໄຟລ໌ນີ້",
     "toast_cant_read_file": "ບໍ່ສາມາດອ່ານໄຟລ໌ນີ້ໄດ້",
+    "toast_watermark_room": "ບໍ່ສາມາດເປີດໄຟລ໌ໃນຫ້ອງທີ່ມີລາຍນ້ຳຢູ່ບ່ອນນີ້ໄດ້",
     "button_close": "ປິດ",
     "button_preview": "ເບິ່ງຕົວຢ່າງ",
     "button_write": "ຂຽນ"

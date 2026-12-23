@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Formato file errato",
     "toast_no_permissions": "Non hai il permesso di visualizzare questo file",
     "toast_cant_read_file": "Impossibile leggere questo file",
+    "toast_watermark_room": "I file nelle stanze con filigrana non possono essere aperti qui",
     "button_close": "Chiudi",
     "button_preview": "Anteprima",
     "button_write": "Scrivi"

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "تنسيق ملف غير صحيح",
     "toast_no_permissions": "ليس لديك إذن لعرض هذا الملف",
     "toast_cant_read_file": "تعذر قراءة هذا الملف",
+    "toast_watermark_room": "لا يمكن فتح الملفات الموجودة في الغرف ذات العلامة المائية هنا",
     "button_close": "إغلاق",
     "button_preview": "معاينة",
     "button_write": "كتابة"

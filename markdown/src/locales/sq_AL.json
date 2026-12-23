@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Format i gabuar skedari",
     "toast_no_permissions": "Nuk keni leje për ta parë këtë skedar",
     "toast_cant_read_file": "Ky skedar nuk mund të lexohet",
+    "toast_watermark_room": "Skedarët në dhomat me filigran nuk mund të hapen këtu",
     "button_close": "Mbyll",
     "button_preview": "Parapamje",
     "button_write": "Shkruaj"

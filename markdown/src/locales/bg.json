@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Грешен файлов формат",
     "toast_no_permissions": "Нямате права да преглеждате този файл",
     "toast_cant_read_file": "Файлът не може да бъде прочетен",
+    "toast_watermark_room": "Файловете в стаи с воден знак не могат да се отварят тук",
     "button_close": "Затваряне",
     "button_preview": "Преглед",
     "button_write": "Писане"

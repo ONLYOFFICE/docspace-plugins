@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Định dạng tệp không đúng",
     "toast_no_permissions": "Bạn không có quyền xem tệp này",
     "toast_cant_read_file": "Không thể đọc tệp này",
+    "toast_watermark_room": "Không thể mở tệp trong phòng có hình mờ tại đây",
     "button_close": "Đóng",
     "button_preview": "Xem trước",
     "button_write": "Viết"

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Nesprávný formát souboru",
     "toast_no_permissions": "Nemáte oprávnění zobrazit tento soubor",
     "toast_cant_read_file": "Tento soubor nelze přečíst",
+    "toast_watermark_room": "Soubory v místnostech s vodoznakem zde nelze otevřít",
     "button_close": "Zavřít",
     "button_preview": "Náhled",
     "button_write": "Psát"

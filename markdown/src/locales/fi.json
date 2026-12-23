@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Virheellinen tiedostomuoto",
     "toast_no_permissions": "Sinulla ei ole oikeutta tarkastella tätä tiedostoa",
     "toast_cant_read_file": "Tätä tiedostoa ei voi lukea",
+    "toast_watermark_room": "Vesileimallisten huoneiden tiedostoja ei voi avata täällä",
     "button_close": "Sulje",
     "button_preview": "Esikatselu",
     "button_write": "Kirjoita"

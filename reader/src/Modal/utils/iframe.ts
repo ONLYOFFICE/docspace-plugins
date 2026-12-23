@@ -4,20 +4,10 @@ export function findIframe(name: string): HTMLIFrameElement | null {
   return (document.getElementsByName(name)[0] as HTMLIFrameElement) ?? null;
 }
 
-export function getModalHeight(): string {
-  const width = window.innerWidth ?? 1024;
-  if (width <= 768) {
-    return "75vh";
-  }
-  return "calc(100vh - 80px)";
-}
-
 export function makeIframeBody(frameName: string, height: string = "100%") {
-  const modalHeight = getModalHeight();
-
   return {
     widthProp: "90vw",
-    heightProp: modalHeight,
+    heightProp: "75vh",
     children: [
       {
         component: Components.iFrame,

@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Ֆայլի սխալ ձևաչափ",
     "toast_no_permissions": "Դուք չունեք այս ֆայլը դիտելու թույլտվություն",
     "toast_cant_read_file": "Հնարավոր չէ կարդալ այս ֆայլը",
+    "toast_watermark_room": "Ջրանիշով սենյակների ֆայլերը հնարավոր չէ բացել այստեղ",
     "button_close": "Փակել",
     "button_preview": "Նախադիտում",
     "button_write": "Գրել"

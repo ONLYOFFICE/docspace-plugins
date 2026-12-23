@@ -28,6 +28,7 @@
     "toast_wrong_file_format": "Napačen zapis datoteke",
     "toast_no_permissions": "Nimate dovoljenja za ogled te datoteke",
     "toast_cant_read_file": "Te datoteke ni mogoče prebrati",
+    "toast_watermark_room": "Datotek v sobah z vodnim žigom tukaj ni mogoče odpreti",
     "button_close": "Zapri",
     "button_preview": "Predogled",
     "button_write": "Piši"
