@@ -14,7 +14,8 @@ The plugin draws a frame and nothing else; the meeting service is ONLYOFFICE Mee
 - The meeting host is another origin: the portal's Content Security Policy must allow it in `frame-src`
   (Settings → Security → Content Security Policy, or `csp:default:frame` in the configuration).
 - "Make a transcript" in a video's menu appears where the gate makes transcripts (`/gate/v1/transcripts` answers,
-  `MEET_TRANSCRIPTS` of the installation). While one is under way, the video's menu says how far it is.
+  `MEET_TRANSCRIPTS` of the installation). While one is under way, the video's menu, the
+  portal's progress button and the video's Metadata tab say how far it is; the tab then links to the document.
 - Without the gate the page shows the router's 404.
 
 ## Build

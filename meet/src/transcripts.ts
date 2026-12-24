@@ -29,6 +29,8 @@ export type TTranscript = {
   state: "fetching" | "queued" | "working" | "ready" | "saved" | "failed";
   place?: number;
   percent?: number;
+  /** The saved document. */
+  document?: number;
   error?: string;
 };
 
@@ -37,7 +39,7 @@ export const TRANSCRIPTS_EVENT = "meet-transcripts";
 /** What the recorder and people's own cameras make; the gate takes the same. */
 export const VIDEOS = [".mp4", ".webm", ".mov", ".mkv", ".m4v", ".avi"];
 
-const EVERY = 15_000;
+const EVERY = 5_000;
 const SOON = 3_000;
 
 const over = ({ state }: TTranscript): boolean => state === "saved" || state === "failed";
@@ -65,7 +67,7 @@ export const take = (next: TTranscript[]): void => {
   const was = new Map(known.map((item) => [item.id, item]));
   const ended = next.filter((item) => over(item) && was.has(item.id) && !over(was.get(item.id)!));
   const changed = JSON.stringify(next) !== JSON.stringify(known);
-  known = next;
+  if (changed) known = next;
   news.push(...ended);
   if (changed && typeof window !== "undefined") window.dispatchEvent(new Event(TRANSCRIPTS_EVENT));
 };
@@ -74,8 +76,9 @@ const follow = (): void => {
   clearTimeout(timer);
   const active = underWay();
   if (!active.length) return;
-  // a ready one is being saved by the request that was told so
-  timer = setTimeout(() => void look(), active.some(({ state }) => state === "ready") ? SOON : EVERY);
+  // one just asked for changes at once; a ready one is being saved by the request that was told so
+  const soon = active.some(({ state }) => state === "ready" || state === "fetching");
+  timer = setTimeout(() => void look(), soon ? SOON : EVERY);
 };
 
 const look = async (): Promise<void> => {
@@ -100,6 +103,15 @@ export const openTranscripts = async (): Promise<boolean> => {
 
 /** The person's transcripts that have not ended. */
 export const underWay = (): TTranscript[] => known.filter((item) => !over(item));
+
+/** What the gate last said of the person's transcripts of a week, the newest first: the same array until it changes. */
+export const transcripts = (): TTranscript[] => known;
+
+/** Calls `changed` after each change of `transcripts()`; answers how to stop. */
+export const watchTranscripts = (changed: () => void): (() => void) => {
+  window.addEventListener(TRANSCRIPTS_EVENT, changed);
+  return () => window.removeEventListener(TRANSCRIPTS_EVENT, changed);
+};
 
 /** Those that ended since the last call, for a message to the person. */
 export const takeNews = (): TTranscript[] => {

@@ -44,6 +44,8 @@ import { joinRoom } from "./joinRoom";
 import { fileMeeting } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
+import { TranscriptWidget } from "./TranscriptWidget";
+import { progressMessage } from "./transcriptProgress";
 import { THEME_EVENT, menuIcon, transcriptIcon, watchTheme } from "./theme";
 import {
   TRANSCRIPTS_EVENT,
@@ -53,12 +55,14 @@ import {
   refusalText,
   takeNews,
   transcriptText,
+  transcripts,
   underWay,
 } from "./transcripts";
 
 /** The page's address is /p/meet: unique among every plugin a portal has. */
 const KEY = "meet";
 const ROOM_MEETING_WIDGET = "meet-room-meeting";
+const TRANSCRIPT_WIDGET = "meet-transcript-status";
 
 /** The portal's own people. A guest has only the meetings of their rooms: "Room meeting" and the room's card. (In the
  *  SDK's older UsersType `user` is the guest, and an ordinary user is `collaborator`.) */
@@ -230,8 +234,10 @@ class Meet
     eventHandler: (): IMessage => {
       this.drawTranscripts();
       const ended = takeNews();
+      const progress = progressMessage(transcripts());
       return {
-        actions: [Actions.updateContextMenuItems, ...(ended.length ? [Actions.showToast] : [])],
+        ...progress,
+        actions: [Actions.updateContextMenuItems, ...progress.actions, ...(ended.length ? [Actions.showToast] : [])],
         toastProps: ended.map((item) => ({
           type: item.state === "saved" ? ToastType.success : ToastType.warning,
           title: `${item.title}. ${transcriptText(item)}`,
@@ -259,6 +265,14 @@ class Meet
       component: RoomMeetingWidget,
       filesType: [FilesType.room],
       tabs: ["info_members", "info_details"],
+    });
+    this.addInfoPanelWidgetItem({
+      key: TRANSCRIPT_WIDGET,
+      component: TranscriptWidget,
+      filesType: [FilesType.file, FilesType.video],
+      filesExsts: VIDEOS,
+      tabs: ["info_metadata"],
+      usersTypes: MEMBERS,
     });
   };
 

@@ -54,16 +54,16 @@ describe("a video's transcript", () => {
     expect(asked).toEqual(['/gate/v1/transcripts {"file":12}']);
 
     answer(item("working", { percent: 40 }));
-    await vi.advanceTimersByTimeAsync(15_000);
+    await vi.advanceTimersByTimeAsync(3_000);
     expect(transcriptText(underWay()[0])).toBe("Transcript: in progress, 40%");
 
     // the gate restarts: asked again
     answers.push({ status: 502, body: {} });
-    await vi.advanceTimersByTimeAsync(15_000);
+    await vi.advanceTimersByTimeAsync(5_000);
     expect(underWay()).toHaveLength(1);
 
     answer(item("ready"));
-    await vi.advanceTimersByTimeAsync(15_000);
+    await vi.advanceTimersByTimeAsync(5_000);
     expect(takeNews()).toHaveLength(0);
     answer(item("saved"));
     await vi.advanceTimersByTimeAsync(3_000);
