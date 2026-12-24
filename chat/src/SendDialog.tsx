@@ -19,9 +19,9 @@ import { ToastType } from "@onlyoffice/docspace-plugin-sdk";
 import { usePluginAPI, usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useState } from "react";
 
-import { NOT_SIGNED_IN, people, rooms, sendMessage } from "./chatApi";
+import { NOT_SIGNED_IN, peopleByIds, rooms, sendMessage } from "./chatApi";
 import { t, tf } from "./locales";
-import { type TTarget, chatText, targetsOf } from "./targets";
+import { type TTarget, chatText, peerIds, targetsOf } from "./targets";
 
 /**
  * "Send to chat" on a file, as in Digital Workspace (integrations/docspace-actions SendDialog): a conversation or a
@@ -97,7 +97,8 @@ export function SendDialog() {
         setWebUrl(f.webUrl ?? "");
       })
       .catch(() => alive && setTitle(`#${fileId}`));
-    Promise.all([rooms(), people()])
+    rooms()
+      .then(async (list) => [list, await peopleByIds(peerIds(list))] as const)
       .then(([list, who]) => {
         if (!alive) return;
         const found = targetsOf(list, who);

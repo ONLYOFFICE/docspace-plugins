@@ -18,11 +18,11 @@ import { Button, ButtonSize } from "@onlyoffice/apps-ui-kit";
 import { useCurrentFile, usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useState } from "react";
 
-import { me, members, people, presence, rooms } from "./chatApi";
+import { me, peopleByIds, roomOnline, rooms } from "./chatApi";
 import { currentLanguage, t, tf } from "./locales";
 import { ROOM_CHAT_TAB } from "./RoomChatTab";
 import styles from "./RoomChatWidget.module.css";
-import { type TRoomChatState, onlineNames, roomChatKey, roomStateOf } from "./targets";
+import { type TRoomChatState, onlineShown, personName, roomChatKey } from "./targets";
 
 const REFRESH_MS = 30_000;
 
@@ -42,14 +42,10 @@ async function readState(roomId: string | number): Promise<TRoomChatState | null
   const key = roomChatKey(roomId);
   const room = (await rooms()).find((r) => r.key === key);
   if (!room) return null;
-  const [ids, online, who, self] = await Promise.all([members(room.id), presence(), people(), me()]);
-  return roomStateOf(
-    room,
-    ids.map((m) => m.user_id),
-    new Set(online),
-    who,
-    self.user_id,
-  );
+  const [online, self] = await Promise.all([roomOnline(room.id), me()]);
+  const { ids, extra } = onlineShown(online, self.user_id);
+  const people = await peopleByIds(ids);
+  return { unread: room.unread, mentions: room.mentions ?? 0, names: ids.map((id) => personName(people, id)), extra };
 }
 
 /** A card on a room's info panel: unread messages in the room's chat and who of its members is there now, as in
@@ -85,7 +81,7 @@ function ChatCard({ id }: { id: string | number }) {
 
   const language = currentLanguage();
   const unread = state?.unread ?? 0;
-  const { names, extra } = onlineNames(state?.online ?? []);
+  const { names, extra } = state ?? { names: [], extra: 0 };
   const who = names.length
     ? new Intl.ListFormat(language).format(names) + (extra > 0 ? ` +${new Intl.NumberFormat(language).format(extra)}` : "")
     : "";

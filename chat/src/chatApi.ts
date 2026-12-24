@@ -109,15 +109,25 @@ const all = async <T>(path: string, key: (item: T) => string): Promise<T[]> => {
 
 export const rooms = (): Promise<TRoom[]> => all<TRoom>("/v1/rooms", (room) => room.id);
 
-export const people = async (): Promise<Map<string, TPerson>> =>
-  new Map((await all<TPerson>("/v1/people", (person) => person.user_id)).map((person) => [person.user_id, person]));
+/** The chat takes at most this many ids in one request. */
+const PEOPLE_PAGE = 100;
+
+/** These people, as far as the person sees them: a portal may have thousands, so nobody asks for all. */
+export const peopleByIds = async (ids: Iterable<string>): Promise<Map<string, TPerson>> => {
+  const wanted = [...new Set(ids)];
+  const found = new Map<string, TPerson>();
+  for (let start = 0; start < wanted.length; start += PEOPLE_PAGE) {
+    const page = await call<TPerson[]>("GET", `/v1/people?ids=${wanted.slice(start, start + PEOPLE_PAGE).join(",")}`);
+    for (const person of page) found.set(person.user_id, person);
+  }
+  return found;
+};
 
 export const me = (): Promise<TPerson> => call<TPerson>("GET", "/v1/me");
 
-export const members = (roomId: string): Promise<{ user_id: string }[]> =>
-  all<{ user_id: string }>(`/v1/rooms/${roomId}/members`, (member) => member.user_id);
-
-export const presence = async (): Promise<string[]> => (await call<{ online: string[] }>("GET", "/v1/presence")).online;
+/** Which of the room's people, bots aside, have the chat open right now. */
+export const roomOnline = async (roomId: string): Promise<string[]> =>
+  (await call<{ online: string[] }>("GET", `/v1/rooms/${roomId}/people`)).online;
 
 /** The conversations with unread messages, each with the message to show for it. */
 export const unreadRooms = (): Promise<TUnreadRoom[]> => call("GET", "/v1/unread");

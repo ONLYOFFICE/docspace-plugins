@@ -17,7 +17,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { TPerson, TRoom } from "./chatApi";
-import { chatText, roomStateOf, targetsOf } from "./targets";
+import { chatText, onlineShown, peerIds, targetsOf } from "./targets";
 
 const room = (over: Partial<TRoom>): TRoom =>
   ({ id: "r", name: "Room", role: "member", kind: "group", last_seq: 0, last_read_seq: 0, unread: 0, ...over }) as TRoom;
@@ -51,9 +51,15 @@ describe("chatText", () => {
   });
 });
 
-describe("roomStateOf", () => {
-  it("counts people, not bots, and names who else is online", () => {
-    const state = roomStateOf(room({ unread: 2 }), ["ann", "bot", "me"], new Set(["ann", "me", "bot"]), people, "me");
-    expect(state).toEqual({ unread: 2, mentions: 0, members: 2, online: ["Ann"] });
+describe("peerIds", () => {
+  it("names the other side of direct conversations only", () => {
+    expect(peerIds([room({ id: "1" }), room({ id: "2", kind: "direct", peer_user_id: "ann" })])).toEqual(["ann"]);
+  });
+});
+
+describe("onlineShown", () => {
+  it("spells out three people at most, never the person themselves, and counts the rest", () => {
+    expect(onlineShown(["ann", "me"], "me")).toEqual({ ids: ["ann"], extra: 0 });
+    expect(onlineShown(["a", "me", "b", "c", "d", "e"], "me")).toEqual({ ids: ["a", "b", "c"], extra: 2 });
   });
 });

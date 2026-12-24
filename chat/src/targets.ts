@@ -35,6 +35,10 @@ const title = (room: TRoom, people: Map<string, TPerson>): string =>
 const isBotPeer = (room: TRoom, people: Map<string, TPerson>) =>
   room.kind === "direct" && Boolean(room.peer_user_id && people.get(room.peer_user_id)?.bot);
 
+/** The people whose names the conversations go by: the other side of each direct one. */
+export const peerIds = (rooms: TRoom[]): string[] =>
+  rooms.flatMap((room) => (room.kind === "direct" && room.peer_user_id ? [room.peer_user_id] : []));
+
 /** How the workspace names a conversation: `@person` or `#room`. */
 export const label = (room: TRoom, people: Map<string, TPerson>): string =>
   `${room.kind === "direct" ? "@" : "#"}${title(room, people)}`;
@@ -54,24 +58,7 @@ export const chatText = (message: string, fileTitle: string, link: string): stri
   `${message.trim() ? `${message.trim()}\n` : ""}📄 [${fileTitle.replace(/[[\]]/g, "")}](${link})`;
 
 /** A room's chat for the person: what is unread there and which of its other people have the chat open. */
-export type TRoomChatState = { unread: number; mentions: number; members: number; online: string[] };
-
-export const roomStateOf = (
-  room: TRoom | undefined,
-  memberIds: string[],
-  online: ReadonlySet<string>,
-  people: Map<string, TPerson>,
-  meId: string,
-): TRoomChatState | null => {
-  if (!room) return null;
-  const humans = memberIds.filter((id) => !people.get(id)?.bot);
-  return {
-    unread: room.unread,
-    mentions: room.mentions ?? 0,
-    members: humans.length,
-    online: humans.filter((id) => id !== meId && online.has(id)).map((id) => personName(people, id)),
-  };
-};
+export type TRoomChatState = { unread: number; mentions: number; names: string[]; extra: number };
 
 /** The chat of a DocSpace room alone, as the chat keeps it for the room's members (key room:<id>). */
 export const roomChatKey = (roomId: number | string): string => `room:${roomId}`;
@@ -83,7 +70,8 @@ export const portalRoomId = (key: string | null | undefined): string | undefined
 /** At most this many names are spelled out; the rest is a count. */
 const NAMES_SHOWN = 3;
 
-export const onlineNames = (online: string[]): { names: string[]; extra: number } => ({
-  names: online.slice(0, NAMES_SHOWN),
-  extra: Math.max(0, online.length - NAMES_SHOWN),
-});
+/** Who of a room's online people is spelled out, the person themselves aside, and how many more there are. */
+export const onlineShown = (online: string[], meId: string): { ids: string[]; extra: number } => {
+  const others = online.filter((id) => id !== meId);
+  return { ids: others.slice(0, NAMES_SHOWN), extra: Math.max(0, others.length - NAMES_SHOWN) };
+};
