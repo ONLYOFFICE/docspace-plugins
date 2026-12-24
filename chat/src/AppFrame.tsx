@@ -56,6 +56,9 @@ const keepPlace = (next: Partial<TPlace>) => {
   }
 };
 
+/** How long after it is opened the page's place is checked before every paint, in milliseconds. */
+const SETTLE_MS = 3000;
+
 /** The width under which the bar is the compact one (AppFrame.module.css has the same). */
 const NARROW = "(max-width: 600px)";
 
@@ -79,6 +82,8 @@ const AppFrame = () => {
   const slot = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number>(place.height);
   const [edge, setEdge] = useState({ left: place.left, right: place.right, top: place.top, bottom: place.bottom });
+  /** The margins the page has now, for the measurements between two renders. */
+  const edgeNow = useRef(edge);
   const [loaded, setLoaded] = useState(false);
   const label = t("name");
   const [narrow, setNarrow] = useState(() => media()?.matches ?? false);
@@ -135,31 +140,49 @@ const AppFrame = () => {
       const over = scroller && fits ? scroller.scrollHeight - scroller.clientHeight : 0;
       const barHeight = bar.current?.offsetHeight ?? 0;
       if (section && own && barHeight) {
-        setEdge((e) => {
-          const next = {
-            left: Math.round(Math.min(0, e.left - (own.left - section.left))),
-            right: Math.round(Math.min(0, e.right - (section.right - own.right))),
-            // the bar takes the place of the portal's own section header (as on Files)
-            top: Math.round(Math.min(0, e.top - (own.top - section.top))),
-            bottom: Math.round(Math.min(0, e.bottom - over)),
-          };
-          if (next.left === e.left && next.right === e.right && next.top === e.top && next.bottom === e.bottom) return e;
+        const e = edgeNow.current;
+        const next = {
+          left: Math.round(Math.min(0, e.left - (own.left - section.left))),
+          right: Math.round(Math.min(0, e.right - (section.right - own.right))),
+          // the bar takes the place of the portal's own section header (as on Files): flush with the section's top
+          top: Math.round(Math.min(0, e.top - (own.top - section.top))),
+          bottom: Math.round(Math.min(0, e.bottom - over)),
+        };
+        if (next.left !== e.left || next.right !== e.right || next.top !== e.top || next.bottom !== e.bottom) {
+          edgeNow.current = next;
           keepPlace(next);
-          return next;
-        });
+          setEdge(next);
+          // at once too: React would draw it a frame later, and the page would be seen jumping
+          if (page.current)
+            Object.assign(page.current.style, {
+              marginLeft: `${next.left}px`,
+              marginRight: `${next.right}px`,
+              marginTop: `${next.top}px`,
+              marginBottom: `${next.bottom}px`,
+            });
+        }
       }
       const top = box.current?.getBoundingClientRect().top ?? 0;
       const free = window.innerHeight - Math.max(0, top);
       fits = free >= 320;
       const h = Math.max(320, free);
       if (h !== place.height) keepPlace({ height: h });
+      if (box.current) box.current.style.height = `${h}px`;
       setHeight(h);
     };
     fit();
-    // the portal animates into a page opened from the sidebar, so the first measurement can be off
+    // The page may be mounted while the header of the section the person comes from (Files) still stands over it, and
+    // the portal animates the page in: for the first seconds the place is checked before every paint, so nobody sees it
+    // move; later changes are rare, and the interval finds them.
+    const settled = performance.now() + SETTLE_MS;
+    let frame = window.requestAnimationFrame(function settle() {
+      fit();
+      if (performance.now() < settled) frame = window.requestAnimationFrame(settle);
+    });
     const late = window.setInterval(fit, 500);
     window.addEventListener("resize", fit);
     return () => {
+      window.cancelAnimationFrame(frame);
       window.clearInterval(late);
       window.removeEventListener("resize", fit);
       document.removeEventListener("scroll", hold, true);

@@ -1,7 +1,7 @@
 {
   "name": "meet",
   "pluginName": "Meet",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Video meetings of the portal: its sidebar page, kept on screen while the person moves around the portal, a room's meeting in its info panel, \"+\" → Meeting, \"Meeting with this document\" and transcripts of videos",
   "author": "ONLYOFFICE",
   "license": "Apache-2.0",
