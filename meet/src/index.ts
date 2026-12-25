@@ -259,6 +259,10 @@ class Meet
 
   // registered here, not at module scope: the language is set only after the bundle runs
   onLoadCallback = async (): Promise<void> => {
+    const transcripts = await openTranscripts();
+    // on by default, also where the installation has no meetings: the portal then draws nothing of a hidden plugin
+    this.status = transcripts === "absent" ? PluginStatus.hide : PluginStatus.active;
+    if (transcripts === "absent") return;
     this.addArticleNavigationItem(pageItem());
     this.addContextMenuItem(meetingItem());
     this.addContextMenuItem(roomMeetingItem());
@@ -266,11 +270,11 @@ class Meet
     this.addEventListenerItem(this.themeListener());
     this.addEventListenerItem(this.transcriptsListener());
     watchTheme();
-    // the menu item comes when the gate has said that this installation makes transcripts
-    void openTranscripts().then((on) => {
-      this.transcripts = on;
-      if (on) window.dispatchEvent(new Event(TRANSCRIPTS_EVENT));
-    });
+    // the menu item is only where the gate has said that this installation makes transcripts
+    this.transcripts = transcripts;
+    this.drawTranscripts();
+    // one under way from before is shown at once; the portal listens only after this callback
+    if (underWay().length) setTimeout(() => window.dispatchEvent(new Event(TRANSCRIPTS_EVENT)), 1_000);
     this.addInfoPanelWidgetItem({
       key: ROOM_MEETING_WIDGET,
       component: RoomMeetingWidget,

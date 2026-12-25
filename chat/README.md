@@ -21,7 +21,8 @@ The plugin draws a frame and nothing else; the chat service is ONLYOFFICE Chat (
   `CHAT_DOCSPACE_API_BASE_URL`: it takes the person's portal session, and a portal of the deployment gets a chat of
   its own on its first use (`CHAT_DOCSPACE_AUTO_PROVISION_PORTALS`).
 - The chat is on the portal's own origin: the Content Security Policy needs nothing.
-- Without the service the page shows the router's 404.
+- Without the service the plugin shows nothing: it hides itself when the portal answers instead of the chat. A chat that
+  is down for a while leaves it in its place.
 
 ## Build
 

@@ -9,7 +9,7 @@
 - A guest's page with the meetings of the rooms shared with them.
 - "Make a transcript" in a video's menu, with its progress.
 - "Room meeting" asks before it starts a meeting and invites everyone in the room.
-- On by default in every portal; an administrator can switch it off.
+- On by default in every portal; an administrator can switch it off. Hidden where the installation has no meetings.
 
 ### Fixed
 

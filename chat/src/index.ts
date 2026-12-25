@@ -50,6 +50,7 @@ import { ROOM_CHAT_TAB, RoomChatTab } from "./RoomChatTab";
 import { RoomChatWidget } from "./RoomChatWidget";
 import { loadUnreadRooms } from "./roomsBadge";
 import { SendDialog, request } from "./SendDialog";
+import { isAbsent } from "./service";
 import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
 
 /** The page's address is /p/chat: unique among every plugin a portal has. */
@@ -197,6 +198,9 @@ class Chat
 
   // registered here, not at module scope: the language is set only after the bundle runs
   onLoadCallback = async (): Promise<void> => {
+    // on by default, also where the installation has no chat: the portal then draws nothing of a hidden plugin
+    this.status = (await isAbsent()) ? PluginStatus.hide : PluginStatus.active;
+    if (this.status === PluginStatus.hide) return;
     this.addArticleNavigationItem(pageItem());
     this.addArticleButtonItem({ key: "chat-notifier", component: Notifier });
     this.addArticleBadgeItem(roomsBadge());

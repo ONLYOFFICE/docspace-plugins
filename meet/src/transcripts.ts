@@ -16,6 +16,7 @@
 
 import { t, tf } from "./locales";
 import { STORAGE, inStorage, reasonText } from "./reason";
+import { isPortalPage } from "./service";
 
 /**
  * The transcripts of the person's videos, made by the meeting service's own models and asked for through the portal's
@@ -51,13 +52,18 @@ let news: TTranscript[] = [];
 
 export class Refused extends Error {}
 
-const send = async (path: string, body: unknown): Promise<TTranscript[]> => {
+/** The installation has no meeting service: the portal answered instead of its gate. */
+export class NoService extends Refused {}
+
+const send = async (path: string, body: unknown, signal?: AbortSignal): Promise<TTranscript[]> => {
   const response = await fetch(`/gate/v1/transcripts${path}`, {
     method: "POST",
     credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal,
   });
+  if (isPortalPage(response)) throw new NoService("not_found");
   const answer = (await response.json().catch(() => ({}))) as { transcripts?: TTranscript[]; error?: string };
   if (!response.ok || !answer.transcripts) throw new Refused(answer.error || `HTTP ${response.status}`);
   return answer.transcripts;
@@ -91,14 +97,18 @@ const look = async (): Promise<void> => {
   follow();
 };
 
-/** When the portal opens: saves what became ready meanwhile. Whether this person has transcripts at all. */
-export const openTranscripts = async (): Promise<boolean> => {
+/** How long the plugin waits for the gate when the portal opens: one silent for longer is there, only slow or down. */
+const LIMIT = 5_000;
+
+/** When the portal opens: saves what became ready meanwhile. Whether this person has transcripts at all, or `absent`
+ *  where the installation has no meeting service: every page asks this anyway, so it takes no request of its own. */
+export const openTranscripts = async (): Promise<boolean | "absent"> => {
   try {
-    take(await send("/deliver", {}));
+    take(await send("/deliver", {}, AbortSignal.timeout(LIMIT)));
     follow();
     return true;
-  } catch {
-    return false;
+  } catch (e) {
+    return e instanceof NoService && "absent";
   }
 };
 

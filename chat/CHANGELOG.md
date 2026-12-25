@@ -7,7 +7,7 @@
 - A room's chat in its info panel, and a card with who is there and what is unread.
 - "Send to chat" in the menu of a file, an image, a video or a sound.
 - A bell with the unread count, and unread messages on Rooms and on each room in the list.
-- On by default in every portal; an administrator can switch it off.
+- On by default in every portal; an administrator can switch it off. Hidden where the installation has no chat.
 
 ### Fixed
 

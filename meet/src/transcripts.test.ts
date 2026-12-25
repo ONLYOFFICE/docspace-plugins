@@ -35,7 +35,9 @@ beforeEach(() => {
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
     asked.push(`${url} ${init.body}`);
     const { status, body } = answers.shift()!;
-    return { ok: status < 300, status, json: async () => body };
+    const page = typeof body === "string";
+    const headers = new Headers({ "Content-Type": page ? "text/html; charset=utf-8" : "application/json" });
+    return { ok: status < 300, status, headers, json: async () => (page ? Promise.reject(new SyntaxError()) : body) };
   });
 });
 
@@ -79,6 +81,13 @@ describe("a video's transcript", () => {
 
   it("has no menu item where the installation makes none", async () => {
     answers.push({ status: 404, body: { error: "not_found" } });
+    expect(await openTranscripts()).toBe(false);
+  });
+
+  it("tells an installation without meetings from a gate that is down", async () => {
+    answers.push({ status: 200, body: "<!doctype html>" });
+    expect(await openTranscripts()).toBe("absent");
+    answers.push({ status: 502, body: "<html>" });
     expect(await openTranscripts()).toBe(false);
   });
 

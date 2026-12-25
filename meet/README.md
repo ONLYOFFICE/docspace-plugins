@@ -21,7 +21,8 @@ The plugin draws a frame and nothing else; the meeting service is ONLYOFFICE Mee
 - "Make a transcript" in a video's menu appears where the gate makes transcripts (`/gate/v1/transcripts` answers,
   `MEET_TRANSCRIPTS` of the installation). While one is under way, the video's menu, the
   portal's progress button and the video's Metadata tab say how far it is; the tab then links to the document.
-- Without the gate the page shows the router's 404.
+- Without the gate the plugin shows nothing: it hides itself when the portal answers instead of the gate. A gate that is
+  down for a while leaves it in its place.
 
 ## Build
 
