@@ -3,12 +3,14 @@
 This repository comprises plugins which allow extending the functionality of [ONLYOFFICE Apps](https://www.onlyoffice.com/docspace.aspx).
 
 * [Codemirror](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/codemirror)
+* [Chat](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/chat)
 * [ConvertToMarkdown](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/convert-to-markdown)
 * [draw.io](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/draw.io)
 * [EmailViewer](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/email-viewer)
 * [Markdown](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/markdown)
 * [HtmlViewer](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/html-viewer)
 * [ImageEditor](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/image-editor)
+* [Meet](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/meet)
 * [PDFConverter](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/pdf-converter)
 * [QR Code](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/qr-code)
 * [Reader](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/reader)

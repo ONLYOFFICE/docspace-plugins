@@ -65,7 +65,7 @@
     "PostMessage"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin",
+    "build": "vite build && build-docspace-plugin",
     "format": "npx prettier --write ."
   },
   "devDependencies": {

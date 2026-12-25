@@ -1,4 +1,10 @@
-lib
-dist
+# Every plugin folder: a pattern without a slash matches at any depth
 node_modules
+dist
+lib
 .yarn
+*.log
+
+# Files the OS leaves behind
+.DS_Store
+Thumbs.db
