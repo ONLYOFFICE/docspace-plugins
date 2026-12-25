@@ -21,7 +21,7 @@
     "InfoPanelWidget"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin",
+    "build": "vite build && npx build-docspace-plugin && node scripts/enable-by-default.mjs",
     "typecheck": "tsc --noEmit",
     "format": "npx prettier --write .",
     "postinstall": "node -e \"const f='node_modules/@onlyoffice/docspace-plugin-sdk/npx/buildPlugin.js',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\r\\n/g,'\\n'))\"",
@@ -37,6 +37,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "jszip": "^3.10.1",
     "prettier": "^3.0.0",
     "typescript": "^5.6.0",
     "vite": "^8.0.0",

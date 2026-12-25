@@ -8,6 +8,7 @@
 - A room's meeting card in its info panel, with the settings of the meeting for those who may edit the room.
 - A guest's page with the meetings of the rooms shared with them.
 - "Make a transcript" in a video's menu, with its progress.
+- On by default in every portal; an administrator can switch it off.
 
 ### Fixed
 
