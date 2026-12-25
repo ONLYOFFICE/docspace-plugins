@@ -15,6 +15,7 @@
  */
 
 import { CHAT } from "./chatApi";
+import { portalScheme, tellTheme } from "./theme";
 
 /**
  * The chat's iframe, kept outside React, as Digital Workspace's app pages keep theirs. The portal mounts a plugin's
@@ -40,11 +41,16 @@ const onLoaded = new Set<() => void>();
 /** The frame of the chat page, while there is one: the selector and the count answer only it. */
 export const chatFrame = (): HTMLIFrameElement | null => frame;
 
-/** Where the chat opens: a conversation named in the page's address (`/p/chat?room=<id>`, what a sent file's
- *  toast and the bell link to), otherwise the chat's start. */
-export const chatAddress = (search = window.location.search): string => {
-  const room = new URLSearchParams(search).get("room");
-  return room && /^[0-9a-f-]{36}$/i.test(room) ? `${CHAT}rooms/${room}` : CHAT;
+/** The conversation named in the page's address: `/p/chat?room=<id>`, what a sent file's toast and the bell link to. */
+const askedRoom = (): string | null => {
+  const room = new URLSearchParams(window.location.search).get("room");
+  return room && /^[0-9a-f-]{36}$/i.test(room) ? room : null;
+};
+
+/** Where the chat opens: the conversation of the page's address, otherwise the chat's start; in the portal's colours. */
+export const chatAddress = (): string => {
+  const room = askedRoom();
+  return `${CHAT}${room ? `rooms/${room}` : ""}?theme=${portalScheme()}`;
 };
 
 /** The visit to the page whose conversation the frame has been given: the portal's router gives every navigation a key
@@ -63,6 +69,8 @@ const create = (): HTMLIFrameElement => {
   f.addEventListener("load", () => {
     if (frame !== f) return;
     loaded = true;
+    // a page the chat loaded again by itself may have an older ?theme=
+    tellTheme(f);
     for (const fn of onLoaded) fn();
   });
   f.src = chatAddress();
@@ -82,8 +90,7 @@ export const openRoom = (): void => {
   const now = visit();
   if (!frame || now === given) return;
   given = now;
-  const address = chatAddress();
-  if (address !== CHAT) frame.src = address;
+  if (askedRoom()) frame.src = chatAddress();
 };
 
 /** Puts the chat's frame into `slot` (the same frame when the page was mounted again right away); → whether it has

@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.4.4
+
+### Fixed
+
+- The chat has the portal's theme, not the system's, and follows it when the person changes it.
+
 ## 1.4.3
 
 ### Added

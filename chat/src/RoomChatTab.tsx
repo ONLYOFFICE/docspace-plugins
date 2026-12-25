@@ -15,7 +15,7 @@
  */
 
 import { useCurrentFile } from "@onlyoffice/docspace-plugin-sdk/react";
-import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { CHAT } from "./chatApi";
 import { REREAD_EVENT, getRoomCounts } from "./counts";
@@ -25,6 +25,8 @@ import styles from "./RoomChatTab.module.css";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
 import { showsChatOf } from "./shownRoom";
 import { roomChatKey } from "./targets";
+import { portalScheme, tellTheme } from "./theme";
+import { useThemeBridge } from "./themeBridge";
 
 export const ROOM_CHAT_TAB = "chat-room-chat";
 
@@ -147,8 +149,18 @@ export function RoomChatTab() {
   useEffect(() => (shownId === undefined ? undefined : showsChatOf(shownId)), [shownId]);
   // the portal's own file selector for the conversation's attachments
   useSelectorBridge(current, SELECTOR_LABELS());
+  // the person changes the portal's theme while the conversation is open
+  useThemeBridge(current);
   // a picture opened in the conversation is shown over the whole portal
   useFullScreenViewer(current);
+  // kept while the room is the same: another ?theme= in the address would load the conversation anew
+  const address = useMemo(
+    () =>
+      shownId === undefined
+        ? undefined
+        : `${CHAT}?${new URLSearchParams({ key: roomChatKey(shownId), theme: portalScheme() }).toString()}`,
+    [shownId],
+  );
   if (!item?.id || !item.isRoom) return <div ref={box} />;
   return (
     <div
@@ -160,7 +172,8 @@ export function RoomChatTab() {
         ref={frame}
         key={item.id}
         title={t("tab.chat")}
-        src={`${CHAT}?${new URLSearchParams({ key: roomChatKey(item.id) }).toString()}`}
+        src={address}
+        onLoad={() => tellTheme(frame.current)}
         allow="clipboard-write"
         className={styles.frame}
       />

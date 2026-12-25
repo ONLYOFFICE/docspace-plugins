@@ -56,7 +56,11 @@ beforeEach(() => {
   vi.useFakeTimers();
   FakeElement.loads = [];
   vi.stubGlobal("Element", FakeElement);
-  vi.stubGlobal("document", { createElement: () => new FakeElement(), body: new FakeElement() });
+  vi.stubGlobal("document", {
+    createElement: () => new FakeElement(),
+    body: new FakeElement(),
+    documentElement: { dataset: { theme: "light" } },
+  });
   vi.stubGlobal("window", { location: { search: "" }, history: { state: null }, setTimeout, clearTimeout });
 });
 
@@ -64,7 +68,7 @@ describe("the conversation of the page's address", () => {
   it("is loaded once, however often a new count mounts the page again", async () => {
     visitPage(A, "one");
     for (let count = 0; count < 5; count++) (await mount())();
-    expect(FakeElement.loads).toEqual([`/chat/rooms/${A}`]);
+    expect(FakeElement.loads).toEqual([`/chat/rooms/${A}?theme=light`]);
   });
 
   it("is opened on every navigation, also one to the same address, on the page that is open too", async () => {
@@ -78,7 +82,9 @@ describe("the conversation of the page's address", () => {
     openRoom();
     visitPage(B, "four");
     openRoom();
-    expect(FakeElement.loads).toEqual(["/chat/", `/chat/rooms/${A}`, `/chat/rooms/${B}`, `/chat/rooms/${B}`]);
+    expect(FakeElement.loads).toEqual(
+      ["", `rooms/${A}`, `rooms/${B}`, `rooms/${B}`].map((path) => `/chat/${path}?theme=light`),
+    );
   });
 
   it("is loaded again after the person left the chat", async () => {
@@ -88,5 +94,23 @@ describe("the conversation of the page's address", () => {
     visitPage(A, "two");
     await mount();
     expect(FakeElement.loads).toHaveLength(2);
+  });
+});
+
+describe("the chat's colours", () => {
+  it("are the portal's, not the system's", async () => {
+    const { chatAddress } = await import("./frame");
+    expect(chatAddress()).toBe("/chat/?theme=light");
+    document.documentElement.dataset.theme = "dark";
+    expect(chatAddress()).toBe("/chat/?theme=dark");
+  });
+
+  it("are told to the open chat", async () => {
+    const { tellTheme } = await import("./theme");
+    const postMessage = vi.fn();
+    (window.location as { origin: string }).origin = "https://portal.example";
+    document.documentElement.dataset.theme = "dark";
+    tellTheme({ contentWindow: { postMessage } } as unknown as HTMLIFrameElement);
+    expect(postMessage).toHaveBeenCalledWith({ cws: "theme", theme: "dark" }, "https://portal.example");
   });
 });

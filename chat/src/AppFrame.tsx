@@ -23,6 +23,7 @@ import { useFullScreenViewer } from "./fullScreen";
 import { t } from "./locales";
 import { useRoomBridge } from "./roomBridge";
 import { SELECTOR_LABELS, useSelectorBridge } from "./selectorBridge";
+import { useThemeBridge } from "./themeBridge";
 
 /**
  * The chat on its portal page, drawn as Digital Workspace draws its apps (integrations/docspace-plugin AppFrame): a
@@ -99,6 +100,8 @@ const AppFrame = () => {
   useSelectorBridge(chatFrame, SELECTOR_LABELS());
   // "Open room" in the menu of a room's chat
   useRoomBridge(chatFrame);
+  // the person changes the portal's theme while the chat is open
+  useThemeBridge(chatFrame);
   // a picture opened in the chat is shown over the whole portal
   useFullScreenViewer(chatFrame);
 
