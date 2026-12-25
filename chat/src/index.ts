@@ -20,8 +20,6 @@ import {
   FilesType,
   type IArticleBadgeItem,
   type IArticleBadgePlugin,
-  type IArticleButtonItem,
-  type IArticleButtonPlugin,
   type IArticleNavigationItem,
   type IArticleNavigationPlugin,
   type IContextMenuItem,
@@ -45,13 +43,13 @@ import { loadBrand } from "./brand";
 import { BADGES_EVENT, ROOMS_EVENT, badgeText, getCount, getRoomCounts } from "./counts";
 import { keepsFrame } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
-import { Notifier } from "./Notifier";
 import { ROOM_CHAT_TAB, RoomChatTab } from "./RoomChatTab";
 import { RoomChatWidget } from "./RoomChatWidget";
 import { loadUnreadRooms } from "./roomsBadge";
 import { SendDialog, request } from "./SendDialog";
 import { isAbsent } from "./service";
 import { THEME_EVENT, menuIcon, watchTheme } from "./theme";
+import { watchCounts } from "./watchCounts";
 
 /** The page's address is /p/chat: unique among every plugin a portal has. */
 const KEY = "chat";
@@ -129,7 +127,6 @@ class Chat
   implements
     IPlugin,
     IArticleNavigationPlugin,
-    IArticleButtonPlugin,
     IArticleBadgePlugin,
     IEventListenerPlugin,
     IContextMenuPlugin,
@@ -139,8 +136,6 @@ class Chat
   status: PluginStatus = PluginStatus.active;
 
   articleNavigationItems: Map<string, IArticleNavigationItem> = new Map();
-
-  articleButtonItems: Map<string, IArticleButtonItem> = new Map();
 
   articleBadgeItems: Map<string, IArticleBadgeItem> = new Map();
 
@@ -159,8 +154,8 @@ class Chat
     eventType: BADGES_EVENT as Events,
     eventHandler: (): IMessage => {
       // the portal mounts the page again when its entry redraws: where the frame can be kept (frame.ts) that costs
-      // nothing; elsewhere the chat would reload, so the entry waits until the person leaves (the bell then sends
-      // the event again)
+      // nothing; elsewhere the chat would reload, so the entry waits until the person leaves (watchCounts.ts then
+      // sends the event again)
       if (!keepsFrame() && window.location.pathname.startsWith(`/p/${KEY}`)) return { actions: [] };
       const next = pageItem();
       const cur = this.articleNavigationItems.get(KEY) as TBadgedItem | undefined;
@@ -202,12 +197,12 @@ class Chat
     this.status = (await isAbsent()) ? PluginStatus.hide : PluginStatus.active;
     if (this.status === PluginStatus.hide) return;
     this.addArticleNavigationItem(pageItem());
-    this.addArticleButtonItem({ key: "chat-notifier", component: Notifier });
     this.addArticleBadgeItem(roomsBadge());
     this.addEventListenerItem(this.badgeListener());
     this.addEventListenerItem(this.roomsListener());
     this.addEventListenerItem(this.themeListener());
     watchTheme();
+    watchCounts();
     void loadBrand();
     this.addContextMenuItem(sendItem());
     this.addInfoPanelItem(roomChatTab());
@@ -248,16 +243,6 @@ class Chat
 
   updateArticleNavigationItem = (item: IArticleNavigationItem): void => {
     this.articleNavigationItems.set(item.key, item);
-  };
-
-  addArticleButtonItem = (item: IArticleButtonItem): void => {
-    this.articleButtonItems.set(item.key, item);
-  };
-
-  getArticleButtonItems = (): Map<string, IArticleButtonItem> => this.articleButtonItems;
-
-  updateArticleButtonItem = (item: IArticleButtonItem): void => {
-    this.articleButtonItems.set(item.key, item);
   };
 
   addArticleBadgeItem = (item: IArticleBadgeItem): void => {

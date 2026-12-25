@@ -18,7 +18,7 @@ import { PluginStatus } from "@onlyoffice/docspace-plugin-sdk";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("./AppFrame", () => ({ default: () => null }));
-vi.mock("./Notifier", () => ({ Notifier: () => null }));
+vi.mock("./watchCounts", () => ({ watchCounts: () => undefined }));
 vi.mock("./RoomChatTab", () => ({ ROOM_CHAT_TAB: "tab", RoomChatTab: () => null }));
 vi.mock("./RoomChatWidget", () => ({ RoomChatWidget: () => null }));
 vi.mock("./SendDialog", () => ({ SendDialog: () => null, request: {} }));

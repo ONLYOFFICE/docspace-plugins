@@ -41,7 +41,7 @@ const onLoaded = new Set<() => void>();
 /** The frame of the chat page, while there is one: the selector and the count answer only it. */
 export const chatFrame = (): HTMLIFrameElement | null => frame;
 
-/** The conversation named in the page's address: `/p/chat?room=<id>`, what a sent file's toast and the bell link to. */
+/** The conversation named in the page's address: `/p/chat?room=<id>`, what a sent file's toast links to. */
 const askedRoom = (): string | null => {
   const room = new URLSearchParams(window.location.search).get("room");
   return room && /^[0-9a-f-]{36}$/i.test(room) ? room : null;

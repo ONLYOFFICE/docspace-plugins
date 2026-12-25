@@ -1,5 +1,15 @@
 # Change Log
 
+## 1.4.5
+
+### Changed
+
+- No bell under the sidebar: it repeated the number on Chat.
+
+### Fixed
+
+- A file cannot be saved to the list of rooms: "Save here" waits until a room or a folder is opened.
+
 ## 1.4.4
 
 ### Fixed

@@ -31,21 +31,11 @@ import { t } from "./locales";
 
 type TAsk = { cws?: string; id?: string; mode?: string; name?: string };
 
-/** The rooms list: no file is saved there, as with the portal's own "Copy to". */
-const roomsFolder = async (): Promise<string | number | undefined> => {
-  try {
-    const r = await fetch("/api/2.0/files/rooms?count=1", { credentials: "same-origin", headers: { Accept: "application/json" } });
-    return r.ok ? ((await r.json()) as { response?: { current?: { id?: number } } }).response?.current?.id : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
 /** Answers the chat in `frame()` with the portal's selector while the calling component is mounted. */
 export const useSelectorBridge = (frame: () => HTMLIFrameElement | null, labels: { fileHeader: string; file: string; folderHeader: string; folder: string }): void => {
   const { showSelector, closeSelector } = usePluginActions();
   useEffect(() => {
-    const on = async (e: MessageEvent) => {
+    const on = (e: MessageEvent) => {
       const d = e.data as TAsk | null;
       const target = frame()?.contentWindow;
       if (e.origin !== window.location.origin || !target || e.source !== target || d?.cws !== "selector" || !d.id) return;
@@ -58,7 +48,6 @@ export const useSelectorBridge = (frame: () => HTMLIFrameElement | null, labels:
       };
       const headerProps = { label: branded(d.mode === "folder" ? labels.folderHeader : labels.fileHeader), isCloseable: true };
       if (d.mode === "folder") {
-        const rooms = await roomsFolder();
         showSelector({
           type: SelectorType.Files,
           props: {
@@ -71,10 +60,10 @@ export const useSelectorBridge = (frame: () => HTMLIFrameElement | null, labels:
             submitButtonLabel: labels.folder,
             descriptionText: d.name ?? "",
             // as the portal's own "Copy to": not at the root, not on the rooms list, only where files may be added
-            getIsDisabled: ({ isFirstLoad, isRoot, selectedItemId, selectedItemSecurity }) =>
+            getIsDisabled: ({ isFirstLoad, isRoot, selectedItemType, selectedItemSecurity }) =>
               isFirstLoad ||
               isRoot ||
-              (rooms !== undefined && String(selectedItemId) === String(rooms)) ||
+              selectedItemType === "rooms" ||
               // the portal hands the folder's rights object here, though the SDK types it as the enum of their names
               !(selectedItemSecurity as unknown as Record<string, boolean> | undefined)?.Create,
             onSubmit: ({ selectedItemId, folderTitle, breadCrumbs }) =>
@@ -107,9 +96,8 @@ export const useSelectorBridge = (frame: () => HTMLIFrameElement | null, labels:
         },
       });
     };
-    const listener = (e: MessageEvent) => void on(e);
-    window.addEventListener("message", listener);
-    return () => window.removeEventListener("message", listener);
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
   }, [frame, labels.fileHeader, labels.file, labels.folderHeader, labels.folder, showSelector, closeSelector]);
 };
 

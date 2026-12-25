@@ -1,7 +1,6 @@
 {
   "ar-SA": {
     "app.chat": "الدردشة",
-    "bell.none": "لا يوجد غير مقروء",
     "button.cancel": "إلغاء",
     "button.chat": "إرسال",
     "chat.noAnswer": "الدردشة لا تستجيب. حاول مرة أخرى لاحقًا.",
@@ -33,7 +32,6 @@
   },
   "az": {
     "app.chat": "Çat",
-    "bell.none": "Oxunmamış yoxdur",
     "button.cancel": "Ləğv et",
     "button.chat": "Göndər",
     "chat.noAnswer": "Çat cavab vermir. Daha sonra yenidən cəhd edin.",
@@ -65,7 +63,6 @@
   },
   "bg": {
     "app.chat": "Чат",
-    "bell.none": "Няма непрочетени",
     "button.cancel": "Отказ",
     "button.chat": "Изпрати",
     "chat.noAnswer": "Чатът не отговаря. Опитайте отново по-късно.",
@@ -97,7 +94,6 @@
   },
   "cs": {
     "app.chat": "Chat",
-    "bell.none": "Nic nepřečteného",
     "button.cancel": "Zrušit",
     "button.chat": "Odeslat",
     "chat.noAnswer": "Chat neodpovídá. Zkuste to později.",
@@ -129,7 +125,6 @@
   },
   "de": {
     "app.chat": "Chat",
-    "bell.none": "Nichts Ungelesenes",
     "button.cancel": "Abbrechen",
     "button.chat": "Senden",
     "chat.noAnswer": "Der Chat antwortet nicht. Versuchen Sie es später erneut.",
@@ -161,7 +156,6 @@
   },
   "el-GR": {
     "app.chat": "Συνομιλία",
-    "bell.none": "Τίποτα μη αναγνωσμένο",
     "button.cancel": "Ακύρωση",
     "button.chat": "Αποστολή",
     "chat.noAnswer": "Η συνομιλία δεν αποκρίνεται. Δοκιμάστε ξανά αργότερα.",
@@ -193,7 +187,6 @@
   },
   "en": {
     "app.chat": "Chat",
-    "bell.none": "Nothing unread",
     "button.cancel": "Cancel",
     "button.chat": "Send",
     "chat.noAnswer": "The chat does not answer. Try again later.",
@@ -225,7 +218,6 @@
   },
   "es": {
     "app.chat": "Chat",
-    "bell.none": "Nada sin leer",
     "button.cancel": "Cancelar",
     "button.chat": "Enviar",
     "chat.noAnswer": "El chat no responde. Inténtelo de nuevo más tarde.",
@@ -257,7 +249,6 @@
   },
   "fi": {
     "app.chat": "Chat",
-    "bell.none": "Ei lukemattomia",
     "button.cancel": "Peruuta",
     "button.chat": "Lähetä",
     "chat.noAnswer": "Chat ei vastaa. Yritä myöhemmin uudelleen.",
@@ -289,7 +280,6 @@
   },
   "fr": {
     "app.chat": "Chat",
-    "bell.none": "Rien de non lu",
     "button.cancel": "Annuler",
     "button.chat": "Envoyer",
     "chat.noAnswer": "Le chat ne répond pas. Réessayez plus tard.",
@@ -321,7 +311,6 @@
   },
   "hy-AM": {
     "app.chat": "Զրույց",
-    "bell.none": "Ընթերցված չէ ոչինչ",
     "button.cancel": "Չեղարկել",
     "button.chat": "Ուղարկել",
     "chat.noAnswer": "Զրույցը չի պատասխանում։ Փորձեք ավելի ուշ։",
@@ -353,7 +342,6 @@
   },
   "it": {
     "app.chat": "Chat",
-    "bell.none": "Nulla da leggere",
     "button.cancel": "Annulla",
     "button.chat": "Invia",
     "chat.noAnswer": "La chat non risponde. Riprova più tardi.",
@@ -385,7 +373,6 @@
   },
   "ja-JP": {
     "app.chat": "チャット",
-    "bell.none": "未読はありません",
     "button.cancel": "キャンセル",
     "button.chat": "送信",
     "chat.noAnswer": "チャットが応答しません。後でもう一度お試しください。",
@@ -417,7 +404,6 @@
   },
   "ko-KR": {
     "app.chat": "채팅",
-    "bell.none": "읽지 않은 항목 없음",
     "button.cancel": "취소",
     "button.chat": "보내기",
     "chat.noAnswer": "채팅이 응답하지 않습니다. 나중에 다시 시도하세요.",
@@ -449,7 +435,6 @@
   },
   "lo-LA": {
     "app.chat": "ແຊັດ",
-    "bell.none": "ບໍ່ມີຫຍັງທີ່ຍັງບໍ່ໄດ້ອ່ານ",
     "button.cancel": "ຍົກເລີກ",
     "button.chat": "ສົ່ງ",
     "chat.noAnswer": "ແຊັດບໍ່ຕອບສະໜອງ. ລອງໃໝ່ພາຍຫຼັງ.",
@@ -481,7 +466,6 @@
   },
   "lv": {
     "app.chat": "Tērzētava",
-    "bell.none": "Nav nelasītu",
     "button.cancel": "Atcelt",
     "button.chat": "Nosūtīt",
     "chat.noAnswer": "Tērzēšana neatbild. Mēģiniet vēlāk.",
@@ -513,7 +497,6 @@
   },
   "nl": {
     "app.chat": "Chat",
-    "bell.none": "Niets ongelezen",
     "button.cancel": "Annuleren",
     "button.chat": "Verzenden",
     "chat.noAnswer": "De chat reageert niet. Probeer het later opnieuw.",
@@ -545,7 +528,6 @@
   },
   "pl": {
     "app.chat": "Czat",
-    "bell.none": "Brak nieprzeczytanych",
     "button.cancel": "Anuluj",
     "button.chat": "Wyślij",
     "chat.noAnswer": "Czat nie odpowiada. Spróbuj ponownie później.",
@@ -577,7 +559,6 @@
   },
   "pt": {
     "app.chat": "Chat",
-    "bell.none": "Nada por ler",
     "button.cancel": "Cancelar",
     "button.chat": "Enviar",
     "chat.noAnswer": "O chat não responde. Tente novamente mais tarde.",
@@ -609,7 +590,6 @@
   },
   "pt-BR": {
     "app.chat": "Chat",
-    "bell.none": "Nada não lido",
     "button.cancel": "Cancelar",
     "button.chat": "Enviar",
     "chat.noAnswer": "O chat não responde. Tente novamente mais tarde.",
@@ -641,7 +621,6 @@
   },
   "ro": {
     "app.chat": "Chat",
-    "bell.none": "Nimic necitit",
     "button.cancel": "Anulează",
     "button.chat": "Trimite",
     "chat.noAnswer": "Chatul nu răspunde. Încercați din nou mai târziu.",
@@ -673,7 +652,6 @@
   },
   "ru": {
     "app.chat": "Чат",
-    "bell.none": "Непрочитанного нет",
     "button.cancel": "Отмена",
     "button.chat": "Отправить",
     "chat.noAnswer": "Чат не отвечает. Повторите попытку позже.",
@@ -705,7 +683,6 @@
   },
   "si": {
     "app.chat": "කතාබහ",
-    "bell.none": "නොකියවූ කිසිවක් නැත",
     "button.cancel": "අවලංගු කරන්න",
     "button.chat": "යවන්න",
     "chat.noAnswer": "කතාබහ ප්‍රතිචාර නොදක්වයි. පසුව නැවත උත්සාහ කරන්න.",
@@ -737,7 +714,6 @@
   },
   "sk": {
     "app.chat": "Chat",
-    "bell.none": "Nič neprečítané",
     "button.cancel": "Zrušiť",
     "button.chat": "Odoslať",
     "chat.noAnswer": "Chat neodpovedá. Skúste to neskôr.",
@@ -769,7 +745,6 @@
   },
   "sl": {
     "app.chat": "Klepet",
-    "bell.none": "Ni neprebranega",
     "button.cancel": "Prekliči",
     "button.chat": "Pošlji",
     "chat.noAnswer": "Klepet se ne odziva. Poskusite pozneje.",
@@ -801,7 +776,6 @@
   },
   "sq-AL": {
     "app.chat": "Biseda",
-    "bell.none": "Asgjë e palexuar",
     "button.cancel": "Anulo",
     "button.chat": "Dërgo",
     "chat.noAnswer": "Biseda nuk përgjigjet. Provoni përsëri më vonë.",
@@ -833,7 +807,6 @@
   },
   "sr-Cyrl-RS": {
     "app.chat": "Ћаскање",
-    "bell.none": "Нема непрочитаног",
     "button.cancel": "Откажи",
     "button.chat": "Пошаљи",
     "chat.noAnswer": "Ћаскање не одговара. Покушајте поново касније.",
@@ -865,7 +838,6 @@
   },
   "sr-Latn-RS": {
     "app.chat": "Ćaskanje",
-    "bell.none": "Nema nepročitanog",
     "button.cancel": "Otkaži",
     "button.chat": "Pošalji",
     "chat.noAnswer": "Ćaskanje ne odgovara. Pokušajte ponovo kasnije.",
@@ -897,7 +869,6 @@
   },
   "tr": {
     "app.chat": "Sohbet",
-    "bell.none": "Okunmamış yok",
     "button.cancel": "İptal",
     "button.chat": "Gönder",
     "chat.noAnswer": "Sohbet yanıt vermiyor. Daha sonra tekrar deneyin.",
@@ -929,7 +900,6 @@
   },
   "uk-UA": {
     "app.chat": "Чат",
-    "bell.none": "Нічого непрочитаного",
     "button.cancel": "Скасувати",
     "button.chat": "Надіслати",
     "chat.noAnswer": "Чат не відповідає. Спробуйте пізніше.",
@@ -961,7 +931,6 @@
   },
   "vi": {
     "app.chat": "Trò chuyện",
-    "bell.none": "Không có gì chưa đọc",
     "button.cancel": "Hủy",
     "button.chat": "Gửi",
     "chat.noAnswer": "Trò chuyện không phản hồi. Hãy thử lại sau.",
@@ -993,7 +962,6 @@
   },
   "zh-CN": {
     "app.chat": "聊天",
-    "bell.none": "没有未读内容",
     "button.cancel": "取消",
     "button.chat": "发送",
     "chat.noAnswer": "聊天没有响应。请稍后重试。",

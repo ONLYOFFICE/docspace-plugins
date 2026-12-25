@@ -15,8 +15,7 @@
  */
 
 /**
- * The chat's unread count, shared by the bell (Notifier.tsx, which reads it) and the sidebar entry (index.ts, which
- * draws it), as Digital Workspace's counts are: a change is announced by the window event "cws-badges", which the
+ * The chat's unread count, shared by its reader (watchCounts.ts) and the sidebar entry (index.ts, which draws it), as Digital Workspace's counts are: a change is announced by the window event "cws-badges", which the
  * portal hands to the plugin's event listener because a plugin may redraw only its own entries.
  */
 
