@@ -60,7 +60,6 @@
     "format": "npx prettier --write ."
   },
   "dependencies": {
-    "@onlyoffice/apps-ui-kit": "^4.0.1",
     "@onlyoffice/docspace-plugin-sdk": "file:onlyoffice-docspace-plugin-sdk-3.1.0-20261111.tgz",
     "copy-to-clipboard": "3.3.3",
     "qrcode.react": "^4.2.0",
@@ -68,6 +67,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@onlyoffice/apps-ui-kit": "^4.0.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
