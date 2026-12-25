@@ -136,7 +136,8 @@ export async function fileMeeting(fileId: string | number): Promise<{ url: strin
 /** What the gate answers when nobody is left untold; `unavailable`: there is no chat to tell anybody through. */
 const TOLD = ["sent", "already started", "empty", "unavailable"];
 
-/** Invites the room's other people to its meeting by the chat's bot; false where some could not be told. */
+/** Invites the room's other people to its meeting by the chat's bot; false where some could not be told. People who never
+ *  opened the chat (`unknown`) are not a failure: the chat has nobody to write to. An older gate does not count them. */
 export async function inviteRoomContacts(roomId: string | number): Promise<boolean> {
   const response = await fetch("/gate/v1/meeting/invite", {
     method: "POST",
@@ -146,6 +147,12 @@ export async function inviteRoomContacts(roomId: string | number): Promise<boole
     keepalive: true,
   });
   if (!response.ok) return false;
-  const { invitations } = (await response.json().catch(() => ({}))) as { invitations?: string };
+  const { invitations, recipients, delivered, unknown } = (await response.json().catch(() => ({}))) as {
+    invitations?: string;
+    recipients?: number;
+    delivered?: number;
+    unknown?: number;
+  };
+  if (invitations === "incomplete" && unknown) return (delivered ?? 0) + unknown === recipients;
   return TOLD.includes(invitations ?? "");
 }

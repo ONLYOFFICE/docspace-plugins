@@ -71,7 +71,8 @@ describe("roomOfFolder", () => {
 });
 
 describe("inviteRoomContacts", () => {
-  const answer = (invitations: string) => vi.stubGlobal("fetch", async () => Response.json({ invitations }));
+  const answer = (invitations: string, numbers = {}) =>
+    vi.stubGlobal("fetch", async () => Response.json({ invitations, ...numbers }));
 
   it("is no failure without a chat to invite through", async () => {
     for (const result of ["sent", "already started", "empty", "unavailable"]) {
@@ -83,6 +84,15 @@ describe("inviteRoomContacts", () => {
   it("is one where some were not told", async () => {
     answer("incomplete");
     expect(await inviteRoomContacts(12)).toBe(false);
+    answer("incomplete", { recipients: 4, delivered: 2, unknown: 1 });
+    expect(await inviteRoomContacts(12)).toBe(false);
+  });
+
+  it("is no failure where the rest never opened the chat", async () => {
+    answer("incomplete", { recipients: 4, delivered: 3, unknown: 1 });
+    expect(await inviteRoomContacts(12)).toBe(true);
+    answer("incomplete", { recipients: 2, delivered: 0, unknown: 2 });
+    expect(await inviteRoomContacts(12)).toBe(true);
   });
 });
 

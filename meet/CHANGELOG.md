@@ -14,10 +14,11 @@
 ### Fixed
 
 - "Meeting" in the "+" menu of a room's folder opens the room's meeting.
-- No error about invitations where the portal has no chat.
+- No error about invitations where the portal has no chat, or where somebody in the room has never opened it.
 - A blocked new tab is reported instead of opening the meeting in place of the portal.
 - Clear messages instead of codes, also for files in a connected storage.
 - A hidden tab does not ask for the meeting's state.
+- The home page and the description in the portal's languages.
 
 ## 1.0.0
 

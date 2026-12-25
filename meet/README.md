@@ -34,6 +34,5 @@ The archive is `dist/plugin.zip`. A DocSpace image builds every folder of this r
 try it on one portal, upload the archive under Settings → Integration → Plugins and reload the page.
 
 `@onlyoffice/docspace-plugin-sdk` 3.1 and `@onlyoffice/apps-ui-kit` 4.1 are not on npm yet: they are installed
-from `onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz` and `onlyoffice-apps-ui-kit-4.1.0.tgz` next to
-`package.json`. The SDK's packer has Windows line endings, which `yarn` leaves as they are and
-the shell then cannot run; `postinstall` converts them.
+from `onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz` and `onlyoffice-apps-ui-kit-4.1.0.tgz` next to
+`package.json`.

@@ -21,7 +21,7 @@ import { STORAGE, inStorage, reasonText } from "./reason";
  * The transcripts of the person's videos, made by the meeting service's own models and asked for through the portal's
  * gate (OpenSpec change portal-transcripts in the meetings' repository). The gate saves a ready document beside its
  * video with the person's session, on a request of theirs: `deliver`, sent when the portal opens and every now and then
- * while one is under way. Without transcripts in the installation the gate answers 404 and the menu has no item.
+ * while one is under way. Without transcripts in the installation its answer is empty and the menu has no item.
  */
 export type TTranscript = {
   id: string;

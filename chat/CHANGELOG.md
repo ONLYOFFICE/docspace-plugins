@@ -14,6 +14,7 @@
 - A hidden tab does not ask for unread messages, and a chat that does not answer is asked less often.
 - Clear messages when the person may not write to a room or the chat does not answer.
 - The file selector names the portal by its own brand.
+- The home page and the description in the portal's languages.
 
 ## 1.0.0
 

@@ -5,12 +5,51 @@
   "description": "Video meetings of the portal: its sidebar page, kept on screen while the person moves around the portal, a room's meeting in its info panel, \"+\" → Meeting, \"Meeting with this document\" and transcripts of videos",
   "author": "ONLYOFFICE",
   "license": "Apache-2.0",
-  "homepage": "",
+  "homepage": "https://github.com/ONLYOFFICE/docspace-plugins/tree/master/meet",
+  "maintainers": [
+    "Ascensio System SIA <integration@onlyoffice.com> (https://www.onlyoffice.com)"
+  ],
+  "bugs": {
+    "email": "support@onlyoffice.com"
+  },
   "private": true,
   "runtime": "module",
   "logo": "logo.svg",
   "nameLocale": {},
-  "descriptionLocale": {},
+  "descriptionLocale": {
+    "ar-SA": "اجتماعات فيديو للفريق وروابط ضيوف للعملاء",
+    "az": "Komanda üçün video görüşlər, müştərilər üçün qonaq keçidləri",
+    "bg": "Видеосрещи за екипа, гост връзки за клиенти",
+    "cs": "Videoschůzky pro tým, odkazy pro hosty a zákazníky",
+    "de": "Videokonferenzen für das Team, Gastlinks für Kunden",
+    "el-GR": "Βιντεοσυσκέψεις για την ομάδα, σύνδεσμοι επισκεπτών για πελάτες",
+    "en-GB": "Video meetings for the team, guest links for customers",
+    "es": "Videorreuniones para el equipo, enlaces de invitado para clientes",
+    "fi": "Videotapaamiset tiimille, vierailinkit asiakkaille",
+    "fr": "Visioconférences pour l’équipe, liens invités pour les clients",
+    "hy-AM": "Տեսահանդիպումներ թիմի համար, հյուրի հղումներ հաճախորդների համար",
+    "it": "Videoriunioni per il team, link per gli ospiti e i clienti",
+    "ja-JP": "チーム向けビデオ会議、顧客向けゲストリンク",
+    "ko-KR": "팀을 위한 화상 미팅, 고객을 위한 게스트 링크",
+    "lo-LA": "ການປະຊຸມວິດີໂອສຳລັບທີມ, ລິ້ງແຂກສຳລັບລູກຄ້າ",
+    "lv": "Video tikšanās komandai, viesu saites klientiem",
+    "nl": "Videovergaderingen voor het team, gastlinks voor klanten",
+    "pl": "Wideospotkania dla zespołu, linki dla gości i klientów",
+    "pt": "Videorreuniões para a equipa, ligações de convidado para clientes",
+    "pt-BR": "Videoconferências para a equipe, links de convidado para clientes",
+    "ro": "Întâlniri video pentru echipă, linkuri pentru invitați și clienți",
+    "ru": "Видеовстречи для команды, гостевые ссылки для клиентов",
+    "si": "කණ්ඩායම සඳහා වීඩියෝ රැස්වීම්, පාරිභෝගිකයින් සඳහා ආගන්තුක සබැඳි",
+    "sk": "Videostretnutia pre tím, odkazy pre hostí a zákazníkov",
+    "sl": "Video srečanja za ekipo, gostujoče povezave za stranke",
+    "sq-AL": "Takime video për ekipin, lidhje për mysafirë për klientët",
+    "sr-Cyrl-RS": "Видео састанци за тим, гостујуће везе за клијенте",
+    "sr-Latn-RS": "Video sastanci za tim, gostujuće veze za klijente",
+    "tr": "Ekip için görüntülü toplantılar, müşteriler için konuk bağlantıları",
+    "uk-UA": "Відеозустрічі для команди, гостьові посилання для клієнтів",
+    "vi": "Họp video cho nhóm, liên kết khách mời cho khách hàng",
+    "zh-CN": "团队视频会议，为客户提供访客链接"
+  },
   "scopes": [
     "ArticleNavigation",
     "ContextMenu",
@@ -19,19 +58,18 @@
     "EventListener"
   ],
   "scripts": {
-    "build": "vite build && npx build-docspace-plugin && node scripts/enable-by-default.mjs",
+    "build": "vite build && build-docspace-plugin && node scripts/enable-by-default.mjs",
     "typecheck": "tsc --noEmit",
     "format": "npx prettier --write .",
-    "postinstall": "node -e \"const f='node_modules/@onlyoffice/docspace-plugin-sdk/npx/buildPlugin.js',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\\r\\n/g,'\\n'))\"",
     "test": "vitest run"
   },
   "dependencies": {
-    "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.1.0.tgz",
-    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261215.5.tgz",
+    "@onlyoffice/docspace-plugin-sdk": "file:./onlyoffice-docspace-plugin-sdk-3.1.0-20261225.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@onlyoffice/apps-ui-kit": "file:./onlyoffice-apps-ui-kit-4.1.0.tgz",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
