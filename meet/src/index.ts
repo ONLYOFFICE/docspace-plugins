@@ -41,8 +41,9 @@ import AppFrame from "./AppFrame";
 import { withPortalLook } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
 import { joinRoom } from "./joinRoom";
-import { fileMeeting } from "./meeting";
+import { fileMeeting, roomOfFolder } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
+import { BLOCKED, reasonText } from "./reason";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
 import { TranscriptWidget } from "./TranscriptWidget";
 import { progressMessage } from "./transcriptProgress";
@@ -110,17 +111,16 @@ const meetingItem = (): IContextMenuItem => ({
     let tab: Window | null = null;
     try {
       tab = window.open("about:blank", "_blank");
+      if (!tab) throw new Error(BLOCKED);
       const { url } = await fileMeeting(id);
-      if (tab) {
-        tab.opener = null;
-        tab.location.replace(withPortalLook(url));
-      } else window.location.assign(withPortalLook(url));
+      tab.opener = null;
+      tab.location.replace(withPortalLook(url));
       return { actions: [] };
     } catch (e) {
       tab?.close();
       return {
         actions: [Actions.showToast],
-        toastProps: [{ type: ToastType.error, title: `${t("meeting.failed")}${String((e as Error)?.message || e)}` }],
+        toastProps: [{ type: ToastType.error, title: `${t("meeting.failed")}${reasonText(e)}` }],
       };
     }
   },
@@ -164,18 +164,20 @@ const progressItems = (): IContextMenuItem[] =>
     onItemClick: (): IMessage => toast(ToastType.info, t("transcript.where")),
   }));
 
-/** "+" → Meeting: the meeting of the room the person is in. */
+/** "+" → Meeting: the meeting of the room the person is in, also from a folder of it; outside the rooms, the folder's own. */
 const createItem = (): IMainButtonItem => ({
   key: "meet-create",
   label: t("create.meeting"),
   icon: menuIcon(),
   usersType: MEMBERS,
-  onItemClick: (folderId: string | number): IMessage => {
-    request.folderId = folderId;
+  onItemClick: async (folderId: string | number): Promise<IMessage> => {
+    const room = await roomOfFolder(folderId).catch(() => undefined);
+    request.folderId = room?.id ?? folderId;
+    request.room = room?.title;
     return {
       actions: [Actions.showModal],
       modalDialogProps: {
-        dialogHeader: t("dialog.meeting"),
+        dialogHeader: t(room ? "meeting.room" : "dialog.meeting"),
         dialogBodyComponent: MeetingDialog,
         autoMaxWidth: true,
         autoMaxHeight: true,

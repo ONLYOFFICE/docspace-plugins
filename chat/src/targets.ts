@@ -15,6 +15,7 @@
  */
 
 import type { TPerson, TRoom } from "./chatApi";
+import { t } from "./locales";
 
 /**
  * What the portal shows of the chat, worked out from the person's rooms: the same rules as the chat's own actions page
@@ -26,7 +27,7 @@ export type TTarget = { id: string; label: string; kind: "direct" | "group" };
 
 export const personName = (people: Map<string, TPerson>, userId: string): string => {
   const person = people.get(userId);
-  return person?.display_name || person?.username || "Former member";
+  return person?.display_name || person?.username || t("person.former");
 };
 
 const title = (room: TRoom, people: Map<string, TPerson>): string =>

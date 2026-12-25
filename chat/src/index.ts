@@ -41,6 +41,7 @@ import {
 } from "@onlyoffice/docspace-plugin-sdk";
 
 import AppFrame from "./AppFrame";
+import { loadBrand } from "./brand";
 import { BADGES_EVENT, ROOMS_EVENT, badgeText, getCount, getRoomCounts } from "./counts";
 import { keepsFrame } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
@@ -96,7 +97,8 @@ const sendItem = (): IContextMenuItem => ({
   key: "chat-send",
   label: t("menu.chat"),
   icon: menuIcon(),
-  fileType: [FilesType.file],
+  // the portal tells images and media (audio too, as `video`) from other files
+  fileType: [FilesType.file, FilesType.image, FilesType.video],
   // a guest of the portal may not share its files (in the SDK's older UsersType `user` is the guest)
   usersTypes: [UserRole.owner, UserRole.fullAdmin, UserRole.roomAdmin, UserRole.user],
   onItemClick: (id: string | number): IMessage => {
@@ -202,6 +204,7 @@ class Chat
     this.addEventListenerItem(this.roomsListener());
     this.addEventListenerItem(this.themeListener());
     watchTheme();
+    void loadBrand();
     this.addContextMenuItem(sendItem());
     this.addInfoPanelItem(roomChatTab());
     this.addInfoPanelWidgetItem({

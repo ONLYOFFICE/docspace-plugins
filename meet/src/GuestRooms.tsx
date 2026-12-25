@@ -25,6 +25,7 @@ import { type TRoom, myRooms } from "./guest";
 import { joinRoom } from "./joinRoom";
 import { currentLanguage, t } from "./locales";
 import { type TRoomMeetingStatus, roomMeeting } from "./meeting";
+import { reasonText } from "./reason";
 import { useSectionEdge } from "./sectionEdge";
 
 const REFRESH_MS = 30_000;
@@ -118,7 +119,7 @@ export const GuestRooms = () => {
     let gone = false;
     myRooms().then(
       (list) => !gone && setRooms(list),
-      (e) => !gone && setFailure(String((e as Error)?.message || e)),
+      (e) => !gone && setFailure(reasonText(e)),
     );
     return () => {
       gone = true;

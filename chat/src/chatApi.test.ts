@@ -16,7 +16,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { peopleByIds } from "./chatApi";
+import { FORBIDDEN, peopleByIds, sendMessage } from "./chatApi";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -37,5 +37,16 @@ describe("peopleByIds", () => {
     expect((await peopleByIds([...ids, "p0"])).size).toBe(150);
     expect(asked).toHaveLength(2);
     expect(asked.every((url) => url.startsWith("/chat/v1/people?ids="))).toBe(true);
+  });
+});
+
+describe("sendMessage", () => {
+  it("tells a room the person may not write to from a chat they are not signed in to", async () => {
+    vi.stubGlobal("fetch", async (url: string) =>
+      url.endsWith("/session")
+        ? Response.json({ token: "t", expires_at: Date.now() / 1000 + 3600 })
+        : new Response("", { status: 403 }),
+    );
+    await expect(sendMessage("r", "hi")).rejects.toThrow(FORBIDDEN);
   });
 });

@@ -1,5 +1,19 @@
 # Change Log
 
+## 1.4.3
+
+### Added
+
+- A room's chat in its info panel, and a card with who is there and what is unread.
+- "Send to chat" in the menu of a file, an image, a video or a sound.
+- A bell with the unread count, and unread messages on Rooms and on each room in the list.
+
+### Fixed
+
+- A hidden tab does not ask for unread messages, and a chat that does not answer is asked less often.
+- Clear messages when the person may not write to a room or the chat does not answer.
+- The file selector names the portal by its own brand.
+
 ## 1.0.0
 
 ### Added

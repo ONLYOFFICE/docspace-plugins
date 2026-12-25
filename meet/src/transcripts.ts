@@ -15,6 +15,7 @@
  */
 
 import { t, tf } from "./locales";
+import { STORAGE, inStorage, reasonText } from "./reason";
 
 /**
  * The transcripts of the person's videos, made by the meeting service's own models and asked for through the portal's
@@ -122,6 +123,7 @@ export const takeNews = (): TTranscript[] => {
 
 /** Asks for a video's transcript; the video's own, which may have been under way already. */
 export const askTranscript = async (file: string | number): Promise<TTranscript | undefined> => {
+  if (inStorage(file)) throw new Error(STORAGE);
   take(await send("", { file: Number(file) }));
   follow();
   return underWay().find((item) => String(item.file) === String(file));
@@ -147,5 +149,5 @@ export const refusalText = (error: unknown): string => {
   if (code === "no_rights") return t("transcript.rights");
   // someone else asked for the same video
   if (code === "under_way") return t("transcript.queued");
-  return `${t("transcript.failedToStart")}${code}`;
+  return `${t("transcript.failedToStart")}${reasonText(error)}`;
 };

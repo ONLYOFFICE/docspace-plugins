@@ -23,6 +23,8 @@ import { withPortalLook } from "./frame";
 import { currentLanguage, t } from "./locales";
 import { MeetingSettingsDialog, settingsRequest } from "./MeetingSettingsDialog";
 import { inviteRoomContacts, roomMeeting } from "./meeting";
+import { poll } from "./poll";
+import { BLOCKED, reasonText } from "./reason";
 import styles from "./RoomMeetingWidget.module.css";
 
 const REFRESH_MS = 15_000;
@@ -52,21 +54,19 @@ function MeetingCard({ id }: { id: string | number }) {
   const sending = useRef(false);
   useEffect(() => {
     const controller = new AbortController();
-    let timer = 0;
     const refresh = async () => {
       try {
         const result = await roomMeeting(id, controller.signal);
         if (!controller.signal.aborted) setMeeting(result);
-      } catch {
+      } catch (e) {
         if (!controller.signal.aborted) setMeeting((previous) => previous && { ...previous, status: null });
-      } finally {
-        if (!controller.signal.aborted) timer = window.setTimeout(refresh, REFRESH_MS);
+        throw e;
       }
     };
-    void refresh();
+    const stop = poll(refresh, REFRESH_MS);
     return () => {
       controller.abort();
-      window.clearTimeout(timer);
+      stop();
     };
   }, [id]);
 
@@ -97,7 +97,7 @@ function MeetingCard({ id }: { id: string | number }) {
     // opened within the click, so no pop-up blocker stops it
     const tab = window.open("about:blank", "_blank");
     if (!tab) {
-      showToast({ type: ToastType.error, title: t("module.blocked") });
+      showToast({ type: ToastType.error, title: `${t("meeting.failed")}${reasonText(new Error(BLOCKED))}` });
       return;
     }
     tab.opener = null;

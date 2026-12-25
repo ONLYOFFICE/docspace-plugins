@@ -18,6 +18,7 @@ import { FilterType, type IMessage, SelectorType } from "@onlyoffice/docspace-pl
 import { usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect } from "react";
 
+import { branded } from "./brand";
 import { t } from "./locales";
 
 /**
@@ -55,7 +56,7 @@ export const useSelectorBridge = (frame: () => HTMLIFrameElement | null, labels:
         answer(choice);
         return { actions: [] };
       };
-      const headerProps = { label: d.mode === "folder" ? labels.folderHeader : labels.fileHeader, isCloseable: true };
+      const headerProps = { label: branded(d.mode === "folder" ? labels.folderHeader : labels.fileHeader), isCloseable: true };
       if (d.mode === "folder") {
         const rooms = await roomsFolder();
         showSelector({

@@ -17,6 +17,7 @@
 import { withPortalLook } from "./frame";
 import { t } from "./locales";
 import { inviteRoomContacts, roomMeeting } from "./meeting";
+import { BLOCKED, STORAGE, inStorage, reasonText } from "./reason";
 
 /**
  * Opens a room's meeting in a new tab and, where nobody is in it, invites the room's people as the room's card does.
@@ -26,16 +27,16 @@ import { inviteRoomContacts, roomMeeting } from "./meeting";
 export async function joinRoom(id: string | number): Promise<string | undefined> {
   const tab = window.open("about:blank", "_blank");
   try {
+    if (!tab) throw new Error(BLOCKED);
+    if (inStorage(id)) throw new Error(STORAGE);
     const meeting = await roomMeeting(id);
-    if (!meeting) throw new Error("no access");
-    if (tab) {
-      tab.opener = null;
-      tab.location.replace(withPortalLook(meeting.url));
-    } else window.location.assign(withPortalLook(meeting.url));
+    if (!meeting) throw new Error("access_denied");
+    tab.opener = null;
+    tab.location.replace(withPortalLook(meeting.url));
     const told = Boolean(meeting.status?.count) || (await inviteRoomContacts(id).catch(() => false));
     return told ? undefined : t("meeting.inviteIncomplete");
   } catch (e) {
     tab?.close();
-    return `${t("meeting.failed")}${String((e as Error)?.message || e)}`;
+    return `${t("meeting.failed")}${reasonText(e)}`;
   }
 }

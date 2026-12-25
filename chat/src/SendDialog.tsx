@@ -19,7 +19,8 @@ import { ToastType } from "@onlyoffice/docspace-plugin-sdk";
 import { usePluginAPI, usePluginActions } from "@onlyoffice/docspace-plugin-sdk/react";
 import { useEffect, useState } from "react";
 
-import { NOT_SIGNED_IN, peopleByIds, rooms, sendMessage } from "./chatApi";
+import { peopleByIds, rooms, sendMessage } from "./chatApi";
+import { explain } from "./explain";
 import { t, tf } from "./locales";
 import { type TTarget, chatText, peerIds, targetsOf } from "./targets";
 
@@ -81,12 +82,6 @@ export function SendDialog() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const explain = (e: unknown) => {
-    const msg = e instanceof Error ? e.message : String(e);
-    if (msg === NOT_SIGNED_IN) return tf("notSignedIn", { app: t("app.chat") });
-    return tf("failed", { error: msg });
-  };
-
   useEffect(() => {
     let alive = true;
     api
@@ -130,7 +125,7 @@ export function SendDialog() {
   };
 
   const options = (targets ?? []).map((x) => ({ key: x.id, label: x.label }));
-  const selected = target ? { key: target.id, label: target.label } : { key: "", label: t("loading") };
+  const selected = target ? { key: target.id, label: target.label } : { key: "", label: error ? "" : t("loading") };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", width: 440, maxWidth: "100%", boxSizing: "border-box" }}>

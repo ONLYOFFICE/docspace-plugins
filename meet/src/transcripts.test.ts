@@ -96,6 +96,6 @@ describe("the texts", () => {
     expect(transcriptText(item("failed", { error: "no_speech" }))).toBe("Transcript: not made, no speech found");
     expect(transcriptText(item("failed", { error: "interrupted" }))).toBe("Transcript: failed, the video is kept");
     expect(refusalText(new Error("queue_full"))).toContain("Too many videos");
-    expect(refusalText(new Error("no_access"))).toBe("The transcript could not be started: no_access");
+    expect(refusalText(new Error("no_access"))).toBe("The transcript could not be started: you have no access");
   });
 });

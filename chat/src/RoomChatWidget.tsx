@@ -19,7 +19,9 @@ import { useCurrentFile, usePluginActions } from "@onlyoffice/docspace-plugin-sd
 import { useEffect, useState } from "react";
 
 import { me, peopleByIds, roomOnline, rooms } from "./chatApi";
+import { explain } from "./explain";
 import { currentLanguage, t, tf } from "./locales";
+import { poll } from "./poll";
 import { ROOM_CHAT_TAB } from "./RoomChatTab";
 import styles from "./RoomChatWidget.module.css";
 import { type TRoomChatState, onlineShown, personName, roomChatKey } from "./targets";
@@ -57,25 +59,27 @@ export function RoomChatWidget() {
 }
 
 function ChatCard({ id }: { id: string | number }) {
-  const [state, setState] = useState<TRoomChatState | null>(null);
+  // undefined until the chat has answered once
+  const [state, setState] = useState<TRoomChatState | null>();
+  const [failure, setFailure] = useState("");
   const { openInfoPanel } = usePluginActions();
   useEffect(() => {
     let stopped = false;
-    let timer = 0;
     const refresh = async () => {
       try {
         const result = await readState(id);
-        if (!stopped) setState(result);
-      } catch {
-        // the card stays as it was; the next round tries again
-      } finally {
-        if (!stopped) timer = window.setTimeout(refresh, REFRESH_MS);
+        if (stopped) return;
+        setState(result);
+        setFailure("");
+      } catch (e) {
+        if (!stopped) setFailure(explain(e));
+        throw e;
       }
     };
-    void refresh();
+    const stop = poll(refresh, REFRESH_MS);
     return () => {
       stopped = true;
-      window.clearTimeout(timer);
+      stop();
     };
   }, [id]);
 
@@ -85,6 +89,13 @@ function ChatCard({ id }: { id: string | number }) {
   const who = names.length
     ? new Intl.ListFormat(language).format(names) + (extra > 0 ? ` +${new Intl.NumberFormat(language).format(extra)}` : "")
     : "";
+  const line = failure
+    ? failure
+    : state === undefined
+      ? t("loading")
+      : who
+        ? tf("roomChat.online", { names: who })
+        : t("roomChat.nobody");
 
   // the card shows before the room's chat exists: its tab makes it (the chat creates a room's chat on first open)
   return (
@@ -100,7 +111,7 @@ function ChatCard({ id }: { id: string | number }) {
         ) : null}
       </div>
       <div className={styles.people}>
-        <span>{who ? tf("roomChat.online", { names: who }) : t("roomChat.nobody")}</span>
+        <span>{line}</span>
       </div>
       <Button
         primary={unread > 0}

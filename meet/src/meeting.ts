@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import { STORAGE, inStorage } from "./reason";
+
 /**
  * The meetings of the portal's rooms and files, from the portal's gate (a route the portal's router sends to the
  * meeting service): the same address every time for the same room or file, under this portal's meetings. The gate
@@ -69,6 +71,7 @@ const ask = async (query: Record<string, string>, signal?: AbortSignal): Promise
 
 /** A room's meeting and who is in it now; null where the person may not see the room (no card then). */
 export async function roomMeeting(roomId: string | number, signal?: AbortSignal) {
+  if (inStorage(roomId)) return null;
   const { status, body } = await ask({ folder: String(roomId), status: "1" }, signal);
   if (status === 401 || status === 403 || status === 404) return null;
   if (status !== 200) throw new Error(body.error || `HTTP ${status}`);
@@ -100,8 +103,21 @@ export async function saveRoomMeetingSettings(
   return body.settings;
 }
 
-/** A folder's meeting (the "+" menu): its room's. */
+/** The room a folder is or lies in, by the portal's own path to it; undefined outside the rooms, and where the person
+ *  sees the folder but not its room. */
+export async function roomOfFolder(folderId: string | number): Promise<{ id: string | number; title: string } | undefined> {
+  const response = await fetch(`/api/2.0/files/folder/${encodeURIComponent(folderId)}/path`, { credentials: "same-origin" });
+  if (!response.ok) return undefined;
+  const { response: path } = (await response.json().catch(() => ({}))) as {
+    response?: { id: string | number; title: string; roomType?: number | null }[];
+  };
+  const room = path?.find(({ roomType }) => roomType != null);
+  return room && { id: room.id, title: room.title };
+}
+
+/** The meeting of a room, or of a folder outside the rooms, by its id. */
 export async function folderMeeting(folderId: string | number): Promise<string> {
+  if (inStorage(folderId)) throw new Error(STORAGE);
   const { status, body } = await ask({ folder: String(folderId) });
   const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
   if (!url) throw new Error(body.error || `HTTP ${status}`);
@@ -110,11 +126,15 @@ export async function folderMeeting(folderId: string | number): Promise<string> 
 
 /** A file's meeting: its room's, or, outside any room, its own. */
 export async function fileMeeting(fileId: string | number): Promise<{ url: string; title: string }> {
+  if (inStorage(fileId)) throw new Error(STORAGE);
   const { status, body } = await ask({ file: String(fileId) });
   const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
   if (!url) throw new Error(body.error || `HTTP ${status}`);
   return { url: named(url, body.name), title: body.title || "" };
 }
+
+/** What the gate answers when nobody is left untold; `unavailable`: there is no chat to tell anybody through. */
+const TOLD = ["sent", "already started", "empty", "unavailable"];
 
 /** Invites the room's other people to its meeting by the chat's bot; false where some could not be told. */
 export async function inviteRoomContacts(roomId: string | number): Promise<boolean> {
@@ -127,5 +147,5 @@ export async function inviteRoomContacts(roomId: string | number): Promise<boole
   });
   if (!response.ok) return false;
   const { invitations } = (await response.json().catch(() => ({}))) as { invitations?: string };
-  return invitations === "sent" || invitations === "already started" || invitations === "empty";
+  return TOLD.includes(invitations ?? "");
 }

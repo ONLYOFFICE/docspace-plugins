@@ -29,14 +29,15 @@ import {
   setRoomCounts,
 } from "./counts";
 import { t, tf } from "./locales";
+import { poll } from "./poll";
 import { roomCountsOf } from "./roomsBadge";
 
 /**
  * The chat's unread messages, as Digital Workspace's bell shows the apps' counts (integrations/docspace-actions
  * Notifier). It sits in the sidebar's button slot, so it stays mounted on every page: it reads the count and hands it
  * to the sidebar entry through counts.ts. The chat open on the page tells its own count; otherwise it is read every
- * 15 seconds, and at once when the person leaves the chat's page. The same list of rooms gives the numbers on Rooms and
- * on the rooms in the list.
+ * 15 seconds while the tab is seen (less often while the chat does not answer), and at once when the person leaves the
+ * chat's page. The same list of rooms gives the numbers on Rooms and on the rooms in the list.
  */
 
 const EVERY = 15_000;
@@ -62,18 +63,15 @@ function Bell() {
 
   useEffect(() => {
     let alive = true;
-    const read = () => {
+    // rejects when the person is not signed in to the chat yet or the chat does not answer: the count stays as it was
+    const load = async () => {
       if (chatOpen()) return;
-      rooms().then(
-        (list) => {
-          if (!alive) return;
-          setCount(unreadOf(list));
-          setRoomCounts(roomCountsOf(list));
-        },
-        // not signed in to the chat yet, or the chat does not answer: the count stays as it was
-        () => undefined,
-      );
+      const list = await rooms();
+      if (!alive) return;
+      setCount(unreadOf(list));
+      setRoomCounts(roomCountsOf(list));
     };
+    const read = () => void load().catch(() => undefined);
     // the open chat tells its total and not the rooms: the rooms are read once it has been quiet for a second
     let quiet = 0;
     const stopOpenChat = listenOpenChat(() => {
@@ -88,8 +86,7 @@ function Bell() {
     const reread = () => read();
     window.addEventListener(REREAD_EVENT, reread);
     // after the page itself: the count is not worth slowing the portal down
-    const begin = window.setTimeout(read, 3000);
-    const poll = window.setInterval(read, EVERY);
+    const stopPoll = poll(load, EVERY, 3000);
     // what the person read in the chat sends no event: the count is read as soon as they leave its page (the portal's
     // navigation fires no event: the path is watched)
     let open = chatOpen();
@@ -106,9 +103,8 @@ function Bell() {
       alive = false;
       stopOpenChat();
       window.removeEventListener(REREAD_EVENT, reread);
-      window.clearTimeout(begin);
       window.clearTimeout(quiet);
-      window.clearInterval(poll);
+      stopPoll();
       window.clearInterval(watch);
     };
   }, []);

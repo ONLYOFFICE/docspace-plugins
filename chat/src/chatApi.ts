@@ -26,6 +26,9 @@ export const CHAT = "/chat/";
 /** The chat refused the person: they are not one of its people, or the portal has no chat. */
 export const NOT_SIGNED_IN = "not-signed-in";
 
+/** The chat knows the person but does not let them do this, for example write to that room. */
+export const FORBIDDEN = "forbidden";
+
 export type TRoom = {
   id: string;
   name: string;
@@ -89,7 +92,8 @@ const call = async <T>(method: string, path: string, body?: unknown): Promise<T>
     session = null;
     response = await send();
   }
-  if (response.status === 401 || response.status === 403) throw new Error(NOT_SIGNED_IN);
+  if (response.status === 401) throw new Error(NOT_SIGNED_IN);
+  if (response.status === 403) throw new Error(FORBIDDEN);
   if (!response.ok) throw new Error(`chat ${response.status}`);
   const text = await response.text();
   return (text ? JSON.parse(text) : undefined) as T;

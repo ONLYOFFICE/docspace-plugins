@@ -22,15 +22,16 @@ import { useEffect, useState } from "react";
 import { withPortalLook } from "./frame";
 import { t, tf } from "./locales";
 import { folderMeeting } from "./meeting";
+import { reasonText } from "./reason";
 
-/** The folder the dialog is about: set by the "+" menu item right before it opens the dialog (a dialog opened from a
+/** The room the dialog is about, with its name, or a folder outside the rooms: set by the "+" menu item right before it opens the dialog (a dialog opened from a
  *  class-side callback gets no current file). */
-export const request: { folderId: string | number } = { folderId: 0 };
+export const request: { folderId: string | number; room?: string } = { folderId: 0 };
 
-/** "+" → Meeting, as in Digital Workspace (integrations/docspace-actions CreateDialog): the room's own meeting, the
- *  same address every time, to join or to copy. */
+/** "+" → Meeting, as in Digital Workspace (integrations/docspace-actions CreateDialog): the room's own meeting (a
+ *  folder's outside the rooms), the same address every time, to join or to copy. */
 export function MeetingDialog() {
-  const { folderId } = request;
+  const { folderId, room } = request;
   const { closeModal, showToast } = usePluginActions();
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
@@ -38,7 +39,7 @@ export function MeetingDialog() {
     let alive = true;
     folderMeeting(folderId).then(
       (u) => alive && setUrl(u),
-      (e) => alive && setError(tf("failed", { error: e instanceof Error ? e.message : String(e) })),
+      (e) => alive && setError(tf("failed", { error: reasonText(e) })),
     );
     return () => {
       alive = false;
@@ -54,8 +55,8 @@ export function MeetingDialog() {
   };
   return (
     <div style={{ display: "flex", flexDirection: "column", width: 440, maxWidth: "100%", gap: 12 }}>
-      <Text fontSize="13px">{t("meeting.about")}</Text>
-      <TextInput type={"text" as never} value={url} isReadOnly scale onChange={() => undefined} />
+      <Text fontSize="13px">{room ?? t("meeting.about")}</Text>
+      <TextInput type={"text" as never} value={url} isReadOnly scale aria-label={t(room ? "meeting.room" : "dialog.meeting")} onChange={() => undefined} />
       {error ? (
         <Text fontSize="13px" color="var(--input-error-color, #f24724)">
           {error}

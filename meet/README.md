@@ -11,8 +11,13 @@ The plugin draws a frame and nothing else; the meeting service is ONLYOFFICE Mee
 - The portal's router sends `/gate/v1/sign-in` and `/gate/v1/home` on every portal host to the gate, with
   `X-Forwarded-Host` and `X-Forwarded-Proto`. The frame opens `/gate/v1/home`: the gate reads the person's portal
   session and redirects to the meetings of the portal.
-- The meeting host is another origin: the portal's Content Security Policy must allow it in `frame-src`
-  (Settings → Security → Content Security Policy, or `csp:default:frame` in the configuration).
+- Where the meetings are served:
+  - on the portal's own host under `/meet/`, as the Docker installation does: nothing to allow, only the portal's
+    `Permissions-Policy` must give the page itself the camera and the microphone;
+  - on a host of their own: the portal's Content Security Policy must allow it in `frame-src` (Settings → Security →
+    Content Security Policy, or `csp:default:frame` in the configuration). The frame starts on the portal's host, and
+    its `allow` gives the camera and the microphone to that origin only, so in the sidebar page such a meeting has
+    neither; a meeting opened in a new tab has both.
 - "Make a transcript" in a video's menu appears where the gate makes transcripts (`/gate/v1/transcripts` answers,
   `MEET_TRANSCRIPTS` of the installation). While one is under way, the video's menu, the
   portal's progress button and the video's Metadata tab say how far it is; the tab then links to the document.
