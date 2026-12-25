@@ -40,3 +40,35 @@ export async function joinRoom(id: string | number): Promise<string | undefined>
     return `${t("meeting.failed")}${reasonText(e)}`;
   }
 }
+
+/** Opens a meeting in a new tab; false where the browser blocked the tab. */
+export function openMeeting(url: string): boolean {
+  const address = withPortalLook(url);
+  const tab = window.open("about:blank", "_blank");
+  if (!tab) return false;
+  tab.opener = null;
+  tab.location.replace(address);
+  return true;
+}
+
+/** The room whose meeting the dialog asks about: set right before it is opened (a dialog gets no current file). */
+export const startRequest: { roomId: string | number; url: string; active: boolean } = { roomId: 0, url: "", active: false };
+
+/**
+ * "Room meeting" in a room's menu: a meeting with people in it opens at once. One nobody is in is asked about first
+ * (`ask`), as starting it invites the whole room; so is one whose tab the browser blocked, as the answer of the gate
+ * came too long after the click.
+ */
+export async function enterRoom(id: string | number): Promise<{ ask?: boolean; problem?: string }> {
+  try {
+    if (inStorage(id)) throw new Error(STORAGE);
+    const meeting = await roomMeeting(id);
+    if (!meeting) throw new Error("access_denied");
+    const active = Boolean(meeting.status?.count);
+    if (active && openMeeting(meeting.url)) return {};
+    Object.assign(startRequest, { roomId: id, url: meeting.url, active });
+    return { ask: true };
+  } catch (e) {
+    return { problem: `${t("meeting.failed")}${reasonText(e)}` };
+  }
+}

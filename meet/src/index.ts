@@ -40,11 +40,12 @@ import {
 import AppFrame from "./AppFrame";
 import { withPortalLook } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
-import { joinRoom } from "./joinRoom";
+import { enterRoom } from "./joinRoom";
 import { fileMeeting, roomOfFolder } from "./meeting";
 import { MeetingDialog, request } from "./MeetingDialog";
 import { BLOCKED, reasonText } from "./reason";
 import { RoomMeetingWidget } from "./RoomMeetingWidget";
+import { StartDialog } from "./StartDialog";
 import { TranscriptWidget } from "./TranscriptWidget";
 import { progressMessage } from "./transcriptProgress";
 import { THEME_EVENT, menuIcon, transcriptIcon, watchTheme } from "./theme";
@@ -80,7 +81,7 @@ const pageItem = (): IArticleNavigationItem => ({
 });
 
 /** "Room meeting" in a room's menu, which the room's header shows too (the SDK has no button of the header): joins the
- *  room's meeting, or starts it and invites the room's people as the room's card does. */
+ *  room's meeting, or asks whether to start it and invite the room's people. */
 const roomMeetingItem = (): IContextMenuItem => ({
   key: "meet-room",
   label: t("meeting.room"),
@@ -88,10 +89,18 @@ const roomMeetingItem = (): IContextMenuItem => ({
   fileType: [FilesType.room],
   placement: "top",
   onItemClick: async (id: string | number): Promise<IMessage> => {
-    const problem = await joinRoom(id);
-    return problem
-      ? { actions: [Actions.showToast], toastProps: [{ type: ToastType.error, title: problem }] }
-      : { actions: [] };
+    const { ask, problem } = await enterRoom(id);
+    if (problem) return { actions: [Actions.showToast], toastProps: [{ type: ToastType.error, title: problem }] };
+    if (!ask) return { actions: [] };
+    return {
+      actions: [Actions.showModal],
+      modalDialogProps: {
+        dialogHeader: t("meeting.room"),
+        dialogBodyComponent: StartDialog,
+        autoMaxWidth: true,
+        autoMaxHeight: true,
+      },
+    };
   },
 });
 
