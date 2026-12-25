@@ -64,6 +64,14 @@ export const meetingUrl = (url: unknown, origin: unknown, own: string = window.l
 export const named = (url: string, name: unknown): string =>
   typeof name === "string" && name.trim() ? `${url}#config.subject=${encodeURIComponent(JSON.stringify(name.trim()))}` : url;
 
+/**
+ * The address with the document the meeting is opened from: the meeting app takes it out of the address, opens it on the
+ * person's stage and shares it when they join (OpenSpec change portal-document in the meetings' repository). An older
+ * meeting app passes it over.
+ */
+export const withDocument = (url: string, id: string | number, title: string): string =>
+  `${url}${url.includes("#") ? "&" : "#"}document.id=${encodeURIComponent(id)}&document.title=${encodeURIComponent(JSON.stringify(title))}`;
+
 const ask = async (query: Record<string, string>, signal?: AbortSignal): Promise<{ status: number; body: TAnswer }> => {
   const response = await fetch(`/gate/v1/meeting?${new URLSearchParams(query)}`, { credentials: "same-origin", signal });
   return { status: response.status, body: (await response.json().catch(() => ({}))) as TAnswer };
@@ -124,13 +132,14 @@ export async function folderMeeting(folderId: string | number): Promise<string> 
   return named(url, body.name);
 }
 
-/** A file's meeting: its room's, or, outside any room, its own. */
+/** A file's meeting, which opens with the file: its room's, or, outside any room, its own. */
 export async function fileMeeting(fileId: string | number): Promise<{ url: string; title: string }> {
   if (inStorage(fileId)) throw new Error(STORAGE);
   const { status, body } = await ask({ file: String(fileId) });
   const url = status === 200 ? meetingUrl(body.url, body.meetingOrigin) : undefined;
   if (!url) throw new Error(body.error || `HTTP ${status}`);
-  return { url: named(url, body.name), title: body.title || "" };
+  const title = body.title || "";
+  return { url: withDocument(named(url, body.name), fileId, title), title };
 }
 
 /** What the gate answers when nobody is left untold; `unavailable`: there is no chat to tell anybody through. */

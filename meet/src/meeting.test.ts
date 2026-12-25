@@ -16,7 +16,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { folderMeeting, inviteRoomContacts, meetingUrl, named, roomMeeting, roomOfFolder } from "./meeting";
+import { fileMeeting, folderMeeting, inviteRoomContacts, meetingUrl, named, roomMeeting, roomOfFolder, withDocument } from "./meeting";
 import { reasonText } from "./reason";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -40,6 +40,31 @@ describe("meetingUrl", () => {
     expect(meetingUrl("https://meet.example.evil/x", "https://meet.example", own)).toBeUndefined();
     expect(meetingUrl("http://meet.example/x", "http://meet.example", own)).toBeUndefined();
     expect(meetingUrl("https://meet.example/x", undefined, own)).toBeUndefined();
+  });
+});
+
+describe("withDocument", () => {
+  const title = encodeURIComponent('"План & \\"смета\\".docx"');
+
+  it("names the file after the meeting's own parameters", () => {
+    const url = named("https://meet.example/t/room-1", "Sales");
+    expect(withDocument(url, 12, 'План & "смета".docx')).toBe(`${url}&document.id=12&document.title=${title}`);
+  });
+
+  it("starts the fragment where the meeting has no name", () => {
+    expect(withDocument("https://meet.example/t/room-1", 12, 'План & "смета".docx')).toBe(
+      `https://meet.example/t/room-1#document.id=12&document.title=${title}`,
+    );
+  });
+});
+
+describe("fileMeeting", () => {
+  it("opens the room's meeting with the file", async () => {
+    const meetingOrigin = "https://meet.example";
+    const url = `${meetingOrigin}/t/room-1`;
+    vi.stubGlobal("fetch", async () => Response.json({ url, meetingOrigin, name: "Sales", title: "Plan.docx" }));
+    vi.stubGlobal("window", { location: { origin: "https://portal.example" } });
+    expect(await fileMeeting(12)).toEqual({ url: withDocument(named(url, "Sales"), 12, "Plan.docx"), title: "Plan.docx" });
   });
 });
 

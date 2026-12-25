@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.3.3
+
+### Fixed
+
+- "Meeting with this document" opens the meeting with that document, ready to be shown to everyone.
+
 ## 1.3.2
 
 ### Added
