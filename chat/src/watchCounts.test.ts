@@ -22,12 +22,16 @@ vi.mock("./chatApi", () => ({
   unreadOf: (list: { unread: number }[]) => list.reduce((sum, room) => sum + room.unread, 0),
 }));
 
+const playSound = vi.fn();
+vi.mock("./sound", () => ({ playSound: () => playSound() }));
+
 const location = { pathname: "/", origin: "https://portal" };
 
 beforeEach(() => {
   vi.resetModules();
   vi.useFakeTimers();
   rooms.mockClear();
+  playSound.mockClear();
   location.pathname = "/";
   vi.stubGlobal("window", Object.assign(new EventTarget(), { location }));
   vi.stubGlobal("document", Object.assign(new EventTarget(), { hidden: false }));
@@ -64,3 +68,18 @@ it.each(["/p/chat", "/portal-settings/integration", "/accounts/people"])(
     expect(rooms).toHaveBeenCalledTimes(1);
   },
 );
+
+it("sounds when more messages wait than before, not for those found at the start or for fewer", async () => {
+  const { watchCounts } = await import("./watchCounts");
+  const waiting = (unread: number) => rooms.mockResolvedValueOnce([{ id: "a", key: "room:1", unread }]);
+  waiting(3);
+  watchCounts();
+  await vi.advanceTimersByTimeAsync(3000);
+  expect(playSound).not.toHaveBeenCalled();
+  waiting(4);
+  await vi.advanceTimersByTimeAsync(15_000);
+  expect(playSound).toHaveBeenCalledTimes(1);
+  waiting(1);
+  await vi.advanceTimersByTimeAsync(15_000);
+  expect(playSound).toHaveBeenCalledTimes(1);
+});

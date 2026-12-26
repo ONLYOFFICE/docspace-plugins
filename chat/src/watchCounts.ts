@@ -15,9 +15,10 @@
  */
 
 import { rooms, unreadOf } from "./chatApi";
-import { BADGES_EVENT, REREAD_EVENT, listenOpenChat, setCount, setRoomCounts } from "./counts";
+import { BADGES_EVENT, REREAD_EVENT, getCount, listenOpenChat, setCount, setRoomCounts } from "./counts";
 import { poll } from "./poll";
 import { roomCountsOf } from "./roomsBadge";
+import { playSound } from "./sound";
 
 const EVERY = 15_000;
 
@@ -33,17 +34,22 @@ let stop: (() => void) | undefined;
  * Reads the chat's unread messages for the sidebar entry, Rooms and the rooms in the list (counts.ts), on every page
  * of the portal. The chat open on the page tells its own count; otherwise it is read every 15 seconds while the tab is
  * seen (less often while the chat does not answer), and at once when the person leaves the chat's page. A second call,
- * when the plugin is switched on again, takes the place of the first.
+ * when the plugin is switched on again, takes the place of the first. More unread messages than before make a sound.
  */
 export const watchCounts = (): void => {
   stop?.();
   let alive = true;
+  // what was waiting before the portal was opened makes no sound
+  let known = false;
   // rejects when the person is not signed in to the chat yet or the chat does not answer: the count stays as it was
   const load = async () => {
     if (chatOpen() || noBadges()) return;
     const list = await rooms();
     if (!alive) return;
-    setCount(unreadOf(list));
+    const unread = unreadOf(list);
+    if (known && unread > getCount()) void playSound();
+    known = true;
+    setCount(unread);
     setRoomCounts(roomCountsOf(list));
   };
   const read = () => void load().catch(() => undefined);

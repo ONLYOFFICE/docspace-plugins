@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.4.6
+
+### Added
+
+- A sound when a new message comes while another page of the portal is open; "Turn off sound" in the chat silences it.
+
 ## 1.4.5
 
 ### Changed
