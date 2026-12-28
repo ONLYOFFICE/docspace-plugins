@@ -180,6 +180,13 @@ export const clickBlockerScript = `
     e.preventDefault();
     var summary = e.target.closest('summary');
     if (summary) summary.parentNode.open = !summary.parentNode.open;
+    var label = e.target.closest('label');
+    var input = label ? label.control : e.target;
+    if (input && !input.disabled && (input.type === 'checkbox' || input.type === 'radio')) {
+      setTimeout(function() {
+        input.checked = input.type === 'radio' || !input.checked;
+      });
+    }
   }, true);
   window.addEventListener('beforeunload', function(e) {
     e.preventDefault();
