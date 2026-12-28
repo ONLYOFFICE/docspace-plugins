@@ -65,7 +65,9 @@ class ImageEditorPlugin {
     const format = getCanvasFormat(fileExst);
     if (format === "jpeg") graphics.getCanvas().backgroundColor = "#fff";
 
-    const dataUrl = this.imageEditor.toDataURL({ format });
+    const dataUrl = this.imageEditor.toDataURL({ format, quality: 0.92 });
+    if (!dataUrl.startsWith(`data:image/${format};`)) return false;
+
     this.saveRequestRunning = true;
 
     const blob = await dataURLToBlob(dataUrl);
@@ -175,7 +177,7 @@ class ImageEditorPlugin {
     iFrame.contentWindow!.document.head.innerHTML = styles;
 
     [
-      "https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.css",
+      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.css",
       "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.css",
       "https://uicdn.toast.com/tui.time-picker/latest/tui-time-picker.css",
       "https://uicdn.toast.com/tui.date-picker/latest/tui-date-picker.css",
@@ -192,7 +194,7 @@ class ImageEditorPlugin {
       "https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js",
       "https://uicdn.toast.com/tui.code-snippet/latest/tui-code-snippet.js",
       "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.js",
-      "https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.js",
+      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.js",
     ].forEach((url) => {
       const script = document.createElement("script");
       script.src = url;

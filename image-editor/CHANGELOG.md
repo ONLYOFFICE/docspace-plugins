@@ -8,6 +8,7 @@
 - JPEG and WebP images are saved in their own format instead of PNG data under the old extension
 - saving before the image has loaded no longer overwrites the file with an empty or the previous picture
 - a save refused by the server is reported as an error
+- a WebP image is not overwritten with PNG data in a browser that cannot write WebP
 
 ## 1.2.0
 ### Added
