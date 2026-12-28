@@ -1,6 +1,6 @@
 # Change Log
 
-## #.#.#
+## 1.1.1
 ### Fixed
 - only http and https links are created and opened; an address with a port, such as example.com:8080, gets https:// in front
 

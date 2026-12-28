@@ -1,6 +1,6 @@
 {
   "name": "book-reader",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "This plugin enables you to open files in a dedicated reading viewer. Supports .epub, .fb2, .fb2.zip, and ZIP archives containing EPUB or FB2 books.",
   "descriptionLocale": {
     "ar-SA": "يتيح لك هذا المكون الإضافي فتح الملفات في عارض قراءة مخصص. يدعم .epub و .fb2 و .fb2.zip وأرشيفات ZIP التي تحتوي على كتب EPUB أو FB2.",
