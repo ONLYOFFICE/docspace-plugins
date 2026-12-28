@@ -16,10 +16,19 @@
 
 import DOMPurify from "dompurify";
 
+const MATHML_NS = "http://www.w3.org/1998/Math/MathML";
+
 const cleanCss = (css: string) =>
   css
     .replace(/<!--|-->|<!\[CDATA\[|\]\]>/g, "")
+    .replace(/<(?=\d|(?:width|height)\b)/g, "< ")
     .replace(/<(?![\s=])/g, "\\3c ");
+
+const isNeverShown = (node: Node) =>
+  node.nodeType === Node.COMMENT_NODE ||
+  (node instanceof Element &&
+    node.namespaceURI === MATHML_NS &&
+    node.localName.startsWith("annotation"));
 
 DOMPurify.addHook("beforeSanitizeElements", (node) => {
   if (node instanceof HTMLStyleElement || node instanceof SVGStyleElement) {
@@ -28,9 +37,19 @@ DOMPurify.addHook("beforeSanitizeElements", (node) => {
   }
 
   Array.from(node.childNodes).forEach((child) => {
-    if (child.nodeType === Node.COMMENT_NODE) child.remove();
+    if (isNeverShown(child)) child.remove();
   });
 });
 
+DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+  if (
+    node instanceof SVGUseElement &&
+    data.attrName.endsWith("href") &&
+    !data.attrValue.startsWith("#")
+  ) {
+    data.keepAttr = false;
+  }
+});
+
 export const sanitizeBookHtml = (html: string) =>
-  DOMPurify.sanitize(html, { FORCE_BODY: true });
+  DOMPurify.sanitize(html, { FORCE_BODY: true, ADD_TAGS: ["use"] });
