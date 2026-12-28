@@ -12,7 +12,7 @@ In case you want to adjust the plugin settings, go to *Settings -> Integration -
 
 To use the plugin, right-click on an image file in the file list and select **Edit Image** from the context menu.
 
-**Supported formats:** .jpg, .jpeg, .png, .gif, .webp, .svg, .bmp, .tiff, .ico
+**Supported formats:** .jpg, .jpeg, .png, .webp
 
 An image editor pop-up will open, featuring a toolbar on the right with various tools such as **Resize, Crop, Flip, Rotate, Draw, Shape, Icon, Text,** and **Mask**. Once you've made your edits, click the **Save and Exit** button at the bottom to apply the changes.
 

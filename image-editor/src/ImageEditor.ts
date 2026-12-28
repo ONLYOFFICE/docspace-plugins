@@ -59,7 +59,13 @@ class ImageEditorPlugin {
   };
 
   saveFile = async (fileExst: string) => {
-    const dataUrl = this.imageEditor.toDataURL({ format: fileExst });
+    const graphics = this.imageEditor?._graphics;
+    if (!graphics?.canvasImage) return false;
+
+    const format = getCanvasFormat(fileExst);
+    if (format === "jpeg") graphics.getCanvas().backgroundColor = "#fff";
+
+    const dataUrl = this.imageEditor.toDataURL({ format });
     this.saveRequestRunning = true;
 
     const blob = await dataURLToBlob(dataUrl);
@@ -73,12 +79,12 @@ class ImageEditorPlugin {
     formData.append("file", file);
 
     try {
-      await fetch(`${this.apiURL}/files/${this.currentFileId}/update`, {
+      const response = await fetch(`${this.apiURL}/files/${this.currentFileId}/update`, {
         method: "PUT",
         body: formData,
       });
       this.saveRequestRunning = false;
-      return true;
+      return response.ok;
     } catch (e) {
       this.saveRequestRunning = false;
       console.log(e);
@@ -121,6 +127,7 @@ class ImageEditorPlugin {
     });
 
     this.currentFileId = file.id;
+    this.imageEditor = null;
 
     imageEditorModalDialogProps.dialogHeader = title;
     saveExitButton.onClick = async () => {
@@ -233,6 +240,15 @@ class ImageEditorPlugin {
       },
     });
   };
+}
+
+function getCanvasFormat(fileExst: string): string {
+  const ext = fileExst.replace(/^\./, "").toLowerCase();
+
+  if (ext === "jpg" || ext === "jpeg") return "jpeg";
+  if (ext === "webp") return "webp";
+
+  return "png";
 }
 
 function dataURLToBlob(dataURL: string): Promise<Blob> {
