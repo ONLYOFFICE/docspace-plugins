@@ -30,12 +30,14 @@ import {
 import urlPlugin, { toWebUrl } from "./Url";
 import { i18n } from "./locales";
 
+const OWN_SCHEME = /^[a-z][a-z\d+.-]*:(?!\d+(?:[/?#]|$))/i;
+
 let primaryLock = false;
 
 function getValidURL(input: string) {
   const value = input.trim();
 
-  return toWebUrl(value) ?? toWebUrl("https://" + value);
+  return toWebUrl(OWN_SCHEME.test(value) ? value : "https://" + value);
 }
 
 function generateLinkTitle(input: string) {
