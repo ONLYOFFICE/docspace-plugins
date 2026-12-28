@@ -19,6 +19,11 @@ import imageEditorPlugin from "../ImageEditor";
 import { supportedFormats } from "../properties.json";
 import { i18n } from "../locales";
 
+const canEncodeWebp = document
+  .createElement("canvas")
+  .toDataURL("image/webp")
+  .startsWith("data:image/webp;");
+
 export const contextMenuItem: () => IContextMenuItem = () => {
   return {
     key: "image-editor-context-menu-item",
@@ -27,7 +32,7 @@ export const contextMenuItem: () => IContextMenuItem = () => {
     icon: "image-editor.svg",
     fileType: [FilesType.image],
     devices: [Devices.desktop, Devices.mobile, Devices.tablet],
-    fileExt: supportedFormats,
+    fileExt: supportedFormats.filter((ext) => ext !== ".webp" || canEncodeWebp),
     itemSecurity: [FilesSecurity.Edit],
   };
 };

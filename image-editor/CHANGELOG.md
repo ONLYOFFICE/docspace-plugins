@@ -3,12 +3,12 @@
 ## #.#.#
 ### Changed
 - images can be edited only in .jpg, .jpeg, .png and .webp: .gif, .svg, .bmp, .tiff and .ico files were overwritten with PNG data
+- .webp images can be edited only in browsers that can write WebP, so not in Safari
 
 ### Fixed
 - JPEG and WebP images are saved in their own format instead of PNG data under the old extension
 - saving before the image has loaded no longer overwrites the file with an empty or the previous picture
 - a save refused by the server is reported as an error
-- a WebP image is not overwritten with PNG data in a browser that cannot write WebP
 
 ## 1.2.0
 ### Added

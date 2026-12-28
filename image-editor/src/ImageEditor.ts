@@ -58,14 +58,17 @@ class ImageEditorPlugin {
     return this.apiURL;
   };
 
-  saveFile = async (fileExst: string) => {
-    const graphics = this.imageEditor?._graphics;
+  saveFile = async (fileExst: string, viewUrl: string) => {
+    const editor = this.imageEditor;
+    const fileId = this.currentFileId;
+    const graphics = editor?._graphics;
     if (!graphics?.canvasImage) return false;
 
     const format = getCanvasFormat(fileExst);
     if (format === "jpeg") graphics.getCanvas().backgroundColor = "#fff";
 
-    const dataUrl = this.imageEditor.toDataURL({ format, quality: 0.92 });
+    const quality = format === "webp" && (await isLosslessWebp(viewUrl)) ? 1 : 0.92;
+    const dataUrl = editor.toDataURL({ format, quality });
     if (!dataUrl.startsWith(`data:image/${format};`)) return false;
 
     this.saveRequestRunning = true;
@@ -81,7 +84,7 @@ class ImageEditorPlugin {
     formData.append("file", file);
 
     try {
-      const response = await fetch(`${this.apiURL}/files/${this.currentFileId}/update`, {
+      const response = await fetch(`${this.apiURL}/files/${fileId}/update`, {
         method: "PUT",
         body: formData,
       });
@@ -137,7 +140,7 @@ class ImageEditorPlugin {
         actions: [Actions.showToast],
       };
 
-      const success = await this.saveFile(file.fileExst);
+      const success = await this.saveFile(file.fileExst, file.viewUrl);
 
       const toastProps: IToast = {
         type: success ? ToastType.success : ToastType.error,
@@ -251,6 +254,15 @@ function getCanvasFormat(fileExst: string): string {
   if (ext === "webp") return "webp";
 
   return "png";
+}
+
+async function isLosslessWebp(url: string): Promise<boolean> {
+  try {
+    const bytes = await (await fetch(url)).arrayBuffer();
+    return new TextDecoder("latin1").decode(bytes).includes("VP8L");
+  } catch {
+    return false;
+  }
 }
 
 function dataURLToBlob(dataURL: string): Promise<Blob> {
