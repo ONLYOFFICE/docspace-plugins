@@ -178,13 +178,14 @@ export const clickBlockerScript = `
   });
   window.addEventListener('click', function(e) {
     e.preventDefault();
-    var summary = e.target.closest('summary');
-    if (summary) summary.parentNode.open = !summary.parentNode.open;
-    var label = e.target.closest('label');
-    var input = label ? label.control : e.target;
-    if (input && !input.disabled && (input.type === 'checkbox' || input.type === 'radio')) {
+    var hit = e.target.closest('summary, label, input, select, textarea, button');
+    var control = hit && hit.tagName === 'LABEL' ? hit.control : hit;
+    if (!control) return;
+    if (control.tagName === 'SUMMARY') {
+      control.parentNode.open = !control.parentNode.open;
+    } else if (!control.matches(':disabled') && (control.type === 'checkbox' || control.type === 'radio')) {
       setTimeout(function() {
-        input.checked = input.type === 'radio' || !input.checked;
+        control.checked = control.type === 'radio' || !control.checked;
       });
     }
   }, true);
