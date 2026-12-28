@@ -258,10 +258,12 @@ function getCanvasFormat(fileExst: string): string {
 
 async function isLosslessWebp(url: string): Promise<boolean> {
   try {
-    const bytes = await (await fetch(url)).arrayBuffer();
-    return new TextDecoder("latin1").decode(bytes).includes("VP8L");
+    const response = await fetch(url);
+    if (!response.ok) return true;
+
+    return new TextDecoder("latin1").decode(await response.arrayBuffer()).includes("VP8L");
   } catch {
-    return false;
+    return true;
   }
 }
 
