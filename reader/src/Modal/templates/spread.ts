@@ -17,8 +17,8 @@ const BOOK_POLICY = [
   "base-uri 'none'",
 ].join("; ");
 
-const dropHeadTags = (html: string) =>
-  html.replace(/<(?:meta|link)\b/gi, "<wbr");
+const dropLinkTags = (html: string) =>
+  html.replace(/<(?:meta|link|iframe)\b/gi, "<wbr");
 
 export interface SpreadOptions {
   content: string;
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </footer>
 <div id="spread-scroll">
   <div id="spread-container">
-    <div class="page-panel">${dropHeadTags(content)}</div>
+    <div class="page-panel">${dropLinkTags(content)}</div>
   </div>
 </div>
 <style>
