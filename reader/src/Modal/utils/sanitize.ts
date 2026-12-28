@@ -66,4 +66,8 @@ DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
 });
 
 export const sanitizeBookHtml = (html: string) =>
-  DOMPurify.sanitize(html, { FORCE_BODY: true, ADD_TAGS: ["use"] });
+  DOMPurify.sanitize(html, {
+    FORCE_BODY: true,
+    ADD_TAGS: ["use"],
+    FORBID_TAGS: ["form", "input", "button", "select", "textarea", "area"],
+  });

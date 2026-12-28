@@ -5,6 +5,7 @@
 ### Fixed
 
 - scripts, frames and event handlers inside a book file are no longer run by the reader
+- forms and their fields inside a book file are no longer shown
 
 ## 1.1.0
 
