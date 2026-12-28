@@ -6,6 +6,7 @@
 
 - scripts and event handlers inside a book file are no longer run by the reader
 - a book file can no longer send forms or load pictures and styles from other sites
+- the page buttons now work in books with unclosed tags
 
 ## 1.1.0
 
