@@ -1,4 +1,4 @@
-import DOMPurify from "dompurify";
+import { sanitizeBookHtml } from "../utils/sanitize";
 import {
   spreadStyles,
   clickBlockerScript,
@@ -26,9 +26,10 @@ export function generateSpreadHTML(options: SpreadOptions): string {
     onNext,
     hasNext,
     hasPrevious,
-    scrollTop = 0,
     onScroll = "",
   } = options;
+
+  const scrollTop = Number(options.scrollTop) || 0;
 
   const percent = Math.round((currentPage / totalPages) * 100);
   const pageLabel = `${currentPage} / ${totalPages} (${percent}%)`;
@@ -48,7 +49,7 @@ ${clickBlockerScript}
 <body>
 <div id="spread-scroll">
   <div id="spread-container">
-    <div class="page-panel">${DOMPurify.sanitize(content, { FORCE_BODY: true })}</div>
+    <div class="page-panel">${sanitizeBookHtml(content)}</div>
   </div>
 </div>
 <footer id="reader-footer">
