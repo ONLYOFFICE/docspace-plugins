@@ -30,7 +30,7 @@ import {
 import urlPlugin, { toWebUrl } from "./Url";
 import { i18n } from "./locales";
 
-const OWN_SCHEME = /^[a-z][a-z\d+.-]*:(?!\d+(?:[/?#]|$))/i;
+const OWN_SCHEME = /^(?:(?:tel|sms):|[a-z][a-z\d+.-]*:(?!\d+(?:[/?#]|$)))/i;
 
 let primaryLock = false;
 
