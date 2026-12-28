@@ -164,7 +164,7 @@ export const clickBlockerScript = `
 (function() {
   var blockEvent = function(e) {
     var target = e.target;
-    if (target.tagName === 'A' || target.tagName === 'IMG' || target.closest('a')) {
+    if (target.tagName === 'A' || target.tagName === 'IMG' || target.closest('a, area')) {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();

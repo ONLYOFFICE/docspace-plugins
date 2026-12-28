@@ -4,8 +4,8 @@
 
 ### Fixed
 
-- scripts, frames and event handlers inside a book file are no longer run by the reader
-- forms and their fields inside a book file are no longer shown
+- scripts and event handlers inside a book file are no longer run by the reader
+- a book file can no longer send forms or load pictures and styles from other sites
 
 ## 1.1.0
 

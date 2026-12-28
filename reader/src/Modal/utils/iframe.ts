@@ -26,6 +26,7 @@ export function makeIframeBody(frameName: string, height: string = "100%") {
           height: "100%",
           name: frameName,
           src: "about:blank",
+          sandbox: "allow-same-origin allow-scripts",
         },
       },
     ],
