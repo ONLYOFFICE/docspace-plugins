@@ -178,7 +178,7 @@ export const clickBlockerScript = `
   });
   window.addEventListener('click', function(e) {
     e.preventDefault();
-    var hit = e.target.closest('summary, label, input, select, textarea, button');
+    var hit = e.target.closest('summary, details, label, input, select, textarea, button');
     var control = hit && hit.tagName === 'LABEL' ? hit.control : hit;
     if (!control) return;
     if (control.tagName === 'SUMMARY') {
