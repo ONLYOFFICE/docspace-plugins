@@ -58,8 +58,19 @@ class ImageEditorPlugin {
     return this.apiURL;
   };
 
-  saveFile = async (fileExst: string) => {
-    const dataUrl = this.imageEditor.toDataURL({ format: fileExst });
+  saveFile = async (fileExst: string, viewUrl: string) => {
+    const editor = this.imageEditor;
+    const fileId = this.currentFileId;
+    const graphics = editor?._graphics;
+    if (!graphics?.canvasImage) return false;
+
+    const format = getCanvasFormat(fileExst);
+    if (format === "jpeg") graphics.getCanvas().backgroundColor = "#fff";
+
+    const quality = format === "webp" && (await isLosslessWebp(viewUrl)) ? 1 : 0.92;
+    const dataUrl = editor.toDataURL({ format, quality });
+    if (!dataUrl.startsWith(`data:image/${format};`)) return false;
+
     this.saveRequestRunning = true;
 
     const blob = await dataURLToBlob(dataUrl);
@@ -73,12 +84,12 @@ class ImageEditorPlugin {
     formData.append("file", file);
 
     try {
-      await fetch(`${this.apiURL}/files/${this.currentFileId}/update`, {
+      const response = await fetch(`${this.apiURL}/files/${fileId}/update`, {
         method: "PUT",
         body: formData,
       });
       this.saveRequestRunning = false;
-      return true;
+      return response.ok;
     } catch (e) {
       this.saveRequestRunning = false;
       console.log(e);
@@ -121,6 +132,7 @@ class ImageEditorPlugin {
     });
 
     this.currentFileId = file.id;
+    this.imageEditor = null;
 
     imageEditorModalDialogProps.dialogHeader = title;
     saveExitButton.onClick = async () => {
@@ -128,7 +140,7 @@ class ImageEditorPlugin {
         actions: [Actions.showToast],
       };
 
-      const success = await this.saveFile(file.fileExst);
+      const success = await this.saveFile(file.fileExst, file.viewUrl);
 
       const toastProps: IToast = {
         type: success ? ToastType.success : ToastType.error,
@@ -168,7 +180,7 @@ class ImageEditorPlugin {
     iFrame.contentWindow!.document.head.innerHTML = styles;
 
     [
-      "https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.css",
+      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.css",
       "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.css",
       "https://uicdn.toast.com/tui.time-picker/latest/tui-time-picker.css",
       "https://uicdn.toast.com/tui.date-picker/latest/tui-date-picker.css",
@@ -185,7 +197,7 @@ class ImageEditorPlugin {
       "https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js",
       "https://uicdn.toast.com/tui.code-snippet/latest/tui-code-snippet.js",
       "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.js",
-      "https://uicdn.toast.com/tui-image-editor/latest/tui-image-editor.js",
+      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.js",
     ].forEach((url) => {
       const script = document.createElement("script");
       script.src = url;
@@ -233,6 +245,26 @@ class ImageEditorPlugin {
       },
     });
   };
+}
+
+function getCanvasFormat(fileExst: string): string {
+  const ext = fileExst.replace(/^\./, "").toLowerCase();
+
+  if (ext === "jpg" || ext === "jpeg") return "jpeg";
+  if (ext === "webp") return "webp";
+
+  return "png";
+}
+
+async function isLosslessWebp(url: string): Promise<boolean> {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return true;
+
+    return new TextDecoder("latin1").decode(await response.arrayBuffer()).includes("VP8L");
+  } catch {
+    return true;
+  }
 }
 
 function dataURLToBlob(dataURL: string): Promise<Blob> {
