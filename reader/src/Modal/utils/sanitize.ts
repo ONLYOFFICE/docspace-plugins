@@ -18,11 +18,25 @@ import DOMPurify from "dompurify";
 
 const MATHML_NS = "http://www.w3.org/1998/Math/MathML";
 
+const CSS_COMMENT = /\/\*[\s\S]*?(?:\*\/|$)/;
+const CSS_STRING = /"(?:\\[\s\S]|[^"\\\n])*"?|'(?:\\[\s\S]|[^'\\\n])*'?/;
+const CSS_URL = /url\([^"'()]*\)/;
+const MARKUP_WRAPPER = /<!--|-->|<!\[CDATA\[|\]\]>/;
+
+const CSS_LITERAL = [CSS_COMMENT, CSS_STRING, CSS_URL]
+  .map(({ source }) => source)
+  .join("|");
+
+const CSS_TOKEN = new RegExp(
+  `(${CSS_LITERAL})|(${MARKUP_WRAPPER.source})|<(?![\\s=])`,
+  "gi"
+);
+
 const cleanCss = (css: string) =>
-  css
-    .replace(/<!--|-->|<!\[CDATA\[|\]\]>/g, "")
-    .replace(/<(?=\d|(?:width|height)\b)/g, "< ")
-    .replace(/<(?![\s=])/g, "\\3c ");
+  css.replace(CSS_TOKEN, (_token, literal?: string, wrapper?: string) => {
+    if (literal) return literal.replace(/</g, "\\3c ");
+    return wrapper ? "" : "< ";
+  });
 
 const isNeverShown = (node: Node) =>
   node.nodeType === Node.COMMENT_NODE ||
