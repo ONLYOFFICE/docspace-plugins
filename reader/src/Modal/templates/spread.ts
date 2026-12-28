@@ -17,7 +17,8 @@ const BOOK_POLICY = [
   "base-uri 'none'",
 ].join("; ");
 
-const disableMeta = (html: string) => html.replace(/<(?=meta\b)/gi, "<x-");
+const dropHeadTags = (html: string) =>
+  html.replace(/<(?:meta|link)\b/gi, "<wbr");
 
 export interface SpreadOptions {
   content: string;
@@ -79,19 +80,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 300);
   });
 
-  var buttons = Array.from(document.querySelectorAll('.nav-btn')).slice(-2);
-  if (buttons.length < 2) return;
-  buttons[0].onclick = function() { ${onPrevious} };
-  buttons[1].onclick = function() { ${onNext} };
+  document.getElementById('btn-prev').onclick = function() { ${onPrevious} };
+  document.getElementById('btn-next').onclick = function() { ${onNext} };
 });
 </script>
 </head>
 <body>
-<div id="spread-scroll">
-  <div id="spread-container">
-    <div class="page-panel">${disableMeta(content)}</div>
-  </div>
-</div>
 <footer id="reader-footer">
   <button class="nav-btn" id="btn-prev" ${
     !hasPrevious ? "disabled" : ""
@@ -106,6 +100,11 @@ document.addEventListener('DOMContentLoaded', function() {
     !hasNext ? "disabled" : ""
   }>&#8250;</button>
 </footer>
+<div id="spread-scroll">
+  <div id="spread-container">
+    <div class="page-panel">${dropHeadTags(content)}</div>
+  </div>
+</div>
 <style>
 ${cursorOverrideStyle}
 </style>

@@ -70,6 +70,7 @@ table { border-collapse: collapse; width: 100%; }
 td, th { border: 1px solid #ddd; padding: 6px 8px; font-size: 0.9em; }
 
 #reader-footer {
+  order: 1;
   flex: 0 0 40px;
   min-height: 40px;
   max-height: 40px;
@@ -164,7 +165,7 @@ export const clickBlockerScript = `
 (function() {
   var blockEvent = function(e) {
     var target = e.target;
-    if (target.tagName === 'A' || target.tagName === 'IMG' || target.closest('a, area')) {
+    if (target.tagName === 'A' || target.tagName === 'IMG' || target.closest('a')) {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -175,6 +176,11 @@ export const clickBlockerScript = `
     document.addEventListener(eventType, blockEvent, true);
     window.addEventListener(eventType, blockEvent, true);
   });
+  window.addEventListener('click', function(e) {
+    e.preventDefault();
+    var summary = e.target.closest('summary');
+    if (summary) summary.parentNode.open = !summary.parentNode.open;
+  }, true);
   window.addEventListener('beforeunload', function(e) {
     e.preventDefault();
   });
