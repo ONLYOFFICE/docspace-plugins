@@ -206,10 +206,8 @@ class ImageEditorPlugin {
   openImageEditor = (iframe: HTMLIFrameElement, title: string, url: string, dark: boolean) => {
     // @ts-ignore
     const tui = iframe.contentWindow!.tui;
-    if (!tui || !tui.ImageEditor) {
-      setTimeout(() => {
-        this.openImageEditor(iframe, title, url, dark);
-      }, 50);
+    if (!tui?.ImageEditor) {
+      console.error("ImageEditor: the editor library did not start");
       return;
     }
 
