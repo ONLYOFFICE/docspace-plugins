@@ -23,6 +23,11 @@ import type {
 } from "@onlyoffice/docspace-plugin-sdk";
 import { imageEditorModalDialogProps, saveExitButton, dialogBody } from "./Dialog";
 import { i18n } from "./locales";
+import colorPickerStyles from "tui-color-picker/dist/tui-color-picker.min.css?raw";
+import colorPickerScript from "tui-color-picker/dist/tui-color-picker.min.js?raw";
+import fileSaverScript from "file-saver/dist/FileSaver.min.js?raw";
+import editorStyles from "tui-image-editor/dist/tui-image-editor.min.css?raw";
+import editorScript from "tui-image-editor/dist/tui-image-editor.min.js?raw";
 
 class ImageEditorPlugin {
   imageEditor: any;
@@ -179,28 +184,15 @@ class ImageEditorPlugin {
     const styles = getStyles();
     iFrame.contentWindow!.document.head.innerHTML = styles;
 
-    [
-      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.css",
-      "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.css",
-      "https://uicdn.toast.com/tui.time-picker/latest/tui-time-picker.css",
-      "https://uicdn.toast.com/tui.date-picker/latest/tui-date-picker.css",
-    ].forEach((url) => {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = url;
-      iFrame.contentWindow!.document.head.appendChild(link);
+    [editorStyles, colorPickerStyles].forEach((css) => {
+      const style = document.createElement("style");
+      style.textContent = css;
+      iFrame.contentWindow!.document.head.appendChild(style);
     });
 
-    [
-      // TODO: all min and not latest
-      "https://cdn.jsdelivr.net/npm/fabric@6.7.1/dist/index.min.js",
-      "https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js",
-      "https://uicdn.toast.com/tui.code-snippet/latest/tui-code-snippet.js",
-      "https://uicdn.toast.com/tui-color-picker/latest/tui-color-picker.js",
-      "https://uicdn.toast.com/tui-image-editor/v3.15.3/tui-image-editor.js",
-    ].forEach((url) => {
+    [colorPickerScript, fileSaverScript, editorScript].forEach((code) => {
       const script = document.createElement("script");
-      script.src = url;
+      script.textContent = code;
       iFrame.contentWindow!.document.body.appendChild(script);
     });
 
@@ -243,6 +235,7 @@ class ImageEditorPlugin {
         cornerSize: 20,
         rotatingPointOffset: 70,
       },
+      usageStatistics: false,
     });
   };
 }

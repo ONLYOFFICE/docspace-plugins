@@ -4,6 +4,8 @@
 ### Changed
 - images can be edited only in .jpg, .jpeg, .png and .webp: .gif, .svg, .bmp, .tiff and .ico files were overwritten with PNG data
 - .webp images can be edited only in browsers that can write WebP, so not in Safari
+- the editor libraries are part of the plugin and are no longer loaded from outside servers
+- the editor no longer sends usage statistics to Google Analytics
 
 ### Fixed
 - JPEG and WebP images are saved in their own format instead of PNG data under the old extension

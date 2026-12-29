@@ -48,9 +48,6 @@
   "pluginName": "ImageEditor",
   "logo": "image-editor.svg",
   "cspDomains": [
-    "https://www.google-analytics.com/",
-    "https://uicdn.toast.com/",
-    "https://cdn.jsdelivr.net/",
     "blob:",
     "data:"
   ],
@@ -77,8 +74,14 @@
     "typescript": "^5.6.0",
     "vite": "^8.0.0"
   },
+  "resolutions": {
+    "fabric": "4.6.0-browser"
+  },
   "dependencies": {
     "@onlyoffice/docspace-plugin-sdk": "^3.0.0",
-    "i18n-js": "^4.5.1"
+    "file-saver": "2.0.5",
+    "i18n-js": "^4.5.1",
+    "tui-color-picker": "2.2.8",
+    "tui-image-editor": "3.15.3"
   }
 }
