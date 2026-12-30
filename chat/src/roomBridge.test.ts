@@ -91,4 +91,12 @@ describe("a room opened from the chat", () => {
     expect(navigate).toHaveBeenCalled();
     expect(openInfoPanel).not.toHaveBeenCalled();
   });
+
+  it("gets the tab on a phone too when it is a message of the chat that was asked for", () => {
+    phone = true;
+    openRoomWithChat("14", { navigate, openInfoPanel }, true);
+    goTo("/rooms/shared/14/filter");
+    vi.advanceTimersByTime(400);
+    expect(openInfoPanel).toHaveBeenCalledWith("tab");
+  });
 });

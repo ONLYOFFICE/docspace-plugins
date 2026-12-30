@@ -75,3 +75,12 @@ it("does not play late, at the first click on the page", async () => {
   await held;
   expect(start).not.toHaveBeenCalled();
 });
+
+it("plays when the browser takes a second or two to wake the audio device", async () => {
+  resume = () => new Promise((resolve) => setTimeout(resolve, 1500));
+  const { playSound } = await import("./sound");
+  const slow = playSound();
+  await vi.advanceTimersByTimeAsync(1500);
+  await slow;
+  expect(start).toHaveBeenCalledTimes(2);
+});

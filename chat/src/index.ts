@@ -43,6 +43,7 @@ import { loadBrand } from "./brand";
 import { BADGES_EVENT, ROOMS_EVENT, badgeText, getCount, getRoomCounts } from "./counts";
 import { keepsFrame } from "./frame";
 import { currentLocale, setLocale, t } from "./locales";
+import { CHAT_TAB_EVENT } from "./roomBridge";
 import { ROOM_CHAT_TAB, RoomChatTab } from "./RoomChatTab";
 import { RoomChatWidget } from "./RoomChatWidget";
 import { loadUnreadRooms } from "./roomsBadge";
@@ -176,6 +177,13 @@ class Chat
     },
   });
 
+  /** CHAT_TAB_EVENT: a message was opened from the badge of Rooms; its room is on the screen and gets its Chat tab. */
+  private chatTabListener = (): IEventListenerItem => ({
+    key: "chat-room-tab",
+    eventType: CHAT_TAB_EVENT as Events,
+    eventHandler: (): IMessage => ({ actions: [Actions.openInfoPanel], infoPanelTab: ROOM_CHAT_TAB }),
+  });
+
   /** The portal's theme changed: the menu item is drawn again with that theme's icon. */
   private themeListener = (): IEventListenerItem => ({
     key: "chat-theme",
@@ -201,6 +209,7 @@ class Chat
     this.addEventListenerItem(this.badgeListener());
     this.addEventListenerItem(this.roomsListener());
     this.addEventListenerItem(this.themeListener());
+    this.addEventListenerItem(this.chatTabListener());
     watchTheme();
     watchCounts();
     void loadBrand();

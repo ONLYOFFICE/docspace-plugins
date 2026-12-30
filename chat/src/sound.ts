@@ -21,8 +21,11 @@ const MUTED = "chat.muted";
 const SOUNDED_AT = "chat.soundedAt";
 
 const HEARD_MS = 20_000;
-/** A sound the browser held back for longer than this is not worth hearing any more. */
-const LATE_MS = 1000;
+/**
+ * A sound the browser held back for longer than this, until the person's first click, is not worth hearing any more.
+ * Long enough for a browser that takes a second or two to wake the audio device, as Firefox does.
+ */
+const LATE_MS = 4000;
 
 const quiet = (): boolean => {
   try {
@@ -36,20 +39,25 @@ const quiet = (): boolean => {
 
 let context: AudioContext | undefined;
 
-/** Two short soft notes; the audio device is let go after them, or it would keep the computer awake. */
+/**
+ * Two rising notes of a chime, soft but not to be missed among the sounds of a computer; the audio device is let go
+ * after them, or it would keep the computer awake.
+ */
 const ring = (audio: AudioContext) => {
-  const start = audio.currentTime + 0.02;
-  [784, 1047].forEach((frequency, index) => {
-    const at = start + index * 0.11;
+  // not at once: a browser that has just woken the device loses the beginning of what starts with it
+  const start = audio.currentTime + 0.06;
+  [659.25, 987.77].forEach((frequency, index) => {
+    const at = start + index * 0.18;
     const note = audio.createOscillator();
     const volume = audio.createGain();
+    note.type = "triangle";
     note.frequency.value = frequency;
     volume.gain.setValueAtTime(0.0001, at);
-    volume.gain.exponentialRampToValueAtTime(0.12, at + 0.015);
-    volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
+    volume.gain.exponentialRampToValueAtTime(0.3, at + 0.012);
+    volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
     note.connect(volume).connect(audio.destination);
     note.start(at);
-    note.stop(at + 0.3);
+    note.stop(at + 0.62);
     if (index === 1) note.onended = () => void audio.suspend();
   });
 };

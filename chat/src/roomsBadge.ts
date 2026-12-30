@@ -19,6 +19,7 @@ import { Actions, type INotification } from "@onlyoffice/docspace-plugin-sdk";
 
 import { type TUnreadRoom, type TRoom, roomPage, unreadRooms } from "./chatApi";
 import type { TRoomCounts } from "./counts";
+import { roomChatPath } from "./roomBridge";
 import { portalRoomId } from "./targets";
 
 /**
@@ -48,16 +49,21 @@ export const plainText = (message: TUnreadRoom["message"]): string =>
 export const toNotification = ({ room_id, room_name, room_key, author, message }: TUnreadRoom): INotification => {
   const name = author?.display_name || author?.username;
   const text = plainText(message);
+  const portalRoom = portalRoomId(room_key);
   return {
     id: room_id,
     // the same line in the panel of that room in the list
-    roomId: portalRoomId(room_key),
+    roomId: portalRoom,
     date: message.created_at,
     title: room_name,
     text: name ? `${name}: ${text}` : text,
     // without a photo the portal draws the initials of the title
     avatar: author?.avatar ?? "",
-    onClick: () => ({ actions: [Actions.navigate], navigatePath: roomPage(room_id) }),
+    // a message of a room is read in the room, in its Chat tab: the person stays with the room's files
+    onClick: () => ({
+      actions: [Actions.navigate],
+      navigatePath: portalRoom ? roomChatPath(portalRoom) : roomPage(room_id),
+    }),
   };
 };
 

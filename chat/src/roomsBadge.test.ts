@@ -17,6 +17,8 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("./RoomChatTab", () => ({ ROOM_CHAT_TAB: "tab" }));
+
 import type { TUnreadRoom, TRoom } from "./chatApi";
 import { loadUnreadRooms, plainText, toNotification, roomCountsOf } from "./roomsBadge";
 
@@ -58,9 +60,31 @@ describe("plainText", () => {
 });
 
 describe("toNotification", () => {
-  it("shows the room, who wrote and what, and opens the chat", () => {
+  it("shows the room, who wrote and what, and opens the room with its Chat tab", () => {
+    vi.useFakeTimers();
+    const heard: string[] = [];
+    vi.stubGlobal("window", {
+      location: { pathname: "/rooms/shared" },
+      setInterval: (fn: () => void, ms: number) => setInterval(fn, ms),
+      clearInterval: (id: number) => clearInterval(id),
+      dispatchEvent: (event: Event) => heard.push(event.type),
+    });
     const line = toNotification(waiting({ room_id: "a b" }));
     expect(line).toMatchObject({ id: "a b", roomId: "7", title: "Room", text: "Ann: hi", avatar: "/photo.png" });
+    expect(line.onClick?.()).toMatchObject({ actions: ["navigate"], navigatePath: "/rooms/shared/7/filter?folder=7" });
+    // the tab is asked for once the room's page is there
+    vi.advanceTimersByTime(1000);
+    expect(heard).toEqual([]);
+    window.location.pathname = "/rooms/shared/7/filter";
+    vi.advanceTimersByTime(400);
+    expect(heard[0]).toBe("cws-chat-room-tab");
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("opens the chat's page for a conversation of no room", () => {
+    const line = toNotification(waiting({ room_id: "a b", room_key: undefined }));
     expect(line.onClick?.()).toMatchObject({ navigatePath: "/p/chat?room=a%20b" });
   });
 

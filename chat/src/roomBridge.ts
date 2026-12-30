@@ -40,11 +40,12 @@ type TActions = { navigate: (path: string) => void; openInfoPanel: (tab: string)
 
 let asking = 0;
 
-export const openRoomWithChat = (id: string, { navigate, openInfoPanel }: TActions): void => {
+export const openRoomWithChat = (id: string, { navigate, openInfoPanel }: TActions, forChat = false): void => {
   window.clearInterval(asking);
   const page = `/rooms/shared/${id}`;
   navigate(`${page}/filter?folder=${id}`);
-  if (window.matchMedia?.(PHONE).matches) return;
+  // `forChat`: the person asked for the chat itself, a message of it, and gets it on a phone too
+  if (!forChat && window.matchMedia?.(PHONE).matches) return;
   const until = Date.now() + GIVE_UP;
   let there = false;
   asking = window.setInterval(() => {
@@ -58,6 +59,28 @@ export const openRoomWithChat = (id: string, { navigate, openInfoPanel }: TActio
     there = on;
     if (on) openInfoPanel(ROOM_CHAT_TAB);
   }, EVERY);
+};
+
+/** The portal opens the Chat tab of the room on the screen when it hears this (index.ts). */
+export const CHAT_TAB_EVENT = "cws-chat-room-tab";
+
+/**
+ * A room opened with its Chat tab from a callback that answers the portal with a message, where the actions of a
+ * component are not at hand: → the path to navigate to; the tab is asked for with CHAT_TAB_EVENT.
+ */
+export const roomChatPath = (id: string): string => {
+  let path = "";
+  openRoomWithChat(
+    id,
+    {
+      navigate: (to) => {
+        path = to;
+      },
+      openInfoPanel: () => window.dispatchEvent(new Event(CHAT_TAB_EVENT)),
+    },
+    true,
+  );
+  return path;
 };
 
 /** Opens the rooms the chat in `frame()` asks for while the calling component is mounted. */

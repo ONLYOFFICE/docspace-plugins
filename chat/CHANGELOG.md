@@ -1,5 +1,17 @@
 # Change Log
 
+## 1.4.8
+
+### Changed
+
+- The sound of a new message is louder and longer, and is not cut short in Firefox.
+
+## 1.4.7
+
+### Changed
+
+- A message in the list behind the badge of Rooms opens its room with the Chat tab, not the chat's page.
+
 ## 1.4.6
 
 ### Added
