@@ -1,0 +1,258 @@
+{
+ "ar-SA": {
+  "desc.calendar": "التقويمات والفعاليات والدعوات",
+  "desc.mail": "البريد الإلكتروني للشركة",
+  "loading": "جارٍ التحميل…",
+  "name.calendar": "التقويم",
+  "name.mail": "البريد",
+  "openInNewTab": "فتح في علامة تبويب جديدة"
+ },
+ "az": {
+  "desc.calendar": "Təqvimlər, tədbirlər və dəvətlər",
+  "desc.mail": "Korporativ e-poçt",
+  "loading": "Yüklənir…",
+  "name.calendar": "Təqvim",
+  "name.mail": "Poçt",
+  "openInNewTab": "Yeni sekmədə aç"
+ },
+ "bg": {
+  "desc.calendar": "Календари, събития и покани",
+  "desc.mail": "Фирмена електронна поща",
+  "loading": "Зареждане…",
+  "name.calendar": "Календар",
+  "name.mail": "Поща",
+  "openInNewTab": "Отвори в нов раздел"
+ },
+ "cs": {
+  "desc.calendar": "Kalendáře, události a pozvánky",
+  "desc.mail": "Firemní e-mail",
+  "loading": "Načítání…",
+  "name.calendar": "Kalendář",
+  "name.mail": "Pošta",
+  "openInNewTab": "Otevřít na nové kartě"
+ },
+ "de": {
+  "desc.calendar": "Kalender, Termine und Einladungen",
+  "desc.mail": "Geschäftliche E-Mail",
+  "loading": "Wird geladen…",
+  "name.calendar": "Kalender",
+  "name.mail": "Mail",
+  "openInNewTab": "In neuem Tab öffnen"
+ },
+ "el-GR": {
+  "desc.calendar": "Ημερολόγια, εκδηλώσεις και προσκλήσεις",
+  "desc.mail": "Εταιρικό e-mail",
+  "loading": "Φόρτωση…",
+  "name.calendar": "Ημερολόγιο",
+  "name.mail": "Ταχυδρομείο",
+  "openInNewTab": "Άνοιγμα σε νέα καρτέλα"
+ },
+ "en": {
+  "desc.calendar": "Calendars, events and invitations",
+  "desc.mail": "Corporate e-mail",
+  "loading": "Loading…",
+  "name.calendar": "Calendar",
+  "name.mail": "Mail",
+  "openInNewTab": "Open in a new tab"
+ },
+ "es": {
+  "desc.calendar": "Calendarios, eventos e invitaciones",
+  "desc.mail": "Correo electrónico corporativo",
+  "loading": "Cargando…",
+  "name.calendar": "Calendario",
+  "name.mail": "Correo",
+  "openInNewTab": "Abrir en una pestaña nueva"
+ },
+ "fi": {
+  "desc.calendar": "Kalenterit, tapahtumat ja kutsut",
+  "desc.mail": "Yrityksen sähköposti",
+  "loading": "Ladataan…",
+  "name.calendar": "Kalenteri",
+  "name.mail": "Posti",
+  "openInNewTab": "Avaa uudessa välilehdessä"
+ },
+ "fr": {
+  "desc.calendar": "Calendriers, événements et invitations",
+  "desc.mail": "Messagerie d’entreprise",
+  "loading": "Chargement…",
+  "name.calendar": "Calendrier",
+  "name.mail": "Mail",
+  "openInNewTab": "Ouvrir dans un nouvel onglet"
+ },
+ "hy-AM": {
+  "desc.calendar": "Օրացույցներ, միջոցառումներ և հրավերներ",
+  "desc.mail": "Կորպորատիվ էլ. փոստ",
+  "loading": "Բեռնվում է…",
+  "name.calendar": "Օրացույց",
+  "name.mail": "Փոստ",
+  "openInNewTab": "Բացել նոր ներդիրում"
+ },
+ "it": {
+  "desc.calendar": "Calendari, eventi e inviti",
+  "desc.mail": "Posta elettronica aziendale",
+  "loading": "Caricamento…",
+  "name.calendar": "Calendario",
+  "name.mail": "Posta",
+  "openInNewTab": "Apri in una nuova scheda"
+ },
+ "ja-JP": {
+  "desc.calendar": "カレンダー、予定、招待",
+  "desc.mail": "企業向けメール",
+  "loading": "読み込み中…",
+  "name.calendar": "カレンダー",
+  "name.mail": "メール",
+  "openInNewTab": "新しいタブで開く"
+ },
+ "ko-KR": {
+  "desc.calendar": "캘린더, 일정, 초대",
+  "desc.mail": "기업용 이메일",
+  "loading": "로드 중…",
+  "name.calendar": "캘린더",
+  "name.mail": "메일",
+  "openInNewTab": "새 탭에서 열기"
+ },
+ "lo-LA": {
+  "desc.calendar": "ປະຕິທິນ, ກິດຈະກຳ ແລະ ຄຳເຊີນ",
+  "desc.mail": "ອີເມວອົງກອນ",
+  "loading": "ກຳລັງໂຫຼດ…",
+  "name.calendar": "ປະຕິທິນ",
+  "name.mail": "ອີເມວ",
+  "openInNewTab": "ເປີດໃນແຖບໃໝ່"
+ },
+ "lv": {
+  "desc.calendar": "Kalendāri, notikumi un ielūgumi",
+  "desc.mail": "Korporatīvais e-pasts",
+  "loading": "Notiek ielāde…",
+  "name.calendar": "Kalendārs",
+  "name.mail": "Pasts",
+  "openInNewTab": "Atvērt jaunā cilnē"
+ },
+ "nl": {
+  "desc.calendar": "Agenda's, afspraken en uitnodigingen",
+  "desc.mail": "Zakelijke e-mail",
+  "loading": "Laden…",
+  "name.calendar": "Agenda",
+  "name.mail": "Mail",
+  "openInNewTab": "Openen in een nieuw tabblad"
+ },
+ "pl": {
+  "desc.calendar": "Kalendarze, wydarzenia i zaproszenia",
+  "desc.mail": "Firmowa poczta e-mail",
+  "loading": "Ładowanie…",
+  "name.calendar": "Kalendarz",
+  "name.mail": "Poczta",
+  "openInNewTab": "Otwórz w nowej karcie"
+ },
+ "pt": {
+  "desc.calendar": "Calendários, eventos e convites",
+  "desc.mail": "Correio eletrónico empresarial",
+  "loading": "A carregar…",
+  "name.calendar": "Calendário",
+  "name.mail": "Correio",
+  "openInNewTab": "Abrir em um novo separador"
+ },
+ "pt-BR": {
+  "desc.calendar": "Calendários, eventos e convites",
+  "desc.mail": "E-mail corporativo",
+  "loading": "Carregando…",
+  "name.calendar": "Calendário",
+  "name.mail": "Correio",
+  "openInNewTab": "Abrir em uma nova guia"
+ },
+ "ro": {
+  "desc.calendar": "Calendare, evenimente și invitații",
+  "desc.mail": "E-mail corporativ",
+  "loading": "Se încarcă…",
+  "name.calendar": "Calendar",
+  "name.mail": "Poștă",
+  "openInNewTab": "Deschide într-o filă nouă"
+ },
+ "ru": {
+  "desc.calendar": "Календари, события и приглашения",
+  "desc.mail": "Корпоративная почта",
+  "loading": "Загрузка…",
+  "name.calendar": "Календарь",
+  "name.mail": "Почта",
+  "openInNewTab": "Открыть в новой вкладке"
+ },
+ "si": {
+  "desc.calendar": "දින දර්ශන, සිදුවීම් සහ ආරාධනා",
+  "desc.mail": "ආයතනික විද්‍යුත් තැපෑල",
+  "loading": "පූරණය වෙමින්…",
+  "name.calendar": "දින දර්ශනය",
+  "name.mail": "තැපෑල",
+  "openInNewTab": "නව ටැබ් එකක විවෘත කරන්න"
+ },
+ "sk": {
+  "desc.calendar": "Kalendáre, udalosti a pozvánky",
+  "desc.mail": "Firemný e-mail",
+  "loading": "Načítava sa…",
+  "name.calendar": "Kalendár",
+  "name.mail": "Pošta",
+  "openInNewTab": "Otvoriť na novej karte"
+ },
+ "sl": {
+  "desc.calendar": "Koledarji, dogodki in vabila",
+  "desc.mail": "Službena e-pošta",
+  "loading": "Nalaganje …",
+  "name.calendar": "Koledar",
+  "name.mail": "Pošta",
+  "openInNewTab": "Odpri v novem zavihku"
+ },
+ "sq-AL": {
+  "desc.calendar": "Kalendarë, ngjarje dhe ftesa",
+  "desc.mail": "Posta elektronike e kompanisë",
+  "loading": "Po ngarkohet…",
+  "name.calendar": "Kalendari",
+  "name.mail": "Posta",
+  "openInNewTab": "Hap në një skedë të re"
+ },
+ "sr-Cyrl-RS": {
+  "desc.calendar": "Календари, догађаји и позиви",
+  "desc.mail": "Службена е-пошта",
+  "loading": "Учитавање…",
+  "name.calendar": "Календар",
+  "name.mail": "Пошта",
+  "openInNewTab": "Отвори у новој картици"
+ },
+ "sr-Latn-RS": {
+  "desc.calendar": "Kalendari, događaji i pozivi",
+  "desc.mail": "Službena e-pošta",
+  "loading": "Učitavanje…",
+  "name.calendar": "Kalendar",
+  "name.mail": "Pošta",
+  "openInNewTab": "Otvori u novoj kartici"
+ },
+ "tr": {
+  "desc.calendar": "Takvimler, etkinlikler ve davetler",
+  "desc.mail": "Kurumsal e-posta",
+  "loading": "Yükleniyor…",
+  "name.calendar": "Takvim",
+  "name.mail": "Posta",
+  "openInNewTab": "Yeni sekmede aç"
+ },
+ "uk-UA": {
+  "desc.calendar": "Календарі, події та запрошення",
+  "desc.mail": "Корпоративна пошта",
+  "loading": "Завантаження…",
+  "name.calendar": "Календар",
+  "name.mail": "Пошта",
+  "openInNewTab": "Відкрити в новій вкладці"
+ },
+ "vi": {
+  "desc.calendar": "Lịch, sự kiện và lời mời",
+  "desc.mail": "E-mail doanh nghiệp",
+  "loading": "Đang tải…",
+  "name.calendar": "Lịch",
+  "name.mail": "Thư",
+  "openInNewTab": "Mở trong tab mới"
+ },
+ "zh-CN": {
+  "desc.calendar": "日历、活动和邀请",
+  "desc.mail": "企业电子邮件",
+  "loading": "加载中…",
+  "name.calendar": "日历",
+  "name.mail": "邮件",
+  "openInNewTab": "在新标签页中打开"
+ }
+}

@@ -10,6 +10,7 @@ This repository comprises plugins which allow extending the functionality of [ON
 * [Markdown](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/markdown)
 * [HtmlViewer](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/html-viewer)
 * [ImageEditor](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/image-editor)
+* [Mail](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/mail)
 * [Meet](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/meet)
 * [PDFConverter](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/pdf-converter)
 * [QR Code](https://github.com/ONLYOFFICE/docspace-plugins/tree/master/qr-code)
